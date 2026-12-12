@@ -4315,6 +4315,78 @@ body.dark-theme .module-icon { background: rgba(36,88,136,0.14); color: var(--ac
 }
 .evangelio-hero-actions .btn:active { transform: scale(0.97); }
 
+/* Selector de fecha (consultar lecturas de otro día) */
+.evangelio-fecha {
+    margin-top: 20px;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+.evangelio-fecha-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    opacity: 0.85;
+}
+.evangelio-fecha-controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    /* Ancho completo y centrado: sin esto, Safari iOS dimensiona el grupo
+       según el ancho intrínseco del input de fecha y lo corre de centro. */
+    width: 100%;
+    max-width: 430px;
+    margin: 0 auto;
+}
+.evangelio-fecha-input {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: white;
+    font-size: 13px;
+    font-family: inherit;
+    padding: 8px 12px;
+    border-radius: 12px;
+    min-height: 36px;
+    max-width: 100%;
+    /* Safari iOS trata el input de fecha como content-box y le impone un
+       ancho mínimo intrínseco: hay que forzarlo a encajar en su contenedor. */
+    box-sizing: border-box;
+    min-width: 0;
+    text-align: center;
+    color-scheme: dark;
+}
+.evangelio-fecha-input:focus-visible {
+    outline: 2px solid rgba(255,255,255,0.7);
+    outline-offset: 2px;
+}
+.evangelio-fecha-btn {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: white;
+    font-size: 13px;
+    padding: 8px 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.18s ease, transform 0.15s var(--ease-out), box-shadow 0.2s var(--ease-out);
+}
+.evangelio-fecha-btn:hover:not(:disabled) {
+    background: rgba(255,255,255,0.25);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+.evangelio-fecha-btn:active:not(:disabled) { transform: scale(0.97); }
+.evangelio-fecha-btn:disabled { opacity: 0.45; cursor: default; }
+
 /* Tarjetas de lectura */
 .evangelio-card {
     background: var(--card-bg);
@@ -4361,6 +4433,53 @@ body.dark-theme .module-icon { background: rgba(36,88,136,0.14); color: var(--ac
 }
 .evangelio-card-text p { margin: 0 0 12px; }
 .evangelio-card-text p:last-child { margin-bottom: 0; }
+
+/* Selector de celebración (calendario común vs. festividad) */
+.evangelio-opciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+.evangelio-opcion-btn {
+    flex: 1 1 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    border: 1px solid var(--border-color);
+    background: var(--card-bg);
+    color: var(--texto-oscuro);
+    cursor: pointer;
+    text-align: left;
+    transition: border-color 0.2s var(--ease-out), background 0.2s var(--ease-out);
+}
+.evangelio-opcion-btn:hover { border-color: var(--accent-text); }
+.evangelio-opcion-btn.is-active {
+    border-color: var(--accent-text);
+    background: var(--card-bg-elevated, var(--card-bg));
+    box-shadow: var(--sombra-suave);
+}
+.evangelio-opcion-tag {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--accent-text);
+}
+.evangelio-opcion-title {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.35;
+}
+.evangelio-conmemoracion {
+    font-size: 13px;
+    color: var(--texto-gris);
+    margin: 0 0 20px;
+    padding: 0 4px;
+}
 
 /* Meditación */
 .evangelio-meditacion {
@@ -4465,6 +4584,12 @@ body.dark-theme .module-icon { background: rgba(36,88,136,0.14); color: var(--ac
     .evangelio-title { font-size: 24px; }
     .evangelio-hero-actions { flex-direction: column; }
     .evangelio-hero-actions .btn { width: 100%; justify-content: center; }
+    .evangelio-fecha-controls { flex-direction: column; align-items: stretch; width: 100%; }
+    /* Mismo tratamiento que el botón «Hoy» (width 100% + stretch), más
+       appearance:none: sin esto, Safari iOS ensancha el input de fecha con
+       su ancho intrínseco y lo corre a la derecha ignorando el width. */
+    .evangelio-fecha-input { width: 100%; display: block; -webkit-appearance: none; appearance: none; }
+    .evangelio-fecha-btn { width: 100%; justify-content: center; }
     .evangelio-card, .evangelio-meditacion { padding: 20px 18px; }
     .evangelio-card-text, .evangelio-med-text { font-size: 14px; }
 }

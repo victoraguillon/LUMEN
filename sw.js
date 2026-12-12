@@ -42,7 +42,12 @@
 // v69: respiro final contenido/footer y layout compacto
 // v70: gestión carga y lista artículos pendientes; aviso in-app de blog solo para admins
 // v71: tarjetas de pasos/pilares responsive en móvil (texto sin cortes)
-const CACHE = "lumen-cache-v71";
+// v72: Evangelio del día con Breviarium (lecturas completas + aclamación)
+// v73: Evangelio con selector de celebraciones concurrentes (calendario vs. festividad)
+// v74: Evangelio con selector de fecha (consultar lecturas de cualquier día)
+// v75: centrado del selector de fecha en iOS (ancho completo + stretch en móvil)
+// v76: selector de fecha con appearance:none en móvil (Safari iOS lo ensanchaba)
+const CACHE = "lumen-cache-v76";
 
 // Endpoint de eco: la API confirma el recibo (diagnóstico de entrega).
 const PUSH_ENDPOINT = "https://lumenve.vercel.app/api/send-push";

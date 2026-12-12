@@ -9,14 +9,17 @@
   },
   "scripts": {
     "dev": "node scripts/static.mjs",
-    "test:unit": "node --test api/_lib/evangelio-parser.test.mjs api/_lib/push.test.mjs",
+    "test:unit": "node --test api/_lib/evangelio-parser.test.mjs api/_lib/push.test.mjs api/_lib/excepciones.test.mjs",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
     "test:e2e:report": "playwright show-report"
   },
   "dependencies": {
+    "@romcal/calendar.spain": "3.0.0-dev.119",
     "@supabase/supabase-js": "^2.39.8",
+    "breviarium": "^3.2.1",
     "dotenv": "^16.4.5",
+    "romcal": "3.0.0-dev.119",
     "web-push": "^3.6.7"
   },
   "devDependencies": {
