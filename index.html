@@ -6,21 +6,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
     <meta name="strix-verification" content="strix-verify-484a1d0496f6c25d0dd04e428b4e31ed">
     <meta name="color-scheme" content="light dark">
-    <title>LUMEN | Comunidad juvenil católica en Maracaibo</title>
-    <meta name="description" content="LUMEN es la comunidad juvenil católica de Juvemar y El Llamado de Samuel en la Parroquia Nuestra Señora de Lourdes, Maracaibo. Formación, oración, actividades y acompañamiento.">
+    <title>LUMEN</title>
+    <meta name="description" content="LUMEN reúne el Evangelio del día, devocionales, oraciones, rosario y formación católica para alimentarte cada día, sin necesidad de cuenta.">
     <link rel="canonical" id="canonical-link" href="https://lumenve.vercel.app/">
     <meta name="robots" content="index,follow">
     <meta property="og:site_name" content="LUMEN">
     <meta property="og:locale" content="es_VE">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="LUMEN | Comunidad juvenil católica en Maracaibo">
-    <meta property="og:description" content="Formación, oración y actividades de la comunidad juvenil católica Juvemar y El Llamado de Samuel, en la Parroquia Nuestra Señora de Lourdes.">
+    <meta property="og:title" content="LUMEN">
+    <meta property="og:description" content="El Evangelio del día, devocionales, oraciones, rosario y formación católica, abiertos para todos.">
     <meta property="og:url" content="https://lumenve.vercel.app/">
     <meta property="og:image" content="https://lumenve.vercel.app/assets/icons/logo-512.png">
     <meta property="og:image:alt" content="Logotipo de LUMEN">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="LUMEN | Comunidad juvenil católica en Maracaibo">
-    <meta name="twitter:description" content="Formación, oración y actividades de la comunidad juvenil católica Juvemar y El Llamado de Samuel.">
+    <meta name="twitter:title" content="LUMEN">
+    <meta name="twitter:description" content="El Evangelio del día, devocionales, oraciones, rosario y formación católica, abiertos para todos.">
     <meta name="twitter:image" content="https://lumenve.vercel.app/assets/icons/logo-512.png">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="assets/icons/favicon-48.png" />
@@ -40,21 +40,11 @@
     {
       "@context": "https://schema.org",
       "@type": "Organization",
-      "name": "LUMEN - Juvemar",
+      "name": "LUMEN",
       "alternateName": "LUMEN",
       "url": "https://lumenve.vercel.app/",
       "logo": "https://lumenve.vercel.app/assets/icons/logo-512.png",
-      "description": "Comunidad juvenil católica de Juvemar y El Llamado de Samuel en la Parroquia Nuestra Señora de Lourdes, Maracaibo.",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Maracaibo",
-        "addressCountry": "VE"
-      },
-      "sameAs": [
-        "https://instagram.com/parroquialourdesmcbo",
-        "https://instagram.com/juvemar_",
-        "https://instagram.com/samuellourdes_"
-      ]
+      "description": "El Evangelio del día, devocionales, oraciones, rosario y formación católica, abiertos para todos."
     }
     </script>
 </head>
@@ -82,12 +72,13 @@
     </div>
 
    <header class="navbar" id="app-header">
-        <a class="logo" href="/" aria-label="LUMEN, ir al inicio" onclick="event.preventDefault();LumenRouter.navigateTo('landing')">
+        <a class="logo" href="/" aria-label="LUMEN, ir al inicio" onclick="event.preventDefault();LumenRouter.navigateTo('inicio')">
             <img src="assets/icons/logo-192.png" alt="" width="28" height="28">
             LUMEN
         </a>
 
         <div class="user-zone">
+            <button class="btn btn-primary btn-sm member-login-btn" type="button" data-access="anon" id="member-login-btn" onclick="LumenUI.openModal('login-modal')">Acceso para miembros</button>
             <button class="theme-toggle-btn search-toggle-btn" type="button" data-search-open aria-label="Buscar en LUMEN" title="Buscar (Ctrl+K)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
             </button>
@@ -117,7 +108,7 @@
                     <a href="/examen" class="nav-link" data-view="examen">Examen de conciencia</a>
                 </div>
             </li>
-            <li class="dropdown">
+            <li class="dropdown" data-access="member">
                 <button type="button" class="dropdown-trigger" aria-haspopup="true" aria-expanded="false" aria-controls="comunidad-dropdown" data-dropdown="comunidad-dropdown" data-nav-group="comunidad" onclick="LumenUI.toggleDropdown('comunidad-dropdown', this)">Comunidad
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
                 </button>
@@ -125,17 +116,17 @@
                     <a href="/actividades" class="nav-link" data-view="actividades">Actividades</a>
                     <a href="/calendario" class="nav-link" data-view="calendario">Calendario</a>
                     <a href="/blog" class="nav-link" data-view="blog">Blog</a>
-                    <a href="/notificaciones" class="nav-link has-badge" data-view="notificaciones" id="notificaciones-nav-link">Avisos <span id="notif-badge" class="notif-badge" style="display:none;"></span></a>
-                    <a href="/intenciones" class="nav-link" data-view="intenciones" id="intenciones-nav-link">Intenciones</a>
-                    <a href="/encuestas" class="nav-link" data-view="encuestas" id="encuestas-nav-link">Encuestas</a>
-                    <a href="/recursos" class="nav-link" data-view="recursos" id="recursos-nav-link" style="display:none;">Recursos</a>
+                    <a href="/notificaciones" class="nav-link has-badge" data-view="notificaciones" data-access="member" id="notificaciones-nav-link">Avisos <span id="notif-badge" class="notif-badge" style="display:none;"></span></a>
+                    <a href="/intenciones" class="nav-link" data-view="intenciones" data-access="member" id="intenciones-nav-link">Intenciones</a>
+                    <a href="/encuestas" class="nav-link" data-view="encuestas" data-access="member" id="encuestas-nav-link">Encuestas</a>
+                    <a href="/recursos" class="nav-link" data-view="recursos" data-access="member" id="recursos-nav-link">Recursos</a>
                     <a href="/offline" class="nav-link" data-view="offline">Descargas</a>
                     <a href="/contacto" class="nav-link" data-view="contacto">Contacto</a>
                 </div>
             </li>
-            <li><a href="/nosotros" class="nav-link" data-view="nosotros">Nosotros</a></li>
-            <li><a href="/perfil" class="nav-link nav-profile-link" data-view="perfil">Mi perfil</a></li>
-            <li id="admin-nav-link" class="nav-admin" style="display:none;"><a href="/gestion" class="nav-link" data-view="gestion">Gestión</a></li>
+            <li data-access="member"><a href="/nosotros" class="nav-link" data-view="nosotros">Nosotros</a></li>
+            <li data-access="user"><a href="/perfil" class="nav-link nav-profile-link" data-view="perfil">Mi perfil</a></li>
+            <li id="admin-nav-link" class="nav-admin" data-access="admin"><a href="/gestion" class="nav-link" data-view="gestion">Gestión</a></li>
         </ul>
     </nav>
 
@@ -166,10 +157,10 @@
 
     <main id="app-container" tabindex="-1">
         <section class="seo-fallback" aria-labelledby="seo-fallback-title">
-            <p class="seo-fallback-kicker">Parroquia Nuestra Señora de Lourdes · Maracaibo</p>
-            <h1 id="seo-fallback-title">LUMEN, una comunidad juvenil que ilumina</h1>
-            <p>LUMEN reúne a Juvemar y El Llamado de Samuel para crecer en la fe, la oración y el servicio. Encuentra formación católica, actividades, devocionales y recursos para caminar juntos.</p>
-            <p><a href="/nosotros">Conoce la comunidad</a> · <a href="/actividades">Próximas actividades</a> · <a href="/contacto">Escríbenos</a></p>
+            <p class="seo-fallback-kicker">Evangelio · Devocional · Oración</p>
+            <h1 id="seo-fallback-title">LUMEN, tu espacio diario de fe</h1>
+            <p>El Evangelio del día con sus lecturas completas, devocional diario, rosario, oraciones, novenas y formación católica: abierto para todos, sin necesidad de cuenta.</p>
+            <p><a href="/evangelio">Evangelio del día</a> · <a href="/devocional">Devocional</a> · <a href="/formacion">Formación</a></p>
         </section>
     </main>
 
@@ -192,8 +183,8 @@
         <button class="drawer-close" type="button" onclick="LumenUI.closeDrawer()" aria-label="Cerrar menú">&times;</button>
         <h3>Menú</h3>
         <a href="/inicio" class="drawer-link" data-view="inicio">Inicio</a>
-        <a href="/nosotros" class="drawer-link" data-view="nosotros">Nosotros</a>
-        <a href="/calendario" class="drawer-link" data-view="calendario">Calendario</a>
+        <a href="/nosotros" class="drawer-link" data-view="nosotros" data-access="member">Nosotros</a>
+        <a href="/calendario" class="drawer-link" data-view="calendario" data-access="member">Calendario</a>
         <details class="drawer-group">
             <summary class="drawer-summary"><span>Espiritualidad</span><span class="drawer-caret">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
@@ -210,23 +201,24 @@
                 <a href="/favoritos" class="drawer-link" data-view="favoritos">Mis Favoritos</a>
             </div>
         </details>
-        <details class="drawer-group">
+        <details class="drawer-group" data-access="member">
             <summary class="drawer-summary"><span>Comunidad</span><span class="drawer-caret">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </span></summary>
             <div class="drawer-group-items">
-                <a href="/actividades" class="drawer-link" data-view="actividades">Actividades</a>
-                <a href="/notificaciones" class="drawer-link has-badge" id="drawer-notif-link" data-view="notificaciones">Avisos <span class="notif-badge drawer-notif-badge" style="display:none;"></span></a>
-                <a href="/intenciones" class="drawer-link" id="drawer-intenciones-link" data-view="intenciones">Intenciones</a>
-                <a href="/encuestas" class="drawer-link" id="drawer-encuestas-link" data-view="encuestas">Encuestas</a>
-                <a href="/recursos" class="drawer-link" id="drawer-recursos-link" data-view="recursos">Recursos</a>
+                <a href="/actividades" class="drawer-link" data-view="actividades" data-access="member">Actividades</a>
+                <a href="/notificaciones" class="drawer-link has-badge" id="drawer-notif-link" data-view="notificaciones" data-access="member">Avisos <span class="notif-badge drawer-notif-badge" style="display:none;"></span></a>
+                <a href="/intenciones" class="drawer-link" id="drawer-intenciones-link" data-view="intenciones" data-access="member">Intenciones</a>
+                <a href="/encuestas" class="drawer-link" id="drawer-encuestas-link" data-view="encuestas" data-access="member">Encuestas</a>
+                <a href="/recursos" class="drawer-link" id="drawer-recursos-link" data-view="recursos" data-access="member">Recursos</a>
                 <a href="/offline" class="drawer-link" data-view="offline">Descargas</a>
             </div>
         </details>
-        <a href="/blog" class="drawer-link" data-view="blog">Blog</a>
-        <a href="/perfil" class="drawer-link" data-view="perfil">Mi perfil</a>
-        <a href="/gestion" class="drawer-link" id="drawer-admin-link" style="display:none;" data-view="gestion">Gestión</a>
-        <a href="/contacto" class="drawer-link" data-view="contacto">Contacto</a>
+        <a href="/blog" class="drawer-link" data-view="blog" data-access="member">Blog</a>
+        <a href="/perfil" class="drawer-link" data-view="perfil" data-access="user">Mi perfil</a>
+        <a href="/gestion" class="drawer-link" id="drawer-admin-link" data-view="gestion" data-access="admin">Gestión</a>
+        <a href="/contacto" class="drawer-link" data-view="contacto" data-access="member">Contacto</a>
+        <button type="button" class="drawer-link drawer-login-link" data-access="anon" onclick="LumenUI.closeDrawer(); LumenUI.openModal('login-modal')">Acceso para miembros</button>
     </aside>
 
     <!-- Navegación inferior móvil -->
@@ -244,11 +236,11 @@
                 <span class="bn-pray-circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"></path><path d="M6.5 9.5h11"></path></svg></span>
                 <span class="bn-label">Orar</span>
             </button>
-            <button class="bottom-nav-item" type="button" data-nav="comunidad" aria-haspopup="dialog" aria-expanded="false" aria-controls="community-sheet" aria-label="Abrir el menú de Comunidad" onclick="LumenUI.openCommunitySheet(this)">
+            <button class="bottom-nav-item" type="button" data-nav="comunidad" data-access="member" aria-haspopup="dialog" aria-expanded="false" aria-controls="community-sheet" aria-label="Abrir el menú de Comunidad" onclick="LumenUI.openCommunitySheet(this)">
                 <span class="bn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9.5" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></span>
                 <span class="bn-label">Comunidad</span>
             </button>
-            <a href="/perfil" class="bottom-nav-item" data-nav="perfil" data-view="perfil" aria-label="Mi perfil">
+            <a href="/perfil" class="bottom-nav-item" data-nav="perfil" data-view="perfil" data-access="user" aria-label="Mi perfil">
                 <span class="bn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg></span>
                 <span class="bn-label">Perfil</span>
             </a>
@@ -314,7 +306,7 @@
 
     <!-- Hoja de Comunidad -->
     <div class="sheet-overlay" id="community-sheet-overlay" aria-hidden="true" onclick="LumenUI.closeCommunitySheet()"></div>
-    <section class="prayer-sheet community-sheet" id="community-sheet" role="dialog" aria-modal="true" aria-labelledby="community-sheet-title" aria-hidden="true" tabindex="-1">
+    <section class="prayer-sheet community-sheet" id="community-sheet" data-access="member" role="dialog" aria-modal="true" aria-labelledby="community-sheet-title" aria-hidden="true" tabindex="-1">
         <div class="sheet-grab" aria-hidden="true"></div>
         <header class="prayer-sheet-head">
             <div>
@@ -431,7 +423,7 @@
                 <kbd class="search-kbd">Esc</kbd>
             </div>
             <div id="global-search-results" class="search-results" role="region" aria-live="polite">
-                <p class="search-hint">Escribe para buscar en formación, oraciones, rosario, novenas, planes, blog y actividades.</p>
+                <p class="search-hint">Escribe para buscar en formación, oraciones, rosario, novenas y planes.</p>
             </div>
         </div>
     </div>
@@ -493,7 +485,7 @@
             <div class="reg-stepper" role="progress" aria-label="Progreso del registro">
                 <div class="reg-step-item active"><span class="reg-step-num">1</span><span class="reg-step-label">Datos personales</span></div>
                 <div class="reg-step-line"></div>
-                <div class="reg-step-item"><span class="reg-step-num">2</span><span class="reg-step-label">Datos Juvemar</span></div>
+                <div class="reg-step-item"><span class="reg-step-num">2</span><span class="reg-step-label">Datos de la comunidad</span></div>
             </div>
             <form id="register-form">
                 <section class="reg-step active" id="reg-step-0">
@@ -519,10 +511,10 @@
                         <p id="pass-hint" class="form-hint" role="status" aria-live="polite"></p>
                     </div>
                     <div class="form-group">
-                        <label>¿Deseas formar parte de Juvemar? *</label>
+                        <label>¿Deseas formar parte de la comunidad? *</label>
                         <div class="checkbox-group">
                             <div class="checkbox-item"><input type="radio" name="juvemar-want" id="juvemar-want-no" value="no" required onchange="LumenUI.toggleFase2Fields()"><label for="juvemar-want-no">No, solo quiero usar la app</label></div>
-                            <div class="checkbox-item"><input type="radio" name="juvemar-want" id="juvemar-want-si" value="si" required onchange="LumenUI.toggleFase2Fields()"><label for="juvemar-want-si">Sí, quiero ser parte de Juvemar</label></div>
+                            <div class="checkbox-item"><input type="radio" name="juvemar-want" id="juvemar-want-si" value="si" required onchange="LumenUI.toggleFase2Fields()"><label for="juvemar-want-si">Sí, quiero ser parte de la comunidad</label></div>
                         </div>
                     </div>
                 </section>
@@ -535,10 +527,10 @@
                         <div class="form-group"><label for="reg-guardian-phone">Teléfono del Representante: *</label><input type="tel" id="reg-guardian-phone" inputmode="tel" autocomplete="tel"></div>
                     </div>
                     <div class="form-group">
-                        <label>¿Eres nuevo o ya formas parte de Juvemar? *</label>
+                        <label>¿Eres nuevo o ya formas parte de la comunidad? *</label>
                         <div class="checkbox-group">
-                            <div class="checkbox-item"><input type="radio" name="juvemar-status" id="juvemar-status-nuevo" value="Nuevo" onchange="LumenUI.toggleJuvemarTime()"><label for="juvemar-status-nuevo">Soy nuevo en Juvemar</label></div>
-                            <div class="checkbox-item"><input type="radio" name="juvemar-status" id="juvemar-status-pertenece" value="Pertenece" onchange="LumenUI.toggleJuvemarTime()"><label for="juvemar-status-pertenece">Ya formo parte de Juvemar</label></div>
+                            <div class="checkbox-item"><input type="radio" name="juvemar-status" id="juvemar-status-nuevo" value="Nuevo" onchange="LumenUI.toggleJuvemarTime()"><label for="juvemar-status-nuevo">Soy nuevo en la comunidad</label></div>
+                            <div class="checkbox-item"><input type="radio" name="juvemar-status" id="juvemar-status-pertenece" value="Pertenece" onchange="LumenUI.toggleJuvemarTime()"><label for="juvemar-status-pertenece">Ya formo parte de la comunidad</label></div>
                         </div>
                         <div id="juvemar-time-wrap" class="sub-input" style="display:none; margin-top:10px;">
                             <label for="juvemar-time-text">¿Desde cuándo? (Mes y Año)</label>
@@ -557,14 +549,14 @@
                     <div class="form-group">
                         <label>Experiencias kerigmáticas vividas (puedes marcar varias): *</label>
                         <div class="checkbox-grid" id="kerigma-grid">
-                            <div class="checkbox-item"><input type="checkbox" id="kerigma-samuel" name="kerigma" value="Samuel" onchange="LumenUI.toggleKerigmaFields()"><label for="kerigma-samuel">Samuel</label></div>
+                            <div class="checkbox-item"><input type="checkbox" id="kerigma-samuel" name="kerigma" value="Samuel" onchange="LumenUI.toggleKerigmaFields()"><label for="kerigma-samuel">Retiro de evangelización</label></div>
                             <div class="checkbox-item"><input type="checkbox" id="kerigma-emaus" name="kerigma" value="Emaús" onchange="LumenUI.toggleKerigmaFields()"><label for="kerigma-emaus">Emaús</label></div>
                             <div class="checkbox-item"><input type="checkbox" id="kerigma-otra" name="kerigma" value="Otra" onchange="LumenUI.toggleKerigmaFields()"><label for="kerigma-otra">Otra experiencia</label></div>
                             <div class="checkbox-item"><input type="checkbox" id="kerigma-ninguna" name="kerigma" value="Ninguna" onchange="LumenUI.toggleKerigmaFields()"><label for="kerigma-ninguna">Ninguna</label></div>
                         </div>
                         <div id="kerigma-sub-inputs" style="margin-top:10px; display:none;">
                             <div id="samuel-parroquia-wrap" class="sub-input" style="display:none;">
-                                <label>¿Hiciste Samuel en la Parroquia Lourdes?</label>
+                                <label>¿Hiciste esa experiencia en tu parroquia?</label>
                                 <div class="checkbox-group">
                                     <div class="checkbox-item"><input type="radio" name="samuel-parroquia" id="samuel-parroquia-si" value="si" onchange="LumenUI.toggleSamuelEdition(true)"><label for="samuel-parroquia-si">Sí</label></div>
                                     <div class="checkbox-item"><input type="radio" name="samuel-parroquia" id="samuel-parroquia-no" value="no" onchange="LumenUI.toggleSamuelEdition(false)"><label for="samuel-parroquia-no">No</label></div>
@@ -637,7 +629,6 @@
     <script src="js/ics.js"></script>
     <script src="js/offline.js"></script>
     <script src="js/search.js"></script>
-    <script src="js/views/landing.js"></script>
     <script src="js/views/inicio.js"></script>
     <script src="js/views/nosotros.js"></script>
     <script src="js/views/actividades.js"></script>

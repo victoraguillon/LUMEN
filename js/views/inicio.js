@@ -118,35 +118,33 @@ const InicioView = {
         const isMember = LumenAuth.isMember;
 
         if (!LumenAuth.currentUser) {
-            const upcomingPublic = LumenData.upcomingEventos(3);
-            let upcomingHTML = '';
-            if (upcomingPublic.length === 0) {
-                upcomingHTML = '<p class="v-muted v-m0" >No hay actividades programadas.</p>';
-            } else {
-                upcomingPublic.forEach(ev => {
-                    let dateStr = ev.tipo === 'recurrente' ? (ev.dia || '').substring(0,3) : (ev.fecha_inicio ? LumenUI.formatDate(ev.fecha_inicio).split(' ')[0] : 'Pronto');
-                    upcomingHTML += `
-                        <div class="mini-event-card v-cpointer v-flex-col v-aifs v-gap5" onclick="LumenData.selectedEventId='${ev.id}'; LumenRouter.navigateTo('detalle')" >
-                            <div class="v-flex v-gap15 v-fullw v-aic" >
-                                <div class="mini-event-date">
-                                    <span>${dateStr}</span>
-                                    <small>${ev.tipo === 'recurrente' ? 'Semanal' : 'Único'}</small>
-                                </div>
-                                <div class="mini-event-info">
-                                    <h4>${LumenUI.escapeHTML(ev.titulo)}</h4>
-                                    <p>${LumenUI.escapeHTML((ev.descripcion || '').substring(0, 40))}...</p>
-                                </div>
-                            </div>
-                        </div>
-                    `;
-                });
-            }
+            // Visitante sin cuenta: solo contenido devocional, abierto tal
+            // como siempre. La vida interna de la comunidad (actividades,
+            // avisos, intenciones…) vive tras iniciar sesión como miembro.
             const frase = (typeof obtenerFraseDelDia === 'function') ? obtenerFraseDelDia() : { frase: "Dios nos ama y nos acompaña siempre.", autor: "Lumen" };
+            const devocionales = [
+                { view: 'evangelio', icon: 'book', title: 'Evangelio del día', desc: 'Lecturas, salmo y Evangelio de hoy.' },
+                { view: 'devocional', icon: 'compass', title: 'Devocional', desc: 'Pasaje, santo y reflexión de cada día.' },
+                { view: 'rosario', icon: 'rosario', title: 'Rosario', desc: 'Reza paso a paso, con coronillas.' },
+                { view: 'oraciones', icon: 'oraciones', title: 'Oraciones', desc: 'Para cada momento de la vida.' },
+                { view: 'formacion', icon: 'catecismo', title: 'Formación', desc: 'Catecismo y vida cristiana, a tu ritmo.' },
+                { view: 'novenas', icon: 'novenas', title: 'Novenas', desc: 'Nueve días de oración y confianza.' },
+                { view: 'planes', icon: 'compass', title: 'Planes litúrgicos', desc: 'Adviento, Navidad, Cuaresma y Pascua.' },
+                { view: 'offline', icon: 'download', title: 'Descargas', desc: 'Lleva tu oración sin conexión.' }
+            ];
+            const devocionalHTML = devocionales.map(function(d) {
+                const icon = (typeof LumenIcons !== 'undefined' && LumenIcons[d.icon]) ? LumenIcons[d.icon] : '';
+                return `<a href="${LumenRouter.hrefFor([d.view])}" data-view="${d.view}" class="module-link">
+                    <span class="module-icon">${icon}</span>
+                    <span class="module-info"><h3>${d.title}</h3><p>${d.desc}</p></span>
+                    <span class="module-arrow" aria-hidden="true">→</span>
+                </a>`;
+            }).join('');
             return `
                 <div class="view">
                     <div class="v-header reveal">
-                        <h1 class="v-title">¡Bienvenido a <em>LUMEN</em>    !</h1>
-                        <p class="v-sub">Descubre nuestra comunidad, actividades y crecimiento espiritual.</p>
+                        <h1 class="v-title">¡Bienvenido a <em>LUMEN</em>!</h1>
+                        <p class="v-sub">Tu espacio diario de oración: el Evangelio de hoy, el devocional, el rosario y formación para caminar con Dios.</p>
                     </div>
 
                     ${this._todayPanel()}
@@ -169,42 +167,40 @@ const InicioView = {
 
                         <div class="bento-box bento-tall reveal reveal-delay-1">
                             <div class="bento-title">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="24" height="24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-                                Próximas Actividades
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="24" height="24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                                Explora LUMEN
                             </div>
-                            <div class="v-flex v-flex-col v-gap15" >
-                                ${upcomingHTML}
+                            <div class="modules-grid">
+                                ${devocionalHTML}
                             </div>
-                            <button class="btn btn-outline btn-block v-mtauto"  onclick="LumenRouter.navigateTo('actividades')">Ver todas</button>
                         </div>
 
                         <div class="bento-box reveal reveal-delay-2">
                             <div class="bento-title">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="24" height="24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                                Muro de Intenciones
+                                Mis favoritos
                             </div>
-                            <p>Oremos unos por otros. Comparte tu intención.</p>
-                            <button class="btn btn-primary btn-block v-mtauto"  onclick="LumenRouter.navigateTo('intenciones')">Ir al Muro</button>
+                            <p>Vuelve a las oraciones y contenidos que guardaste en este dispositivo.</p>
+                            <button class="btn btn-primary btn-block v-mtauto"  onclick="LumenRouter.navigateTo('favoritos')">Ver favoritos</button>
                         </div>
 
                         <div class="bento-box reveal reveal-delay-3">
                             <div class="bento-title">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="24" height="24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                                Contacto
+                                Examen de conciencia
                             </div>
-                            <p>¿Dudas o quieres saber más sobre Juvemar? Escríbenos.</p>
-                            <button class="btn btn-primary btn-block v-mtauto"  onclick="LumenRouter.navigateTo('contacto')">Contáctanos</button>
+                            <p>Una pausa serena para revisar tu día y prepararte para la confesión.</p>
+                            <button class="btn btn-primary btn-block v-mtauto"  onclick="LumenRouter.navigateTo('examen')">Hacer examen</button>
                         </div>
 
                         <div class="bento-box reveal">
                             <div class="bento-title">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="24" height="24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-                                Únete a la Comunidad
+                                Acceso para miembros
                             </div>
-                            <p>Crea tu cuenta en tres pasos, participa en actividades y sé parte de la familia Juvemar.</p>
+                            <p>Si ya formas parte de la comunidad, inicia sesión para ver tus avisos, actividades y recursos.</p>
                             <div class="btn-row">
-                                <button class="btn btn-primary" onclick="LumenUI.openModal('register-modal')">Crear mi cuenta</button>
-                                <button class="btn btn-outline" onclick="LumenUI.openModal('login-modal')">Ya tengo cuenta</button>
+                                <button class="btn btn-primary" onclick="LumenUI.openModal('login-modal')">Iniciar sesión</button>
                             </div>
                         </div>
                     </div>

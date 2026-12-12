@@ -137,7 +137,7 @@ const LumenData = {
         }).catch(() => null);
     },
     _viewOf: function(kind) {
-        return { eventos: 'actividades', recursos: 'recursos', notificaciones: 'notificaciones', articulos: 'blog', profiles: 'gestion', inscripciones: 'actividades' }[kind] || 'landing';
+        return { eventos: 'actividades', recursos: 'recursos', notificaciones: 'notificaciones', articulos: 'blog', profiles: 'gestion', inscripciones: 'actividades' }[kind] || 'inicio';
     },
     _applyFromCache: function(kind, cached) {
         switch (kind) {

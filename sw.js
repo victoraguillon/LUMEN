@@ -47,7 +47,8 @@
 // v74: Evangelio con selector de fecha (consultar lecturas de cualquier día)
 // v75: centrado del selector de fecha en iOS (ancho completo + stretch en móvil)
 // v76: selector de fecha con appearance:none en móvil (Safari iOS lo ensanchaba)
-const CACHE = "lumen-cache-v76";
+// v77: sin landing (la app abre en el inicio devocional); comunidad tras login
+const CACHE = "lumen-cache-v77";
 
 // Endpoint de eco: la API confirma el recibo (diagnóstico de entrega).
 const PUSH_ENDPOINT = "https://lumenve.vercel.app/api/send-push";
@@ -70,7 +71,6 @@ const SHELL = [
   "/js/push.js",
   "/js/app.js",
   "/js/links_data.js",
-  "/js/views/landing.js",
   "/js/views/inicio.js",
   "/js/views/nosotros.js",
   "/js/views/actividades.js",

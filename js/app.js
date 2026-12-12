@@ -34,7 +34,7 @@ const LumenAssets = {
 };
 
 const LumenRouter = {
-    currentView: 'landing',
+    currentView: 'inicio',
     _activeView: null,
     _pendingHash: null,
     _mode: 'path',
@@ -43,13 +43,12 @@ const LumenRouter = {
     _hasRendered: false,
     _revealObserver: null,
     _meta: {
-        landing: { title: 'Inicio · Comunidad juvenil católica en Maracaibo', desc: 'LUMEN reúne a Juvemar y El Llamado de Samuel en la Parroquia Nuestra Señora de Lourdes, Maracaibo: formación, oración, actividades y comunidad.' },
-        inicio: { title: 'Inicio', desc: 'Tu espacio personal en LUMEN: avisos, actividades y acompañamiento de la comunidad.' },
-        nosotros: { title: 'Nosotros', desc: 'Conoce Juvemar, El Llamado de Samuel y la historia de la comunidad juvenil LUMEN.' },
+        inicio: { title: 'Inicio', desc: 'LUMEN: el Evangelio del día, tu devocional, oraciones, rosario y formación católica para alimentarte cada día.' },
+        nosotros: { title: 'Nosotros', desc: 'Conoce a la comunidad que camina detrás de LUMEN: su historia, su espiritualidad y su servicio.' },
         actividades: { title: 'Actividades', desc: 'Próximos retiros, misiones, reuniones y encuentros de la comunidad LUMEN.' },
         calendario: { title: 'Calendario', desc: 'Agenda de actividades, celebraciones y encuentros de LUMEN.' },
         detalle: { title: 'Detalle de la actividad', desc: 'Información, requisitos e inscripción a una actividad de LUMEN.' },
-        recursos: { title: 'Recursos', desc: 'Materiales de formación y oración para los miembros de Juvemar.' },
+        recursos: { title: 'Recursos', desc: 'Materiales de formación y oración para los miembros de la comunidad.' },
         formacion: { title: 'Formación', desc: 'Formación católica paso a paso: catecismo, moral, apologética y vida cristiana.' },
         oraciones: { title: 'Oraciones', desc: 'Oraciones católicas para cada momento de la vida y del año litúrgico.' },
         rosario: { title: 'Rosario', desc: 'Reza el Rosario convencional, el eucarístico y las coronillas de la Divina Misericordia, San Miguel, el Espíritu Santo y San José.' },
@@ -63,22 +62,85 @@ const LumenRouter = {
         encuestas: { title: 'Encuestas', desc: 'Participa en las consultas de la comunidad LUMEN.' },
         perfil: { title: 'Mi perfil', desc: 'Gestiona tus datos y tu participación en LUMEN.' },
         gestion: { title: 'Gestión', desc: 'Panel de coordinación de LUMEN.' },
-        contacto: { title: 'Contacto', desc: 'Escríbenos y sigue a LUMEN, Juvemar y El Llamado de Samuel en Instagram.' },
+        contacto: { title: 'Contacto', desc: 'Escríbenos: cuéntanos tus dudas o cómo podemos ayudarte en tu camino de fe.' },
         blog: { title: 'Blog', desc: 'Reflexiones, testimonios y vida de comunidad escritos por nuestros hermanos.' },
         devocional: { title: 'Devocional', desc: 'Pasaje, santo del día y reflexión para caminar con Dios.' },
         evangelio: { title: 'Evangelio del día', desc: 'Lecturas y Evangelio del día con reflexión.' }
     },
+    // Acceso por vista: 'admin' (coordinadores), 'member' (miembros aprobados),
+    // 'user' (cualquier sesión iniciada). Las vistas sin entrada son públicas:
+    // todo el contenido devocional (evangelio, devocional, formación, oraciones,
+    // rosario, novenas, examen, planes, favoritos, descargas e inicio) se abre
+    // sin cuenta, tal como siempre. La gestión y la vida interna de la comunidad
+    // (actividades, calendario, blog, intenciones, encuestas, avisos, recursos,
+    // nosotros, contacto) solo se ven tras iniciar sesión como miembro; los
+    // mensajes y notificaciones para los miembros no cambian.
     _roles: {
         gestion: 'admin',
+        actividades: 'member',
+        calendario: 'member',
+        detalle: 'member',
+        blog: 'member',
+        intenciones: 'member',
+        encuestas: 'member',
         notificaciones: 'member',
         recursos: 'member',
+        nosotros: 'member',
+        contacto: 'member',
         perfil: 'user'
+    },
+
+    // La antigua landing desapareció: el inicio es la portada. Se conserva el
+    // alias para no romper enlaces viejos (#/landing, /landing, marcadores).
+    _normalizeView: function(viewName) {
+        return viewName === 'landing' ? 'inicio' : viewName;
+    },
+
+    _roleAllows: function(viewName) {
+        const role = this._roles[viewName];
+        if (!role) return true;
+        // Mientras la sesión aún se resuelve no se bloquea: cada vista pinta
+        // su propio aviso de acceso y, en cuanto el perfil carga (o se
+        // confirma que no hay sesión), _guardCurrent()/navigateTo reevalúan.
+        if (typeof LumenAuth === 'undefined' || !LumenAuth.ready) return true;
+        if (role === 'admin') return !!LumenAuth.isAdmin;
+        if (role === 'member') return !!LumenAuth.isMember;
+        if (role === 'user') return !!LumenAuth.currentUser;
+        return true;
+    },
+
+    // Reevalúa la vista actual cuando cambia la sesión (login, logout,
+    // aprobación de cuenta): si ya no cumple el rol, vuelve al inicio.
+    _guardCurrent: function() {
+        const viewName = this._normalizeView(this.currentView);
+        if (viewName && !this._roleAllows(viewName)) {
+            this.navigateTo('inicio', false, { replace: true });
+            return true;
+        }
+        return false;
+    },
+
+    _denyAccess: function(viewName) {
+        const role = this._roles[viewName];
+        if (typeof LumenUI !== 'undefined' && LumenUI.showToast) {
+            if (!LumenAuth.currentUser) {
+                LumenUI.showToast('Inicia sesión para acceder a esta sección.', 'error');
+                LumenUI.openModal('login-modal');
+            } else if (role === 'admin') {
+                LumenUI.showToast('Solo los coordinadores pueden entrar a Gestión.', 'error');
+            } else if (LumenAuth.userProfile && LumenAuth.userProfile.status === 'pending') {
+                LumenUI.showToast('Tu solicitud está en espera de aprobación. Se activará automáticamente.', 'error');
+            } else {
+                LumenUI.showToast('Esta sección es para miembros de la comunidad.', 'error');
+            }
+        }
+        this.navigateTo('inicio', false, { replace: true });
     },
 
     // Agrupación de vistas para la barra inferior. "oracion" no ocupa un slot:
     // ilumina el botón central mientras el usuario reza o se forma.
     _navGroups: {
-        inicio: ['landing', 'inicio'],
+        inicio: ['inicio', 'landing'],
         formacion: ['formacion'],
         oracion: ['evangelio', 'devocional', 'rosario', 'oraciones', 'examen', 'novenas', 'planes', 'favoritos'],
         comunidad: ['actividades', 'detalle', 'calendario', 'blog', 'notificaciones', 'intenciones', 'encuestas', 'recursos', 'offline', 'contacto', 'nosotros'],
@@ -108,7 +170,7 @@ const LumenRouter = {
 
     _switchView: function(viewName) {
         switch(viewName) {
-            case 'landing': return { obj: typeof LandingView !== 'undefined' ? LandingView : null, title: "Inicio" };
+            case 'landing': return { obj: typeof InicioView !== 'undefined' ? InicioView : null, title: "Inicio" };
             case 'inicio': return { obj: typeof InicioView !== 'undefined' ? InicioView : null, title: "Dashboard" };
             case 'nosotros': return { obj: typeof NosotrosView !== 'undefined' ? NosotrosView : null, title: "Nosotros" };
             case 'actividades': return { obj: typeof ActividadesView !== 'undefined' ? ActividadesView : null, title: "Actividades" };
@@ -185,7 +247,7 @@ const LumenRouter = {
         if (opts && opts.fromPop) return;
         if (!this._activeView) return;
         const route = this._routeParts();
-        const root = this.currentView === 'landing' ? '' : this.currentView;
+        const root = this.currentView === 'inicio' ? '' : this.currentView;
         const all = [root].concat(route.parts).filter(Boolean);
         const url = this.hrefFor(all, route.query);
         if (this._mode === 'hash') {
@@ -201,14 +263,14 @@ const LumenRouter = {
 
     _canonicalUrl: function() {
         const route = this._routeParts();
-        const root = this.currentView === 'landing' ? '' : this.currentView;
+        const root = this.currentView === 'inicio' ? '' : this.currentView;
         const clean = [root].concat(route.parts).filter(Boolean)
             .map(function(p) { return encodeURIComponent(p); }).join('/');
         return 'https://lumenve.vercel.app/' + clean;
     },
 
     _setMeta: function(viewName) {
-        const info = this._meta[viewName] || this._meta.landing;
+        const info = this._meta[viewName] || this._meta.inicio;
         let title = info.title;
         if (viewName === 'detalle') {
             const selected = LumenData.eventos.find((ev) => ev.id === LumenData.selectedEventId);
@@ -234,11 +296,11 @@ const LumenRouter = {
 
     _applyRoute: function(fromPop) {
         const parsed = this._routeFromLocation();
-        const viewName = parsed.parts[0] || 'landing';
+        const viewName = this._normalizeView(parsed.parts[0] || 'inicio');
         const params = parsed.parts.slice(1);
         const viewObj = this.viewFor(viewName);
         if (!viewObj) {
-            this.navigateTo('landing', false, { replace: true });
+            this.navigateTo('inicio', false, { replace: true });
             return;
         }
         const seq = ++this._navSeq;
@@ -258,7 +320,7 @@ const LumenRouter = {
             if (typeof LumenUI !== 'undefined' && LumenUI.showToast) {
                 LumenUI.showToast('No se pudo cargar esta sección. Revisa tu conexión.', 'error');
             }
-            this.navigateTo('landing', false, { replace: true });
+            this.navigateTo('inicio', false, { replace: true });
         });
     },
 
@@ -282,7 +344,15 @@ const LumenRouter = {
     // Punto de entrada de navegación. Garantiza que el dataset de la vista
     // esté cargado antes de renderizar (portada, rosario, formación…).
     navigateTo: function(viewName, skipTransition, opts) {
+        viewName = this._normalizeView(viewName);
         opts = opts || {};
+        // Guard temprano: sin rol suficiente se deniega ya, sin descargar los
+        // assets/datos de la vista protegida (el guard de _navigateToNow
+        // queda como segunda barrera tras la carga).
+        if (!this._roleAllows(viewName)) {
+            this._denyAccess(viewName);
+            return;
+        }
         if (this._awaitingAssets && viewName === this._awaitingAssets) return;
         const seq = ++this._navSeq;
         if (this._assetsReady[viewName] || typeof LumenAssets === 'undefined') {
@@ -305,7 +375,16 @@ const LumenRouter = {
     },
 
     _navigateToNow: function(viewName, skipTransition, opts) {
+        viewName = this._normalizeView(viewName);
         opts = opts || {};
+        // Guard de acceso: las rutas de gestión/comunidad exigen el rol
+        // declarado en _roles. Sin sesión (o sin ser miembro) se vuelve al
+        // inicio con aviso; el contenido protegido nunca llega a pintarse
+        // una vez resuelta la sesión.
+        if (!this._roleAllows(viewName)) {
+            this._denyAccess(viewName);
+            return;
+        }
         const seq = this._navSeq;
         this.currentView = viewName;
         const container = document.getElementById('app-container');
@@ -318,7 +397,7 @@ const LumenRouter = {
 
         if (!viewObj || !viewObj.render) {
             document.title = 'LUMEN | Página no encontrada';
-            container.innerHTML = `<div class="state-container"><h1 class="v-title">404 · Página no encontrada</h1><p>La vista no existe o se movió.</p><button class="btn btn-primary" onclick="LumenRouter.navigateTo('landing')">Volver al inicio</button></div>`;
+            container.innerHTML = `<div class="state-container"><h1 class="v-title">404 · Página no encontrada</h1><p>La vista no existe o se movió.</p><button class="btn btn-primary" onclick="LumenRouter.navigateTo('inicio')">Volver al inicio</button></div>`;
             this._activeView = null;
             return;
         }

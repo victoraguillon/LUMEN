@@ -7,7 +7,7 @@ import { test, expect } from '@playwright/test';
 // real, así que la geometría final debe leerse en una tarjeta recién construida,
 // sin medir antes.
 
-async function boot(page, view = 'landing') {
+async function boot(page, view = 'inicio') {
   await page.goto('/');
   await page.waitForFunction(() =>
     typeof LumenRouter !== 'undefined' && typeof LumenShare !== 'undefined' && !!LumenRouter.navigateTo

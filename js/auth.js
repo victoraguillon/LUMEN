@@ -31,10 +31,12 @@ const LumenAuth = {
                     if (typeof LumenStore !== 'undefined' && LumenStore.cachedDel) LumenStore.cachedDel('inscripciones');
                 }
                 this.updateUI();
-                if (event !== 'INITIAL_SESSION') {
-                    let v = LumenRouter.currentView;
-                    if (['perfil', 'gestion', 'encuestas', 'intenciones', 'notificaciones', 'recursos'].includes(v)) v = 'landing';
-                    LumenRouter.navigateTo(v);
+                // Sin sesión, una ruta profunda a una vista de comunidad/
+                // gestión (o lo que quedó abierto tras cerrar sesión) vuelve
+                // al inicio devocional: el guard del router hace el resto.
+                const guardBlocked = typeof LumenRouter !== 'undefined' && LumenRouter._guardCurrent ? LumenRouter._guardCurrent() : false;
+                if (event !== 'INITIAL_SESSION' && !guardBlocked) {
+                    LumenRouter.navigateTo(LumenRouter.currentView);
                 }
                 if (typeof LumenUI !== 'undefined' && LumenUI.restoreRegisterDraft) LumenUI.restoreRegisterDraft();
             }
@@ -111,57 +113,31 @@ const LumenAuth = {
             .catch(() => {});
     },
     updateUI: function() {
-        const adminLink = document.getElementById('admin-nav-link');
-        const notifLink = document.getElementById('notificaciones-nav-link');
-        const intencionesLink = document.getElementById('intenciones-nav-link');
-        const encuestasLink = document.getElementById('encuestas-nav-link');
-        const recursosLink = document.getElementById('recursos-nav-link');
-        const drawerAdminLink = document.getElementById('drawer-admin-link');
-        const drawerNotifLink = document.getElementById('drawer-notif-link');
-        const drawerIntencionesLink = document.getElementById('drawer-intenciones-link');
-        const drawerEncuestasLink = document.getElementById('drawer-encuestas-link');
-        const drawerRecursosLink = document.getElementById('drawer-recursos-link');
-        const communityNotifLink = document.getElementById('community-notif-link');
-        const communityIntencionesLink = document.getElementById('community-intenciones-link');
-        const communityEncuestasLink = document.getElementById('community-encuestas-link');
-        const communityRecursosLink = document.getElementById('community-recursos-link');
-
-        if (this.currentUser) {
-            const isMember = this.isMember;
-
-            adminLink.style.display = this.isAdmin ? 'block' : 'none';
-            if(drawerAdminLink) drawerAdminLink.style.display = this.isAdmin ? 'block' : 'none';
-            if (typeof LumenUI !== 'undefined' && LumenUI.updateGestionBadge) LumenUI.updateGestionBadge();
-
-            notifLink.style.display = isMember ? 'block' : 'none';
-            if(drawerNotifLink) drawerNotifLink.style.display = isMember ? 'block' : 'none';
-            if(recursosLink) recursosLink.style.display = isMember ? 'block' : 'none';
-            if(drawerRecursosLink) drawerRecursosLink.style.display = isMember ? 'block' : 'none';
-            if(communityNotifLink) communityNotifLink.style.display = isMember ? 'flex' : 'none';
-            if(communityRecursosLink) communityRecursosLink.style.display = isMember ? 'flex' : 'none';
-            encuestasLink.style.display = 'block';
-            if(drawerEncuestasLink) drawerEncuestasLink.style.display = 'block';
-            if(communityEncuestasLink) communityEncuestasLink.style.display = 'flex';
-            intencionesLink.style.display = 'block';
-            if(drawerIntencionesLink) drawerIntencionesLink.style.display = 'block';
-            if(communityIntencionesLink) communityIntencionesLink.style.display = 'flex';
-        } else {
-            adminLink.style.display = 'none';
-            if(drawerAdminLink) drawerAdminLink.style.display = 'none';
-            if (typeof LumenUI !== 'undefined' && LumenUI.updateGestionBadge) LumenUI.updateGestionBadge();
-            notifLink.style.display = 'none';
-            if(drawerNotifLink) drawerNotifLink.style.display = 'none';
-            if(communityNotifLink) communityNotifLink.style.display = 'none';
-            intencionesLink.style.display = 'block';
-            if(drawerIntencionesLink) drawerIntencionesLink.style.display = 'block';
-            if(communityIntencionesLink) communityIntencionesLink.style.display = 'flex';
-            encuestasLink.style.display = 'none';
-            if(drawerEncuestasLink) drawerEncuestasLink.style.display = 'none';
-            if(communityEncuestasLink) communityEncuestasLink.style.display = 'none';
-            if(recursosLink) recursosLink.style.display = 'none';
-            if(drawerRecursosLink) drawerRecursosLink.style.display = 'none';
-            if(communityRecursosLink) communityRecursosLink.style.display = 'none';
-        }
+        // Dos capas: lo devocional es público y no se toca; la vida interna
+        // de la comunidad (menús "Comunidad", actividades, avisos, recursos…)
+        // solo se muestra a miembros, y Gestión solo a coordinadores. Los
+        // elementos se etiquetan en el HTML con data-access="member|user|admin|anon"
+        // y aquí se alterna la clase access-hidden (display:none !important).
+        const isMember = !!this.isMember;
+        const isUser = !!this.currentUser;
+        const isAdmin = !!this.isAdmin;
+        const setAccess = function(level, allowed) {
+            document.querySelectorAll('[data-access="' + level + '"]').forEach(function(el) {
+                el.classList.toggle('access-hidden', !allowed);
+                // Limpia el display inline heredado (style="display:none") de
+                // enlaces antiguos para que la clase mande al mostrarlos.
+                if (allowed) el.style.display = '';
+            });
+        };
+        setAccess('member', isMember);
+        setAccess('user', isUser);
+        setAccess('admin', isAdmin);
+        setAccess('anon', !isUser);
+        document.body.classList.toggle('is-anon', !isUser);
+        document.body.classList.toggle('is-user', isUser);
+        document.body.classList.toggle('is-member', isMember);
+        document.body.classList.toggle('is-admin', isAdmin);
+        if (typeof LumenUI !== 'undefined' && LumenUI.updateGestionBadge) LumenUI.updateGestionBadge();
     },
     login: function(email, password) {
         return supabase.auth.signInWithPassword({ email, password })
@@ -359,7 +335,7 @@ const LumenAuth = {
                 .then(() => {
                     supabase.auth.signOut();
                     this.currentUser = null; this.userProfile = null; this.isAdmin = false;
-                    this.updateUI(); LumenRouter.navigateTo('landing');
+                    this.updateUI(); LumenRouter.navigateTo('inicio');
                     LumenUI.showToast("Cuenta eliminada.", "success");
                 })
                 .catch(err => {
@@ -371,7 +347,7 @@ const LumenAuth = {
                         .then(() => {
                             supabase.auth.signOut();
                             this.currentUser = null; this.userProfile = null; this.isAdmin = false;
-                            this.updateUI(); LumenRouter.navigateTo('landing');
+                            this.updateUI(); LumenRouter.navigateTo('inicio');
                             LumenUI.showToast("Cuenta eliminada.", "success");
                         })
                         .catch(() => LumenUI.showToast(LumenUI.getErrorMessage(err), 'error'));

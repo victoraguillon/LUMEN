@@ -6656,3 +6656,34 @@ body.dark-theme .module-icon { background: var(--surface-sunken); }
     .evangelio-card { transform: none !important; }
 }
 
+/* Acceso por rol (data-access): lo devocional es público; comunidad y
+   gestión solo se muestran según la sesión (js/auth.js updateUI). */
+.access-hidden { display: none !important; }
+.member-login-btn { white-space: nowrap; }
+.drawer-login-link {
+    background: none;
+    border: none;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    width: 100%;
+}
+@media (max-width: 430px) {
+    .member-login-btn { padding: 7px 10px; font-size: 12px; }
+}
+
+/* Inicio anónimo: la góndola de módulos va en una sola columna dentro de la
+   caja bento (auto-fit minmax(260px,1fr) ensancharía la columna y
+   desbordaría); min-width:0 evita el blowout de tracks 1fr. */
+.bento-grid > .bento-box { min-width: 0; }
+.bento-box .modules-grid { grid-template-columns: 1fr; max-width: none; margin: 0; }
+.bento-box .module-link {
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    background: var(--card-bg);
+    transition: border-color 250ms ease, transform 250ms ease;
+}
+.bento-box .module-link:hover,
+.bento-box .module-link:focus-visible { border-color: var(--accent-text); }
+

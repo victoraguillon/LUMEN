@@ -3,10 +3,10 @@ import { go } from '../_support/nav.js';
 import { shot } from '../_support/shot.js';
 
 test.describe('Visual · baselines por viewport', () => {
-  test('Landing', async ({ page }) => {
-    await go(page, 'landing');
-    await expect(page.getByText('Únete', { exact: false }).first()).toBeVisible();
-    await shot(page, 'landing.png', [
+  test('Inicio', async ({ page }) => {
+    await go(page, 'inicio');
+    await expect(page.getByText('Bienvenido a', { exact: false }).first()).toBeVisible();
+    await shot(page, 'inicio.png', [
       page.locator('#app-container img'),
       page.locator('.verse-card')
     ]);

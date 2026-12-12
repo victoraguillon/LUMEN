@@ -1,8 +1,8 @@
 {
-  "name": "LUMEN - Juvemar",
+  "name": "LUMEN",
   "short_name": "LUMEN",
   "id": "./",
-  "description": "Plataforma de la juventud parroquial Juvemar: actividades, avisos, intenciones y comunidad.",
+  "description": "El Evangelio del día, devocional, oraciones, rosario y formación católica para alimentarte cada día.",
   "lang": "es",
   "start_url": "./",
   "scope": "./",

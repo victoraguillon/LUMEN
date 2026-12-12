@@ -1,11 +1,13 @@
 /* Búsqueda global de contenido público.
-   Indexa Formación, Oraciones, Rosario/Coronillas, Novenas, Planes, Blog y
-   Actividades. Nunca indexa recursos, avisos, perfiles ni inscripciones. */
+   Indexa Formación, Oraciones, Rosario/Coronillas y Novenas/Planes.
+   Blog y Actividades solo se indexan para miembros de la comunidad.
+   Nunca indexa recursos, avisos, perfiles ni inscripciones. */
 const LumenSearch = {
     _index: null,
     _results: [],
     _loading: null,
     _ready: false,
+    _communityReady: false,
 
     _norm: function(value) {
         return String(value == null ? '' : value)
@@ -89,14 +91,15 @@ const LumenSearch = {
                 entries.push(this._entry('plan', p.id, p.title, p.shortTitle || '', (p.description || '') + ' ' + (p.steps || []).map(function(s) { return (s.title || '') + ' ' + (s.reflection || ''); }).join(' '), ['planes', p.id], null, 'compass'));
             }, this);
         }
-        // Actividades
-        if (typeof LumenData !== 'undefined' && LumenData.eventos) {
+        // Actividades y Blog: solo para miembros (la vida interna de la
+        // comunidad no se expone a visitantes ni en el buscador).
+        const isMember = typeof LumenAuth !== 'undefined' && !!LumenAuth.isMember;
+        if (isMember && typeof LumenData !== 'undefined' && LumenData.eventos) {
             LumenData.eventos.forEach(function(ev) {
                 entries.push(this._entry('actividad', ev.id, ev.titulo, ev.tipo === 'recurrente' ? 'Actividad semanal' : 'Actividad', [ev.descripcion, ev.ubicacion, ev.dia, ev.hora].filter(Boolean).join(' '), ['detalle', ev.id], null, 'calendar'));
             }, this);
         }
-        // Blog
-        if (typeof LumenData !== 'undefined' && LumenData.blogArticles) {
+        if (isMember && typeof LumenData !== 'undefined' && LumenData.blogArticles) {
             LumenData.blogArticles.forEach(function(a) {
                 entries.push(this._entry('blog', a.id, a.titulo || 'Artículo', a.autor || 'Blog LUMEN', [a.descripcion, a.contenido, a.texto].filter(Boolean).join(' '), ['blog'], null, 'book'));
             }, this);
@@ -106,20 +109,22 @@ const LumenSearch = {
     },
 
     ensureData: function() {
-        if (this._ready) return Promise.resolve();
+        const isMember = typeof LumenAuth !== 'undefined' && !!LumenAuth.isMember;
+        if (this._ready && (!isMember || this._communityReady)) return Promise.resolve();
         if (this._loading) return this._loading;
         const jobs = [];
-        if (typeof LumenAssets !== 'undefined') {
+        if (!this._ready && typeof LumenAssets !== 'undefined') {
             ['formacion', 'oraciones', 'rosario', 'novenas', 'planes'].forEach(function(view) {
                 jobs.push(LumenAssets.ensure(view));
             });
         }
-        if (typeof LumenData !== 'undefined' && LumenData.loadEventos) {
+        if (isMember && typeof LumenData !== 'undefined' && LumenData.loadEventos) {
             jobs.push(LumenData.loadEventos().catch(function() {}));
         }
-        if (typeof LumenData !== 'undefined' && LumenData.loadBlog) {
+        if (isMember && typeof LumenData !== 'undefined' && LumenData.loadBlog) {
             jobs.push(LumenData.loadBlog().catch(function() {}));
         }
+        if (isMember) this._communityReady = true;
         this._loading = Promise.allSettled(jobs).then(() => {
             this._build();
             this._ready = true;
@@ -160,8 +165,9 @@ const LumenSearch = {
         if (!input || !box) return;
         const q = input.value.trim();
         if (!q) {
+            const isMember = typeof LumenAuth !== 'undefined' && !!LumenAuth.isMember;
             box.innerHTML = `<div class="search-quick">
-                <span class="search-hint">Busca en toda la app: formación, oraciones, rosario, novenas, planes, blog y actividades.</span>
+                <span class="search-hint">${isMember ? 'Busca en toda la app: formación, oraciones, rosario, novenas, planes, blog y actividades.' : 'Busca en formación, oraciones, rosario, novenas y planes.'}</span>
                 <div class="search-quick-links">
                     <button type="button" onclick="LumenSearch.fill('rosario')">Rosario</button>
                     <button type="button" onclick="LumenSearch.fill('adviento')">Adviento</button>
