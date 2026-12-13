@@ -155,6 +155,9 @@ const LumenShare = {
             loads.push(document.fonts.load('500 22px "Poppins"'));
             loads.push(document.fonts.load('600 23px "Poppins"'));
             loads.push(document.fonts.load('700 22px "Poppins"'));
+            loads.push(document.fonts.load('300 29px "Inter"'));
+            loads.push(document.fonts.load('700 54px "Cormorant Garamond"'));
+            loads.push(document.fonts.load('700 66px "Cormorant Garamond"'));
         } catch (e) {}
         return Promise.all(loads).catch(function() {}).then(function() {
             return document.fonts.ready;
@@ -423,9 +426,9 @@ const LumenShare = {
                 guard++;
             }
         }
-        // Santo (v92): html2canvas justificado puede romper alguna línea más
-        // que el DOM; se deja un colchón mínimo para que el texto nunca se
-        // corte ni pise el pie en la captura final.
+        // Santo (v92): html2canvas puede romper alguna línea más que el DOM;
+        // se deja un colchón mínimo para que el texto nunca se corte ni pise
+        // el pie en la captura final (la biografía siempre va en 1 página).
         if (card.classList.contains('sc-th-santo')) {
             let guardSanto = 0;
             while (PAGE_H - measure(s) < 56 && guardSanto < 5) {

@@ -53,7 +53,8 @@
 // v91: solemnidades/fiestas del Día con protagonismo (Inicio, Devocional, calendario, imagen compartida) + imágenes en assets/fiestas/
 // v90: retratos corregidos de santos y autores (también en v90)
 // v92: Santo del Día en imagen compartida — texto continuo justificado junto al arco, nombre adaptativo y siempre una sola página
-const CACHE = "lumen-cache-v92";
+// v93: se revierte el justificado estirado de v92; biografía natural y continua junto al arco, tal como el boceto v5 (sin balanceo de líneas)
+const CACHE = "lumen-cache-v93";
 
 // Endpoint de eco: la API confirma el recibo (diagnóstico de entrega).
 const PUSH_ENDPOINT = "https://lumenve.vercel.app/api/send-push";
