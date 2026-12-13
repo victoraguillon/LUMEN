@@ -211,8 +211,17 @@ const LumenUI = {
     // Para cada release: sube APP_VERSION (en sintonía con el CACHE de sw.js)
     // y agrega su entrada en _novedadesPorVersion con los cambios vistos
     // desde el punto de vista del usuario.
-    APP_VERSION: 'v89',
+    APP_VERSION: 'v90',
     _novedadesPorVersion: {
+        'v90': {
+            title: '¡LUMEN se actualiza!',
+            subtitle: 'Esto es lo nuevo que encontrarás hoy:',
+            items: [
+                '<strong>Imágenes del santoral revisadas a fondo:</strong> tras una segunda auditoría completa, decenas de días muestran ahora una imagen más fiel a la persona celebrada.',
+                '<strong>Nombres del calendario ajustados:</strong> varias celebraciones actualizan su nombre junto con su imagen, como San Fidel de Sigmaringa, Santa Zita y San Pedro Celestino.',
+                '<strong>San Pedro y San Pablo juntos:</strong> la fiesta del 29 de junio muestra ahora a ambos apóstoles, como corresponde a su celebración.'
+            ]
+        },
         'v89': {
             title: '¡LUMEN se actualiza!',
             subtitle: 'Esto es lo nuevo que encontrarás hoy:',

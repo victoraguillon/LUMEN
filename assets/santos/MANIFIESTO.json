@@ -96,12 +96,12 @@
    "file": "assets/santos/01-09.jpg",
    "name": "San Adrián de Canterbury",
    "wiki_title": "Ilustración devota propia",
-   "via": "ilustracion-propia",
+   "via": "auditoria-2026-12-13",
    "image_url": "",
-   "source": "ilustracion propia (sin retrato historico conocido)",
-   "w": 700,
-   "h": 900,
-   "bytes": 67900
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 350,
+   "h": 513,
+   "bytes": 34572
   },
   "01-10": {
    "file": "assets/santos/01-10.jpg",
@@ -129,12 +129,12 @@
    "file": "assets/santos/01-12.jpg",
    "name": "San Alfredo",
    "wiki_title": "Ilustración devota propia",
-   "via": "ilustracion-propia",
+   "via": "auditoria-2026-12-13",
    "image_url": "",
-   "source": "ilustracion propia (sin retrato historico conocido)",
-   "w": 700,
-   "h": 900,
-   "bytes": 67241
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 457,
+   "h": 689,
+   "bytes": 146703
   },
   "01-13": {
    "file": "assets/santos/01-13.jpg",
@@ -151,12 +151,12 @@
    "file": "assets/santos/01-14.jpg",
    "name": "San Félix de Nola",
    "wiki_title": "Félix de Nola",
-   "via": "es-variant:Félix de Nola",
+   "via": "auditoria-2026-12-13",
    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/San_Felice%2C_Pomigliano_d%27Arco.JPG/960px-San_Felice%2C_Pomigliano_d%27Arco.JPG",
-   "source": "ya descargado",
-   "w": 525,
-   "h": 700,
-   "bytes": 64154
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 401,
+   "h": 583,
+   "bytes": 23679
   },
   "01-15": {
    "file": "assets/santos/01-15.jpg",
@@ -184,12 +184,12 @@
    "file": "assets/santos/01-17.jpg",
    "name": "San Antonio Abad",
    "wiki_title": "Anthony the Great",
-   "via": "fix-auditoria-2026-12-13",
+   "via": "auditoria-2026-12-13",
    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Saint_Anthony_%28Damaskinos%29.png/960px-Saint_Anthony_%28Damaskinos%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "source": "wikimedia (fix)",
-   "w": 701,
-   "h": 900,
-   "bytes": 148672
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 481,
+   "h": 663,
+   "bytes": 66476
   },
   "01-18": {
    "file": "assets/santos/01-18.jpg",
@@ -206,12 +206,12 @@
    "file": "assets/santos/01-19.jpg",
    "name": "San Mario",
    "wiki_title": "",
-   "via": "",
+   "via": "auditoria-2026-12-13",
    "image_url": "",
-   "source": "",
-   "w": 700,
-   "h": 900,
-   "bytes": 78757
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 600,
+   "h": 502,
+   "bytes": 34216
   },
   "01-20": {
    "file": "assets/santos/01-20.jpg",
@@ -272,23 +272,23 @@
    "file": "assets/santos/01-25.jpg",
    "name": "Conversión de San Pablo Apóstol",
    "wiki_title": "Pablo de Tarso",
-   "via": "es-fix:Pablo de Tarso",
+   "via": "auditoria-2026-12-13",
    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/ElGrecoPaul_%28cropped%29.jpg/500px-ElGrecoPaul_%28cropped%29.jpg",
-   "source": "wikimedia fijado",
-   "w": 500,
-   "h": 626,
-   "bytes": 78204
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 601,
+   "h": 900,
+   "bytes": 139692
   },
   "01-26": {
    "file": "assets/santos/01-26.jpg",
    "name": "Santos Timoteo y Tito",
    "wiki_title": "Tito de Creta",
-   "via": "es-search:Tito de Creta",
+   "via": "auditoria-2026-12-13",
    "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/da/Saint_Titus_%28Kosovo%2C_14th_c._Pech_Patriarch.%2C_S._Nicholas_church%29.jpg",
-   "source": "ya descargado",
-   "w": 402,
-   "h": 479,
-   "bytes": 52755
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 523,
+   "h": 382,
+   "bytes": 55708
   },
   "01-27": {
    "file": "assets/santos/01-27.jpg",
@@ -327,12 +327,12 @@
    "file": "assets/santos/01-30.jpg",
    "name": "Santa Martina",
    "wiki_title": "Martina of Rome",
-   "via": "en-fix:Saint Martina",
+   "via": "auditoria-2026-12-13",
    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/El_Greco_-_Madonna_and_Child_with_Saint_Martina_and_Saint_Agnes_%28NGA%29.jpg/500px-El_Greco_-_Madonna_and_Child_with_Saint_Martina_and_Saint_Agnes_%28NGA%29.jpg",
-   "source": "wikimedia fijado",
-   "w": 379,
-   "h": 700,
-   "bytes": 77842
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 492,
+   "h": 623,
+   "bytes": 32483
   },
   "01-31": {
    "file": "assets/santos/01-31.jpg",
@@ -404,23 +404,23 @@
    "file": "assets/santos/02-06.jpg",
    "name": "San Pablo Miki y compañeros",
    "wiki_title": "Pablo Miki",
-   "via": "es-variant:Pablo Miki",
+   "via": "auditoria-2026-12-13",
    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Bamberg_St_Martin_Figur_Paul_Miki.jpg/960px-Bamberg_St_Martin_Figur_Paul_Miki.jpg",
-   "source": "ya descargado",
-   "w": 432,
-   "h": 700,
-   "bytes": 33782
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 386,
+   "h": 518,
+   "bytes": 34377
   },
   "02-07": {
    "file": "assets/santos/02-07.jpg",
    "name": "San Ricardo",
    "wiki_title": "Ricardo el Peregrino",
-   "via": "es-manual:Ricardo de Wessex",
+   "via": "auditoria-2026-12-13",
    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Waldburg_Pfarrkirche_Hochaltar_Richard.jpg/500px-Waldburg_Pfarrkirche_Hochaltar_Richard.jpg",
-   "source": "wikimedia thumb500",
-   "w": 391,
-   "h": 700,
-   "bytes": 71380
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 507,
+   "h": 605,
+   "bytes": 34679
   },
   "02-08": {
    "file": "assets/santos/02-08.jpg",
@@ -448,34 +448,34 @@
    "file": "assets/santos/02-10.jpg",
    "name": "Santa Escolástica",
    "wiki_title": "Escolástica",
-   "via": "es-variant:Escolástica",
+   "via": "auditoria-2026-12-13",
    "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/24/Philo_mediev.jpg",
-   "source": "ya descargado",
-   "w": 700,
-   "h": 647,
-   "bytes": 176164
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 540,
+   "h": 376,
+   "bytes": 134510
   },
   "02-11": {
    "file": "assets/santos/02-11.jpg",
    "name": "Nuestra Señora de Lourdes",
    "wiki_title": "Nuestra Señora de Lourdes",
-   "via": "es-exact",
+   "via": "auditoria-2026-12-13",
    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/France-002009_-_Our_Lady_of_Lourdes_%2815774765182%29.jpg/960px-France-002009_-_Our_Lady_of_Lourdes_%2815774765182%29.jpg",
-   "source": "ya descargado",
-   "w": 467,
-   "h": 700,
-   "bytes": 128255
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 506,
+   "h": 900,
+   "bytes": 123729
   },
   "02-12": {
    "file": "assets/santos/02-12.jpg",
    "name": "San Eulalio",
-   "wiki_title": "Eulalia of Barcelona",
-   "via": "fix-auditoria-2026-12-13",
-   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Bernat_Martorell_-_Martyrdom_of_Saint_Eulalia_-_Google_Art_Project.jpg/960px-Bernat_Martorell_-_Martyrdom_of_Saint_Eulalia_-_Google_Art_Project.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "source": "wikimedia (fix)",
-   "w": 610,
-   "h": 900,
-   "bytes": 224284
+   "wiki_title": "Santa Eulalia de Barcelona",
+   "via": "auditoria-2026-12-13",
+   "image_url": "",
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 346,
+   "h": 578,
+   "bytes": 57686
   },
   "02-13": {
    "file": "assets/santos/02-13.jpg",
@@ -535,35 +535,35 @@
   "02-18": {
    "file": "assets/santos/02-18.jpg",
    "name": "Santa Simeona",
-   "wiki_title": "Ilustración devota propia",
-   "via": "ilustracion-propia",
+   "wiki_title": "San Simeón de Jerusalén",
+   "via": "auditoria-2026-12-13",
    "image_url": "",
-   "source": "ilustracion propia (sin retrato historico conocido)",
-   "w": 700,
-   "h": 900,
-   "bytes": 81870
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 623,
+   "h": 864,
+   "bytes": 157380
   },
   "02-19": {
    "file": "assets/santos/02-19.jpg",
    "name": "San Barbado de Benevento",
    "wiki_title": "Ilustración devota propia",
-   "via": "ilustracion-propia",
+   "via": "auditoria-2026-12-13",
    "image_url": "",
-   "source": "ilustracion propia (sin retrato historico conocido)",
-   "w": 700,
-   "h": 900,
-   "bytes": 73284
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 426,
+   "h": 469,
+   "bytes": 24188
   },
   "02-20": {
    "file": "assets/santos/02-20.jpg",
    "name": "San Eleuterio de Tournai",
    "wiki_title": "Eleuterio de Tournai",
-   "via": "es-variant:Eleuterio de Tournai",
+   "via": "auditoria-2026-12-13",
    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/St_Eleutherius_of_Tournai_Baptizing_Converts_%28detail%29%2C_workshop_of_Arnold_of_Nijmegen%2C_Flemish%2C_c._1500-1525_-_Nelson-Atkins_Museum_of_Art_-_DSC08491.JPG/960px-St_Eleutherius_of_Tournai_Baptizing_Converts_%28detail%29%2C_workshop_of_Arnold_of_Nijmegen%2C_Flemish%2C_c._1500-1525_-_Nelson-Atkins_Museum_of_Art_-_DSC08491.JPG",
-   "source": "ya descargado",
-   "w": 700,
-   "h": 525,
-   "bytes": 130776
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 480,
+   "h": 360,
+   "bytes": 33539
   },
   "02-21": {
    "file": "assets/santos/02-21.jpg",
@@ -580,12 +580,12 @@
    "file": "assets/santos/02-22.jpg",
    "name": "Cátedra de San Pedro",
    "wiki_title": "Cátedra de San Pedro",
-   "via": "es-exact",
+   "via": "auditoria-2026-12-13",
    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Saint_Peter%27s_Basilica_Papal_Altar_2020_P03.jpg/960px-Saint_Peter%27s_Basilica_Papal_Altar_2020_P03.jpg",
-   "source": "ya descargado",
-   "w": 467,
-   "h": 700,
-   "bytes": 97285
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 250,
+   "h": 329,
+   "bytes": 21428
   },
   "02-23": {
    "file": "assets/santos/02-23.jpg",
@@ -602,12 +602,12 @@
    "file": "assets/santos/02-24.jpg",
    "name": "San Modesto",
    "wiki_title": "Ilustración devota propia",
-   "via": "fix-auditoria-2026-12-13",
+   "via": "auditoria-2026-12-13",
    "image_url": "",
-   "source": "ilustración propia (fix)",
-   "w": 700,
-   "h": 900,
-   "bytes": 77296
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 678,
+   "h": 452,
+   "bytes": 23040
   },
   "02-25": {
    "file": "assets/santos/02-25.jpg",
@@ -646,12 +646,12 @@
    "file": "assets/santos/02-28.jpg",
    "name": "San Román de Condat",
    "wiki_title": "Román de Condat",
-   "via": "es-variant:Román de Condat",
+   "via": "auditoria-2026-12-13",
    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/P1290107_Savenni%C3%A8res_eglise_St-Pierre-St-Romain_statue_St-Romain_rwk.jpg/960px-P1290107_Savenni%C3%A8res_eglise_St-Pierre-St-Romain_statue_St-Romain_rwk.jpg",
-   "source": "ya descargado",
-   "w": 521,
-   "h": 700,
-   "bytes": 51908
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 311,
+   "h": 557,
+   "bytes": 31636
   },
   "03-01": {
    "file": "assets/santos/03-01.jpg",
@@ -723,23 +723,23 @@
    "file": "assets/santos/03-07.jpg",
    "name": "Santas Perpetua y Felicidad",
    "wiki_title": "Perpetua and Felicity",
-   "via": "fix-auditoria-2026-12-13",
+   "via": "auditoria-2026-12-13",
    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Perpetua%2C_Felicitas%2C_Revocatus%2C_Saturninus_and_Secundulus_%28Menologion_of_Basil_II%29.jpg/960px-Perpetua%2C_Felicitas%2C_Revocatus%2C_Saturninus_and_Secundulus_%28Menologion_of_Basil_II%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "source": "wikimedia (fix)",
-   "w": 426,
-   "h": 587,
-   "bytes": 131549
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 350,
+   "h": 415,
+   "bytes": 23135
   },
   "03-08": {
    "file": "assets/santos/03-08.jpg",
    "name": "San Juan de Dios",
    "wiki_title": "Juan de Dios",
-   "via": "es-variant:Juan de Dios",
+   "via": "auditoria-2026-12-13",
    "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/58/John_of_god_murillo.jpg",
-   "source": "ya descargado",
-   "w": 570,
-   "h": 700,
-   "bytes": 30776
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 250,
+   "h": 399,
+   "bytes": 36740
   },
   "03-09": {
    "file": "assets/santos/03-09.jpg",
@@ -800,12 +800,12 @@
    "file": "assets/santos/03-14.jpg",
    "name": "Santa Matilde de Sajonia",
    "wiki_title": "Matilda of Ringelheim",
-   "via": "en-fix:Matilda of Ringelheim",
+   "via": "auditoria-2026-12-13",
    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Ptacnik_Mechtilda.jpg/500px-Ptacnik_Mechtilda.jpg",
-   "source": "wikimedia fijado",
-   "w": 500,
-   "h": 458,
-   "bytes": 70158
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 241,
+   "h": 400,
+   "bytes": 14955
   },
   "03-15": {
    "file": "assets/santos/03-15.jpg",
@@ -822,23 +822,23 @@
    "file": "assets/santos/03-16.jpg",
    "name": "San Heriberto",
    "wiki_title": "Heribert of Cologne",
-   "via": "en-fix:Heribert of Cologne",
+   "via": "auditoria-2026-12-13",
    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Rathausturm_K%C3%B6ln_-_Heribert_%28detail%29.jpg/500px-Rathausturm_K%C3%B6ln_-_Heribert_%28detail%29.jpg",
-   "source": "wikimedia fijado",
-   "w": 376,
-   "h": 700,
-   "bytes": 112599
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 495,
+   "h": 619,
+   "bytes": 57204
   },
   "03-17": {
    "file": "assets/santos/03-17.jpg",
    "name": "San Patricio",
    "wiki_title": "Patricio de Irlanda",
-   "via": "es-search:Patricio de Irlanda",
+   "via": "auditoria-2026-12-13",
    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Saint_Patrick_Catholic_Church_%28Junction_City%2C_Ohio%29_-_stained_glass%2C_Saint_Patrick_-_detail.jpg/960px-Saint_Patrick_Catholic_Church_%28Junction_City%2C_Ohio%29_-_stained_glass%2C_Saint_Patrick_-_detail.jpg",
-   "source": "ya descargado",
-   "w": 559,
-   "h": 700,
-   "bytes": 138906
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 399,
+   "h": 501,
+   "bytes": 55921
   },
   "03-18": {
    "file": "assets/santos/03-18.jpg",
@@ -855,12 +855,12 @@
    "file": "assets/santos/03-19.jpg",
    "name": "San José",
    "wiki_title": "José",
-   "via": "es-variant:José",
+   "via": "auditoria-2026-12-13",
    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/San_jose_misal_diario_dominicano_1958.png/500px-San_jose_misal_diario_dominicano_1958.png",
-   "source": "wikimedia thumb500",
-   "w": 439,
-   "h": 700,
-   "bytes": 112970
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 522,
+   "h": 653,
+   "bytes": 90938
   },
   "03-20": {
    "file": "assets/santos/03-20.jpg",
@@ -877,12 +877,12 @@
    "file": "assets/santos/03-21.jpg",
    "name": "Santa Enda de Aran",
    "wiki_title": "File:04 SS Fachnea & Enda by Harry Clarke, St Joseph's Church, Carrickmacross, Stained Glass Window.jpg",
-   "via": "fix-auditoria-2026-12-13",
+   "via": "auditoria-2026-12-13",
    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/04_SS_Fachnea_%26_Enda_by_Harry_Clarke%2C_St_Joseph%27s_Church%2C_Carrickmacross%2C_Stained_Glass_Window.jpg/960px-04_SS_Fachnea_%26_Enda_by_Harry_Clarke%2C_St_Joseph%27s_Church%2C_Carrickmacross%2C_Stained_Glass_Window.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "source": "wikimedia (fix)",
-   "w": 436,
-   "h": 900,
-   "bytes": 134213
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 174,
+   "h": 230,
+   "bytes": 25798
   },
   "03-22": {
    "file": "assets/santos/03-22.jpg",
@@ -921,12 +921,12 @@
    "file": "assets/santos/03-25.jpg",
    "name": "Anunciación del Señor",
    "wiki_title": "Anunciación",
-   "via": "es-search:Anunciación",
+   "via": "auditoria-2026-12-13",
    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Church_of_Nuestra_Se%C3%B1ora_de_la_Asunci%C3%B3n_in_Villamelendro_de_Valdavia_10_Annunciation.jpg/960px-Church_of_Nuestra_Se%C3%B1ora_de_la_Asunci%C3%B3n_in_Villamelendro_de_Valdavia_10_Annunciation.jpg",
-   "source": "ya descargado",
-   "w": 700,
-   "h": 357,
-   "bytes": 76367
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 330,
+   "h": 378,
+   "bytes": 33401
   },
   "03-26": {
    "file": "assets/santos/03-26.jpg",
@@ -954,12 +954,12 @@
    "file": "assets/santos/03-28.jpg",
    "name": "San Gontrán",
    "wiki_title": "Gontrán I",
-   "via": "es-search:Gontrán I",
+   "via": "auditoria-2026-12-13",
    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Gontran_et_Childebert_II.JPG/500px-Gontran_et_Childebert_II.JPG",
-   "source": "wikimedia thumb500",
-   "w": 500,
-   "h": 549,
-   "bytes": 77996
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 341,
+   "h": 495,
+   "bytes": 45684
   },
   "03-29": {
    "file": "assets/santos/03-29.jpg",
@@ -1053,12 +1053,12 @@
    "file": "assets/santos/04-06.jpg",
    "name": "Santa Gala",
    "wiki_title": "Ilustración devota propia",
-   "via": "fix-auditoria-2026-12-13",
+   "via": "auditoria-2026-12-13",
    "image_url": "",
-   "source": "ilustración propia (fix)",
-   "w": 700,
-   "h": 900,
-   "bytes": 66616
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 248,
+   "h": 365,
+   "bytes": 21601
   },
   "04-07": {
    "file": "assets/santos/04-07.jpg",
@@ -1108,12 +1108,12 @@
    "file": "assets/santos/04-11.jpg",
    "name": "San Estanislao de Cracovia",
    "wiki_title": "Estanislao de Cracovia",
-   "via": "es-variant:Estanislao de Cracovia",
+   "via": "auditoria-2026-12-13",
    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Sanctus_Stanislaus.JPG/960px-Sanctus_Stanislaus.JPG",
-   "source": "ya descargado",
-   "w": 558,
-   "h": 700,
-   "bytes": 136409
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 180,
+   "h": 267,
+   "bytes": 105599
   },
   "04-12": {
    "file": "assets/santos/04-12.jpg",
@@ -1141,12 +1141,12 @@
    "file": "assets/santos/04-14.jpg",
    "name": "San Valeriano",
    "wiki_title": "File:Amico Aspertini - Legend of Sts Cecilia and Valerian, Scene 5 - WGA01024.jpg",
-   "via": "fix-auditoria-2026-12-13",
+   "via": "auditoria-2026-12-13",
    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Amico_Aspertini_-_Legend_of_Sts_Cecilia_and_Valerian%2C_Scene_5_-_WGA01024.jpg/960px-Amico_Aspertini_-_Legend_of_Sts_Cecilia_and_Valerian%2C_Scene_5_-_WGA01024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "source": "wikimedia (fix)",
-   "w": 900,
-   "h": 810,
-   "bytes": 237466
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 256,
+   "h": 400,
+   "bytes": 32708
   },
   "04-15": {
    "file": "assets/santos/04-15.jpg",
@@ -1218,45 +1218,45 @@
    "file": "assets/santos/04-21.jpg",
    "name": "San Anastasio de Antioquía",
    "wiki_title": "Anastasius I of Antioch",
-   "via": "en-firstimage:Anastasius I of Antioch",
+   "via": "auditoria-2026-12-13",
    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/%D0%96%D0%B8%D1%82%D0%B8%D1%8F_%D0%A1%D0%B2%D1%8F%D1%82%D1%8B%D1%85_%281903-1911%29_-_%D0%B8%D0%BA%D0%BE%D0%BD%D0%B0_08201_%D0%90%D0%BD%D0%B0%D1%81%D1%82%D0%B0%D1%81%D0%B8%D0%B9.png/500px-%D0%96%D0%B8%D1%82%D0%B8%D1%8F_%D0%A1%D0%B2%D1%8F%D1%82%D1%8B%D1%85_%281903-1911%29_-_%D0%B8%D0%BA%D0%BE%D0%BD%D0%B0_08201_%D0%90%D0%BD%D0%B0%D1%81%D1%82%D0%B0%D1%81%D0%B8%D0%B9.png",
-   "source": "wikimedia thumb500",
-   "w": 254,
-   "h": 700,
-   "bytes": 39481
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 552,
+   "h": 555,
+   "bytes": 42018
   },
   "04-22": {
    "file": "assets/santos/04-22.jpg",
    "name": "Santa María de la Misericordia",
-   "wiki_title": "Virgen de la Merced",
-   "via": "es-manual2:Nuestra Señora de la Merced",
-   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Bas%C3%ADlica_de_la_Merc%C3%A8_-_Cambril_-_11.JPG/500px-Bas%C3%ADlica_de_la_Merc%C3%A8_-_Cambril_-_11.JPG",
-   "source": "wikimedia thumb500",
-   "w": 500,
-   "h": 667,
-   "bytes": 90285
+   "wiki_title": "San Sotero",
+   "via": "auditoria-2026-12-13",
+   "image_url": "",
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 250,
+   "h": 351,
+   "bytes": 19246
   },
   "04-23": {
    "file": "assets/santos/04-23.jpg",
    "name": "San Jorge",
    "wiki_title": "San Jorge",
-   "via": "es-exact",
+   "via": "auditoria-2026-12-13",
    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/%D0%A7%D1%83%D0%B4%D0%BE-%D0%93%D0%B5%D0%BE%D1%80%D0%B3%D0%B8%D1%8F-%D0%BE-%D0%97%D0%BC%D0%B8%D0%B5-%28%D0%B8%D0%BA%D0%BE%D0%BD%D0%B0%29.jpg/960px-%D0%A7%D1%83%D0%B4%D0%BE-%D0%93%D0%B5%D0%BE%D1%80%D0%B3%D0%B8%D1%8F-%D0%BE-%D0%97%D0%BC%D0%B8%D0%B5-%28%D0%B8%D0%BA%D0%BE%D0%BD%D0%B0%29.jpg",
-   "source": "ya descargado",
-   "w": 504,
-   "h": 700,
-   "bytes": 110891
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 405,
+   "h": 612,
+   "bytes": 92536
   },
   "04-24": {
    "file": "assets/santos/04-24.jpg",
    "name": "San Guillermo Firmato",
-   "wiki_title": "Ilustración devota propia",
-   "via": "fix-auditoria-2026-12-13",
+   "wiki_title": "San Fidel de Sigmaringa",
+   "via": "auditoria-2026-12-13",
    "image_url": "",
-   "source": "ilustración propia (fix)",
-   "w": 700,
-   "h": 900,
-   "bytes": 68996
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 387,
+   "h": 337,
+   "bytes": 16859
   },
   "04-25": {
    "file": "assets/santos/04-25.jpg",
@@ -1272,24 +1272,24 @@
   "04-26": {
    "file": "assets/santos/04-26.jpg",
    "name": "Santa María de la Paz",
-   "wiki_title": "File:Statue of Malia O Ka Malu.jpg",
-   "via": "fix-auditoria-2026-12-13",
-   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Statue_of_Malia_O_Ka_Malu.jpg/960px-Statue_of_Malia_O_Ka_Malu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "source": "wikimedia (fix)",
-   "w": 675,
+   "wiki_title": "Nuestra Señora del Buen Consejo",
+   "via": "auditoria-2026-12-13",
+   "image_url": "",
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 665,
    "h": 900,
-   "bytes": 125826
+   "bytes": 99378
   },
   "04-27": {
    "file": "assets/santos/04-27.jpg",
    "name": "San Pedro de la Vega",
-   "wiki_title": "Ilustración devota propia",
-   "via": "ilustracion-propia",
+   "wiki_title": "Santa Zita",
+   "via": "auditoria-2026-12-13",
    "image_url": "",
-   "source": "ilustracion propia (sin retrato historico conocido)",
-   "w": 700,
-   "h": 900,
-   "bytes": 76035
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 402,
+   "h": 497,
+   "bytes": 23745
   },
   "04-28": {
    "file": "assets/santos/04-28.jpg",
@@ -1350,12 +1350,12 @@
    "file": "assets/santos/05-03.jpg",
    "name": "Santiago el Menor y San Felipe",
    "wiki_title": "Santiago el Menor",
-   "via": "es-variant:Santiago el Menor",
+   "via": "auditoria-2026-12-13",
    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/El_Greco_-_St._James_the_Less_-_Google_Art_Project.jpg/960px-El_Greco_-_St._James_the_Less_-_Google_Art_Project.jpg",
-   "source": "ya descargado",
-   "w": 564,
-   "h": 700,
-   "bytes": 65173
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 900,
+   "h": 590,
+   "bytes": 104901
   },
   "05-04": {
    "file": "assets/santos/05-04.jpg",
@@ -1405,12 +1405,12 @@
    "file": "assets/santos/05-08.jpg",
    "name": "San Víctor",
    "wiki_title": "Victor of Marseilles",
-   "via": "en-manual:Victor of Marseilles",
+   "via": "auditoria-2026-12-13",
    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Woudrichem_-_Nooit_Gedagt_-_Victor_van_Marseille.jpg/500px-Woudrichem_-_Nooit_Gedagt_-_Victor_van_Marseille.jpg",
-   "source": "wikimedia thumb500",
-   "w": 500,
-   "h": 500,
-   "bytes": 67379
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 526,
+   "h": 701,
+   "bytes": 46029
   },
   "05-09": {
    "file": "assets/santos/05-09.jpg",
@@ -1437,13 +1437,13 @@
   "05-11": {
    "file": "assets/santos/05-11.jpg",
    "name": "Santa Mayeul",
-   "wiki_title": "Mayol de Cluny",
-   "via": "es-firstimage:Mayolo de Cluny",
-   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/StatueMayeul.jpg/500px-StatueMayeul.jpg",
-   "source": "wikimedia thumb500",
-   "w": 278,
-   "h": 700,
-   "bytes": 33846
+   "wiki_title": "Santa Mayol de Cluny",
+   "via": "auditoria-2026-12-13",
+   "image_url": "",
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 480,
+   "h": 639,
+   "bytes": 46275
   },
   "05-12": {
    "file": "assets/santos/05-12.jpg",
@@ -1460,12 +1460,12 @@
    "file": "assets/santos/05-13.jpg",
    "name": "Santa María de Fátima",
    "wiki_title": "Virgen de Fátima",
-   "via": "es-manual:Nuestra Señora de Fátima",
+   "via": "auditoria-2026-12-13",
    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/First_Sculpture_of_Our_Lady_of_Fatima.jpg/500px-First_Sculpture_of_Our_Lady_of_Fatima.jpg",
-   "source": "wikimedia thumb500",
-   "w": 407,
-   "h": 700,
-   "bytes": 62225
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 406,
+   "h": 612,
+   "bytes": 22378
   },
   "05-14": {
    "file": "assets/santos/05-14.jpg",
@@ -1525,13 +1525,13 @@
   "05-19": {
    "file": "assets/santos/05-19.jpg",
    "name": "Santa Celestina",
-   "wiki_title": "Ilustración devota propia",
-   "via": "fix-auditoria-2026-12-13",
+   "wiki_title": "San Pedro Celestino",
+   "via": "auditoria-2026-12-13",
    "image_url": "",
-   "source": "ilustración propia (fix)",
-   "w": 700,
-   "h": 900,
-   "bytes": 75893
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 250,
+   "h": 327,
+   "bytes": 16404
   },
   "05-20": {
    "file": "assets/santos/05-20.jpg",
@@ -1581,12 +1581,12 @@
    "file": "assets/santos/05-24.jpg",
    "name": "María Auxiliadora",
    "wiki_title": "María Auxilio de los Cristianos",
-   "via": "es-search:María Auxilio de los Cristianos",
+   "via": "auditoria-2026-12-13",
    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Mar%C3%ADa_Auxiliadora_Entera.jpg/960px-Mar%C3%ADa_Auxiliadora_Entera.jpg",
-   "source": "ya descargado",
-   "w": 465,
-   "h": 700,
-   "bytes": 92034
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 598,
+   "h": 900,
+   "bytes": 193670
   },
   "05-25": {
    "file": "assets/santos/05-25.jpg",
@@ -1680,12 +1680,12 @@
    "file": "assets/santos/06-02.jpg",
    "name": "San Marcelino y San Pedro",
    "wiki_title": "Marcellinus and Peter",
-   "via": "fix-auditoria-2026-12-13",
+   "via": "auditoria-2026-12-13",
    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Sanctus_Marcellinus_Martyr_Germany_Seligenstadt_2007.JPG/960px-Sanctus_Marcellinus_Martyr_Germany_Seligenstadt_2007.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "source": "wikimedia (fix)",
-   "w": 480,
-   "h": 662,
-   "bytes": 89853
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 320,
+   "h": 494,
+   "bytes": 31109
   },
   "06-03": {
    "file": "assets/santos/06-03.jpg",
@@ -1746,12 +1746,12 @@
    "file": "assets/santos/06-08.jpg",
    "name": "San Medardo",
    "wiki_title": "Medardo de Noyon",
-   "via": "es-search:Medardo de Noyon",
+   "via": "auditoria-2026-12-13",
    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Saint_medard_a_saint_medard_d_eyrans.jpg/960px-Saint_medard_a_saint_medard_d_eyrans.jpg",
-   "source": "ya descargado",
-   "w": 525,
-   "h": 700,
-   "bytes": 86104
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 678,
+   "h": 452,
+   "bytes": 37676
   },
   "06-09": {
    "file": "assets/santos/06-09.jpg",
@@ -1977,23 +1977,23 @@
    "file": "assets/santos/06-29.jpg",
    "name": "San Pedro y San Pablo Apóstoles",
    "wiki_title": "Pedro",
-   "via": "es-variant:Pedro",
+   "via": "auditoria-2026-12-13",
    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Pope-peter_pprubens.jpg/960px-Pope-peter_pprubens.jpg",
-   "source": "ya descargado",
-   "w": 532,
-   "h": 700,
-   "bytes": 55259
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 678,
+   "h": 568,
+   "bytes": 72661
   },
   "06-30": {
    "file": "assets/santos/06-30.jpg",
    "name": "Primeros mártires de la Iglesia de Roma",
    "wiki_title": "Ilustración devota propia",
-   "via": "fix-auditoria-2026-12-13",
+   "via": "auditoria-2026-12-13",
    "image_url": "",
-   "source": "ilustración propia (fix)",
-   "w": 700,
-   "h": 900,
-   "bytes": 74100
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 900,
+   "h": 504,
+   "bytes": 125924
   },
   "07-01": {
    "file": "assets/santos/07-01.jpg",
@@ -2054,12 +2054,12 @@
    "file": "assets/santos/07-06.jpg",
    "name": "Santa María Goretti",
    "wiki_title": "María Goretti",
-   "via": "es-variant:María Goretti",
+   "via": "auditoria-2026-12-13",
    "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Photograph_of_Saint_Maria_Goretti%2C_1902.jpg",
-   "source": "ya descargado",
-   "w": 300,
-   "h": 378,
-   "bytes": 25245
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 900,
+   "h": 471,
+   "bytes": 84227
   },
   "07-07": {
    "file": "assets/santos/07-07.jpg",
@@ -2109,12 +2109,12 @@
    "file": "assets/santos/07-11.jpg",
    "name": "San Benito de Nursia",
    "wiki_title": "Benito de Nursia",
-   "via": "es-variant:Benito de Nursia",
+   "via": "auditoria-2026-12-13",
    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Frari_%28Venice%29_-_Sacristy_-_triptych_by_Giovanni_Bellini_-_Saint_Benedict_of_Nursia_and_Saint_Mark.jpg/960px-Frari_%28Venice%29_-_Sacristy_-_triptych_by_Giovanni_Bellini_-_Saint_Benedict_of_Nursia_and_Saint_Mark.jpg",
-   "source": "ya descargado",
-   "w": 440,
-   "h": 700,
-   "bytes": 87056
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 399,
+   "h": 501,
+   "bytes": 22770
   },
   "07-12": {
    "file": "assets/santos/07-12.jpg",
@@ -2274,12 +2274,12 @@
    "file": "assets/santos/07-26.jpg",
    "name": "San Joaquín y Santa Ana",
    "wiki_title": "Joaquín (padre de María)",
-   "via": "es-manual:Joaquín (padre de María)",
+   "via": "auditoria-2026-12-13",
    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Giotto_-_Expulsion_of_Joachim_from_the_Temple_detail3_Joachim_-_Cappella_degli_Scrovegni.jpg/500px-Giotto_-_Expulsion_of_Joachim_from_the_Temple_detail3_Joachim_-_Cappella_degli_Scrovegni.jpg",
-   "source": "wikimedia thumb500",
-   "w": 500,
-   "h": 586,
-   "bytes": 106711
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 438,
+   "h": 701,
+   "bytes": 34443
   },
   "07-27": {
    "file": "assets/santos/07-27.jpg",
@@ -2549,12 +2549,12 @@
    "file": "assets/santos/08-20.jpg",
    "name": "San Bernardo de Claraval",
    "wiki_title": "Bernardo de Claraval",
-   "via": "es-variant:Bernardo de Claraval",
+   "via": "auditoria-2026-12-13",
    "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Bernhard_von_Clairvaux_%28Initiale-B%29.jpg",
-   "source": "ya descargado",
-   "w": 208,
-   "h": 250,
-   "bytes": 19753
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 330,
+   "h": 455,
+   "bytes": 51673
   },
   "08-21": {
    "file": "assets/santos/08-21.jpg",
@@ -2615,12 +2615,12 @@
    "file": "assets/santos/08-26.jpg",
    "name": "Santa Teresa de Jesús Jornet e Ibars",
    "wiki_title": "Teresa de Jesús Jornet",
-   "via": "es-search:Teresa de Jesús Jornet",
+   "via": "auditoria-2026-12-13",
    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/TereJornet.jpg/960px-TereJornet.jpg",
-   "source": "ya descargado",
-   "w": 535,
-   "h": 700,
-   "bytes": 71884
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 247,
+   "h": 360,
+   "bytes": 17097
   },
   "08-27": {
    "file": "assets/santos/08-27.jpg",
@@ -2637,12 +2637,12 @@
    "file": "assets/santos/08-28.jpg",
    "name": "San Agustín de Hipona",
    "wiki_title": "Agustín de Hipona",
-   "via": "es-variant:Agustín de Hipona",
+   "via": "auditoria-2026-12-13",
    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Rome%2C_Lateran%2C_Capella_Sancta_Sanctorum%2C_Fresco_of_Augustine_%28cropped%29.jpg/500px-Rome%2C_Lateran%2C_Capella_Sancta_Sanctorum%2C_Fresco_of_Augustine_%28cropped%29.jpg",
-   "source": "wikimedia thumb500",
-   "w": 500,
-   "h": 624,
-   "bytes": 126475
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 250,
+   "h": 334,
+   "bytes": 35976
   },
   "08-29": {
    "file": "assets/santos/08-29.jpg",
@@ -2747,12 +2747,12 @@
    "file": "assets/santos/09-07.jpg",
    "name": "Santa Regina",
    "wiki_title": "Ilustración devota propia",
-   "via": "fix-auditoria-2026-12-13",
+   "via": "auditoria-2026-12-13",
    "image_url": "",
-   "source": "ilustración propia (fix)",
-   "w": 700,
-   "h": 900,
-   "bytes": 73853
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 325,
+   "h": 448,
+   "bytes": 54248
   },
   "09-08": {
    "file": "assets/santos/09-08.jpg",
@@ -2879,23 +2879,23 @@
    "file": "assets/santos/09-19.jpg",
    "name": "San Jenaro",
    "wiki_title": "Januarius",
-   "via": "en-manual:Januarius",
+   "via": "auditoria-2026-12-13",
    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Saint_Januarius.jpg/500px-Saint_Januarius.jpg",
-   "source": "wikimedia thumb500",
-   "w": 496,
-   "h": 700,
-   "bytes": 59904
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 387,
+   "h": 516,
+   "bytes": 31257
   },
   "09-20": {
    "file": "assets/santos/09-20.jpg",
    "name": "San Andrés Kim Taegon y compañeros",
    "wiki_title": "Andrés Kim Taegon",
-   "via": "es-variant:Andrés Kim Taegon",
+   "via": "auditoria-2026-12-13",
    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Korean_priest-Andrew_Kim_Taegon-02.jpg/500px-Korean_priest-Andrew_Kim_Taegon-02.jpg",
-   "source": "wikimedia thumb500",
-   "w": 500,
-   "h": 667,
-   "bytes": 87032
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 305,
+   "h": 301,
+   "bytes": 22280
   },
   "09-21": {
    "file": "assets/santos/09-21.jpg",
@@ -2915,9 +2915,9 @@
    "via": "fix-auditoria-2026-12-13",
    "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/da/El_Greco-The_Martyrdom_of_St_Maurice.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "source": "wikimedia (fix)",
-   "w": 850,
-   "h": 1281,
-   "bytes": 284603
+   "w": 597,
+   "h": 900,
+   "bytes": 187903
   },
   "09-23": {
    "file": "assets/santos/09-23.jpg",
@@ -2934,12 +2934,12 @@
    "file": "assets/santos/09-24.jpg",
    "name": "Nuestra Señora de la Merced",
    "wiki_title": "Virgen de la Merced",
-   "via": "es-search:Virgen de la Merced",
+   "via": "auditoria-2026-12-13",
    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Bas%C3%ADlica_de_la_Merc%C3%A8_-_Cambril_-_11.JPG/500px-Bas%C3%ADlica_de_la_Merc%C3%A8_-_Cambril_-_11.JPG",
-   "source": "wikimedia thumb500",
-   "w": 500,
-   "h": 667,
-   "bytes": 90285
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 250,
+   "h": 333,
+   "bytes": 28850
   },
   "09-25": {
    "file": "assets/santos/09-25.jpg",
@@ -2989,12 +2989,12 @@
    "file": "assets/santos/09-29.jpg",
    "name": "San Miguel, San Gabriel y San Rafael",
    "wiki_title": "Arcángel Gabriel",
-   "via": "es-search:Arcángel Gabriel",
+   "via": "auditoria-2026-12-13",
    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Anton_Raphael_Mengs_-_Annunciation.jpg/500px-Anton_Raphael_Mengs_-_Annunciation.jpg",
-   "source": "wikimedia thumb500",
-   "w": 500,
-   "h": 647,
-   "bytes": 84139
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 900,
+   "h": 900,
+   "bytes": 168069
   },
   "09-30": {
    "file": "assets/santos/09-30.jpg",
@@ -3308,12 +3308,12 @@
    "file": "assets/santos/10-28.jpg",
    "name": "Santos Simón y Judas Tadeo",
    "wiki_title": "Judas Tadeo",
-   "via": "es-manual:Tadeo Apóstol",
+   "via": "auditoria-2026-12-13",
    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/San_Judas_Tadeo%2C_de_El_Greco_%28Museo_Nacional_de_Escultura_de_Valladolid%29.JPG/500px-San_Judas_Tadeo%2C_de_El_Greco_%28Museo_Nacional_de_Escultura_de_Valladolid%29.JPG",
-   "source": "wikimedia thumb500",
-   "w": 500,
-   "h": 679,
-   "bytes": 78980
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 550,
+   "h": 363,
+   "bytes": 27664
   },
   "10-29": {
    "file": "assets/santos/10-29.jpg",
@@ -3330,34 +3330,34 @@
    "file": "assets/santos/10-30.jpg",
    "name": "San Germán",
    "wiki_title": "Germán de Auxerre",
-   "via": "es-manual:Germán de Auxerre",
+   "via": "auditoria-2026-12-13",
    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Sculpture_-_saint_Germain_l%27Auxerrois.jpg/500px-Sculpture_-_saint_Germain_l%27Auxerrois.jpg",
-   "source": "wikimedia thumb500",
-   "w": 500,
-   "h": 667,
-   "bytes": 83906
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 365,
+   "h": 547,
+   "bytes": 37707
   },
   "10-31": {
    "file": "assets/santos/10-31.jpg",
    "name": "San Quintín",
    "wiki_title": "Ilustración devota propia",
-   "via": "ilustracion-propia",
+   "via": "auditoria-2026-12-13",
    "image_url": "",
-   "source": "ilustracion propia (sin retrato historico conocido)",
-   "w": 700,
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 648,
    "h": 900,
-   "bytes": 77662
+   "bytes": 171355
   },
   "11-01": {
    "file": "assets/santos/11-01.jpg",
    "name": "Todos los Santos",
    "wiki_title": "Día de Todos los Santos",
-   "via": "es-search:Día de Todos los Santos",
+   "via": "auditoria-2026-12-13",
    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/All-Saints.jpg/500px-All-Saints.jpg",
-   "source": "wikimedia thumb500",
-   "w": 500,
-   "h": 336,
-   "bytes": 93541
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 720,
+   "h": 720,
+   "bytes": 122421
   },
   "11-02": {
    "file": "assets/santos/11-02.jpg",
@@ -3638,12 +3638,12 @@
    "file": "assets/santos/11-27.jpg",
    "name": "Nuestra Señora de la Medalla Milagrosa",
    "wiki_title": "File:Statues of Our Lady of Grace (Miraculous Medal) in the Philippines5.jpg",
-   "via": "fix-auditoria-2026-12-13",
+   "via": "auditoria-2026-12-13",
    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Statues_of_Our_Lady_of_Grace_%28Miraculous_Medal%29_in_the_Philippines5.jpg/960px-Statues_of_Our_Lady_of_Grace_%28Miraculous_Medal%29_in_the_Philippines5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "source": "wikimedia (fix)",
-   "w": 675,
-   "h": 900,
-   "bytes": 194860
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 192,
+   "h": 275,
+   "bytes": 138147
   },
   "11-28": {
    "file": "assets/santos/11-28.jpg",
@@ -3814,12 +3814,12 @@
    "file": "assets/santos/12-13.jpg",
    "name": "Santa Lucía",
    "wiki_title": "Saint Lucy",
-   "via": "fix-auditoria-2026-12-13",
+   "via": "auditoria-2026-12-13",
    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Niccol%C3%B2_di_Segna_-_Saint_Lucy_-_Walters_37756.jpg/960px-Niccol%C3%B2_di_Segna_-_Saint_Lucy_-_Walters_37756.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "source": "wikimedia (fix)",
-   "w": 570,
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 730,
    "h": 900,
-   "bytes": 168103
+   "bytes": 87708
   },
   "12-14": {
    "file": "assets/santos/12-14.jpg",
@@ -3836,12 +3836,12 @@
    "file": "assets/santos/12-15.jpg",
    "name": "Santa María de la Rosa",
    "wiki_title": "Ilustración devota propia",
-   "via": "fix-auditoria-2026-12-13",
+   "via": "auditoria-2026-12-13",
    "image_url": "",
-   "source": "ilustración propia (fix)",
-   "w": 700,
-   "h": 900,
-   "bytes": 76181
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 190,
+   "h": 199,
+   "bytes": 9408
   },
   "12-16": {
    "file": "assets/santos/12-16.jpg",
@@ -3880,12 +3880,12 @@
    "file": "assets/santos/12-19.jpg",
    "name": "San Nemesio",
    "wiki_title": "Ilustración devota propia",
-   "via": "fix-auditoria-2026-12-13",
+   "via": "auditoria-2026-12-13",
    "image_url": "",
-   "source": "ilustración propia (fix)",
-   "w": 700,
-   "h": 900,
-   "bytes": 76456
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 300,
+   "h": 407,
+   "bytes": 35677
   },
   "12-20": {
    "file": "assets/santos/12-20.jpg",
@@ -3935,23 +3935,23 @@
    "file": "assets/santos/12-24.jpg",
    "name": "Nochebuena",
    "wiki_title": "Nochebuena",
-   "via": "es-exact",
+   "via": "auditoria-2026-12-13",
    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Julaftonen_av_Carl_Larsson_1904.jpg/500px-Julaftonen_av_Carl_Larsson_1904.jpg",
-   "source": "wikimedia thumb500",
-   "w": 500,
-   "h": 343,
-   "bytes": 77917
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 600,
+   "h": 900,
+   "bytes": 160379
   },
   "12-25": {
    "file": "assets/santos/12-25.jpg",
    "name": "Navidad del Señor",
    "wiki_title": "Navidad",
-   "via": "es-search:Navidad",
+   "via": "auditoria-2026-12-13",
    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Mural_-_Birth_of_Christ.jpg/500px-Mural_-_Birth_of_Christ.jpg",
-   "source": "wikimedia thumb500",
-   "w": 500,
-   "h": 333,
-   "bytes": 78193
+   "source": "revisión del usuario (segunda auditoría)",
+   "w": 461,
+   "h": 666,
+   "bytes": 55863
   },
   "12-26": {
    "file": "assets/santos/12-26.jpg",
