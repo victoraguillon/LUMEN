@@ -206,19 +206,22 @@ const NovenasView = {
         this._aguinaldoInit(nov, seasonal);
         return { nov: nov, seasonal: seasonal };
     },
-    _aguinaldoDayActions: function(nov, seasonal, d) {
-        const audioText = ((d.verse && d.verse.text) ? (d.verse.cite + ': ' + d.verse.text + '. ') : '') + String(d.meditation || '');
-        const audioBtn = (typeof LumenAudio !== 'undefined' && LumenAudio.buttonHTML && LumenAudio.supported())
-            ? LumenAudio.buttonHTML(audioText, 'Escuchar la meditación') : '';
+    // Acciones fijas del día (fuera del contenido de cada paso, debajo de
+    // «Siguiente»): compartir la imagen del día y ver las lecturas de su
+    // Misa. Viven en un contenedor que no se reemplaza al cambiar de paso,
+    // así persisten al quitar la reflexión. Sin audio ni marca manual: el
+    // día se marca solo al terminar los Gozos.
+    _aguinaldoPersistActionsHTML: function(nov, seasonal) {
+        const pos = this._aguinaldoPos;
+        if (pos == null || pos >= nov.days.length) return '';
+        const d = nov.days[pos];
         const shareBtn = (typeof LumenShare !== 'undefined' && LumenShare.buttonHTML)
             ? LumenShare.buttonHTML('LumenShare.aguinaldoDia(' + d.day + ')', 'Compartir imagen del día') : '';
         const winMonth = (+String(nov.seasonal.startMonthDay || '12-12').split('-')[0]) || 12;
         const isoDate = seasonal.year + '-' + String(winMonth).padStart(2, '0') + '-' + String(nov.seasonal.novenaStartDay + d.day - 1).padStart(2, '0');
-        const readingsBtn = (typeof EvangelioView !== 'undefined')
+        const readingsBtn = (typeof EvangelioView !== 'undefined' && EvangelioView.openDate)
             ? `<button type="button" class="btn" onclick="EvangelioView.openDate('${isoDate}')" aria-label="Ver las lecturas de la Misa del ${d.dateLabel || 'día ' + d.day}">Lecturas de la Misa</button>` : '';
-        const on = (this._read()[nov.id] || []).indexOf(d.day) > -1;
-        const doneBtn = `<button type="button" class="btn${on ? ' btn-primary' : ''}" onclick="NovenasView.aguinaldoToggle()" aria-pressed="${on}">${on ? '✓ Día rezado' : 'Marcar día rezado'}</button>`;
-        return `<div class="aguinaldo-day-actions">${shareBtn}${audioBtn}${readingsBtn}${doneBtn}</div>`;
+        return `${shareBtn}${readingsBtn}`;
     },
     _aguinaldoStepHTML: function(nov, seasonal) {
         const total = nov.days.length;
@@ -246,8 +249,7 @@ const NovenasView = {
             const prayers = (d.prayers || []).map(function(p) { return `<p class="novena-prayer">${String(p).replace(/\n/g, '<br>')}</p>`; }).join('');
             body = `${verse}
                 <div class="reading-surface novena-meditation">${String(d.meditation || '').replace(/\n/g, '<br>')}</div>
-                ${prayers ? `<div class="novena-prayers">${prayers}</div>` : ''}
-                ${this._aguinaldoDayActions(nov, seasonal, d)}`;
+                ${prayers ? `<div class="novena-prayers">${prayers}</div>` : ''}`;
         } else {
             title = step.title || step.label;
             body = `<div class="reading-surface novena-meditation">${String(step.text || '').replace(/\n/g, '<br>')}</div>`;
@@ -289,6 +291,13 @@ const NovenasView = {
         if (prev) prev.disabled = pos <= 0 && this._aguinaldoStep <= 0;
         const next = document.getElementById('aguinaldo-next-btn');
         if (next) next.textContent = this._aguinaldoNextLabel(nov);
+        // Barra fija de acciones debajo de «Siguiente»: se actualiza con el
+        // día visible pero nunca se borra al cambiar de paso.
+        const persist = document.getElementById('aguinaldo-persist-actions');
+        if (persist) {
+            persist.innerHTML = pos >= total ? '' : this._aguinaldoPersistActionsHTML(nov, seasonal);
+            persist.style.display = pos >= total ? 'none' : '';
+        }
         const bar = document.getElementById('novena-bar');
         if (bar) bar.style.width = this._novPct(nov.id) + '%';
         box.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -342,16 +351,6 @@ const NovenasView = {
         this._aguinaldoStep = 0;
         this._aguinaldoSave();
         this._rerenderAguinaldo(cur.nov, cur.seasonal);
-    },
-    aguinaldoToggle: function() {
-        const cur = this._aguinaldoCurrent();
-        if (!cur) return;
-        const nov = cur.nov;
-        if (this._aguinaldoPos >= nov.days.length) return;
-        const dayNum = nov.days[this._aguinaldoPos].day;
-        const on = (this._read()[nov.id] || []).indexOf(dayNum) > -1;
-        this._aguinaldoSetDone(nov, dayNum, !on);
-        this._rerenderAguinaldo(nov, cur.seasonal);
     },
     goToDay: function(dayNum) {
         // En Aguinaldos (modo plan) el banner lleva al día indicado
@@ -440,17 +439,13 @@ const NovenasView = {
             const sub = [d.dateLabel || '', isToday ? 'Hoy · Misa de Aguinaldo' : ''].filter(Boolean).join(' · ');
             let dayActions = '';
             if (seasonal) {
-                const audioText = ((d.verse && d.verse.text) ? (d.verse.cite + ': ' + d.verse.text + '. ') : '') + String(d.meditation || '');
-                const audioBtn = (typeof LumenAudio !== 'undefined' && LumenAudio.buttonHTML && LumenAudio.supported())
-                    ? LumenAudio.buttonHTML(audioText, 'Escuchar la meditación')
-                    : '';
                 const shareBtn = (typeof LumenShare !== 'undefined' && LumenShare.buttonHTML)
                     ? LumenShare.buttonHTML('LumenShare.aguinaldoDia(' + d.day + ')', 'Compartir imagen del día')
                     : '';
-                const readingsBtn = (isoDate && typeof EvangelioView !== 'undefined')
+                const readingsBtn = (isoDate && typeof EvangelioView !== 'undefined' && EvangelioView.openDate)
                     ? `<button type="button" class="btn" onclick="EvangelioView.openDate('${isoDate}')" aria-label="Ver las lecturas de la Misa del ${d.dateLabel || 'día ' + d.day}">Lecturas de la Misa</button>`
                     : '';
-                dayActions = `<div class="aguinaldo-day-actions">${shareBtn}${audioBtn}${readingsBtn}</div>`;
+                dayActions = `<div class="aguinaldo-day-actions">${shareBtn}${readingsBtn}</div>`;
             }
             return `<div class="novena-day reveal" id="novena-day-wrap-${d.day}">
                 <button id="novena-day-btn-${d.day}" class="novena-day-btn${on ? ' done' : ''}" onclick="NovenasView.toggleDay('${nov.id}', ${d.day})" aria-pressed="${on}">
@@ -486,8 +481,10 @@ const NovenasView = {
         const introHTML = `<section class="formacion-hero compact reveal">
                 <p class="novena-intro">${nov.introduction}</p>
             </section>`;
-        // Aguinaldos: un día completo por pantalla (como los planes
-        // litúrgicos), con contador, barra y Anterior/Siguiente. La
+        // Aguinaldos: un paso por pantalla (como los planes litúrgicos y el
+        // Rosario), con contador, barra y Anterior/Siguiente. Debajo de la
+        // navegación va la barra fija de acciones del día (imagen y lecturas),
+        // fuera del paso para que persista al cambiar de reflexión. La
         // preparación (oraciones comunes) queda debajo del recorrido.
         const stepSection = seasonal ? `<section class="novena-block reveal" aria-label="Recorrido paso a paso de la Novena de Aguinaldos">
                 <div class="rosario-stage">
@@ -496,6 +493,7 @@ const NovenasView = {
                         <button id="aguinaldo-prev-btn" class="btn btn-outline" ${(this._aguinaldoPos <= 0 && this._aguinaldoStep <= 0) ? 'disabled' : ''} onclick="NovenasView.aguinaldoPrev()">← Anterior</button>
                         <button id="aguinaldo-next-btn" class="btn btn-primary" onclick="NovenasView.aguinaldoNext()">${this._aguinaldoNextLabel(nov)}</button>
                     </nav>
+                    <div id="aguinaldo-persist-actions" class="aguinaldo-day-actions aguinaldo-persist-actions" aria-label="Acciones del día"${this._aguinaldoPos >= nov.days.length ? ' style="display:none"' : ''}>${this._aguinaldoPersistActionsHTML(nov, seasonal)}</div>
                 </div>
             </section>` : '';
 

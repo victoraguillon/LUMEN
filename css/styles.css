@@ -3106,6 +3106,7 @@ body.dark-theme .fav-btn.on { background: #3b0f1f; border-color: #6b2137; }
 .aguinaldo-daily h4 { font-family: 'Sora', sans-serif; font-size: 14px; color: var(--accent-text-2); margin: 0 0 6px; }
 .novena-prayer-title { font-weight: 700; font-size: 13.5px; color: var(--texto-oscuro); margin: 12px 0 4px; }
 .aguinaldo-day-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
+.aguinaldo-persist-actions { justify-content: center; margin-top: 12px; }
 .aguinaldo-verse {
     margin: 0 0 14px; padding: 10px 14px;
     border-left: 3px solid var(--dorado, #c9a84c);
