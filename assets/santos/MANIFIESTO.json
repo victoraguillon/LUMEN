@@ -183,24 +183,24 @@
   "01-17": {
    "file": "assets/santos/01-17.jpg",
    "name": "San Antonio Abad",
-   "wiki_title": "San Antonio Abad",
-   "via": "es-exact",
-   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Sant-Antoni-Bahia.JPG/960px-Sant-Antoni-Bahia.JPG",
-   "source": "ya descargado",
-   "w": 700,
-   "h": 525,
-   "bytes": 92291
+   "wiki_title": "Anthony the Great",
+   "via": "fix-auditoria-2026-12-13",
+   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Saint_Anthony_%28Damaskinos%29.png/960px-Saint_Anthony_%28Damaskinos%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "source": "wikimedia (fix)",
+   "w": 701,
+   "h": 900,
+   "bytes": 148672
   },
   "01-18": {
    "file": "assets/santos/01-18.jpg",
    "name": "Santa Prisca",
-   "wiki_title": "Prisca",
-   "via": "es-variant:Prisca",
-   "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Fig_146e_-_Mausoleum_-_Friesdetail_Siehe_Seite_113_ff.jpg",
-   "source": "ya descargado",
-   "w": 462,
-   "h": 457,
-   "bytes": 32066
+   "wiki_title": "File:Petrus doopt de heilige Prisca van Rome, RP-P-OB-33.921.jpg",
+   "via": "fix-auditoria-2026-12-13",
+   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Petrus_doopt_de_heilige_Prisca_van_Rome%2C_RP-P-OB-33.921.jpg/960px-Petrus_doopt_de_heilige_Prisca_van_Rome%2C_RP-P-OB-33.921.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "source": "wikimedia (fix)",
+   "w": 634,
+   "h": 900,
+   "bytes": 165812
   },
   "01-19": {
    "file": "assets/santos/01-19.jpg",
@@ -469,13 +469,13 @@
   "02-12": {
    "file": "assets/santos/02-12.jpg",
    "name": "San Eulalio",
-   "wiki_title": "Eulalio Gutiérrez Ortiz",
-   "via": "es-search:Eulalio Gutiérrez Ortiz",
-   "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Eulalio_Guti%C3%A9rrez_Ortiz_%28cropped%29%282%29.png",
-   "source": "ya descargado",
-   "w": 215,
-   "h": 274,
-   "bytes": 11445
+   "wiki_title": "Eulalia of Barcelona",
+   "via": "fix-auditoria-2026-12-13",
+   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Bernat_Martorell_-_Martyrdom_of_Saint_Eulalia_-_Google_Art_Project.jpg/960px-Bernat_Martorell_-_Martyrdom_of_Saint_Eulalia_-_Google_Art_Project.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "source": "wikimedia (fix)",
+   "w": 610,
+   "h": 900,
+   "bytes": 224284
   },
   "02-13": {
    "file": "assets/santos/02-13.jpg",
@@ -524,13 +524,13 @@
   "02-17": {
    "file": "assets/santos/02-17.jpg",
    "name": "Siete santos fundadores de los servitas",
-   "wiki_title": "Orden de los Servitas",
-   "via": "es-search:Orden de los Servitas",
-   "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/ServidiMariaEscut.gif",
-   "source": "ya descargado",
-   "w": 133,
-   "h": 136,
-   "bytes": 10962
+   "wiki_title": "File:(Treviso) Madonna presents the dead Christ to the founding Fathers of the Servite Order by Gaspare Diziani - Museo civico di Santa Caterina.jpg",
+   "via": "fix-auditoria-2026-12-13",
+   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/%28Treviso%29_Madonna_presents_the_dead_Christ_to_the_founding_Fathers_of_the_Servite_Order_by_Gaspare_Diziani_-_Museo_civico_di_Santa_Caterina.jpg/960px-%28Treviso%29_Madonna_presents_the_dead_Christ_to_the_founding_Fathers_of_the_Servite_Order_by_Gaspare_Diziani_-_Museo_civico_di_Santa_Caterina.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "source": "wikimedia (fix)",
+   "w": 705,
+   "h": 900,
+   "bytes": 248920
   },
   "02-18": {
    "file": "assets/santos/02-18.jpg",
@@ -601,13 +601,13 @@
   "02-24": {
    "file": "assets/santos/02-24.jpg",
    "name": "San Modesto",
-   "wiki_title": "Modesto",
-   "via": "es-variant:Modesto",
-   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Gallo_Center_for_the_Arts_Modesto.JPG/960px-Gallo_Center_for_the_Arts_Modesto.JPG",
-   "source": "ya descargado",
+   "wiki_title": "Ilustración devota propia",
+   "via": "fix-auditoria-2026-12-13",
+   "image_url": "",
+   "source": "ilustración propia (fix)",
    "w": 700,
-   "h": 525,
-   "bytes": 80613
+   "h": 900,
+   "bytes": 77296
   },
   "02-25": {
    "file": "assets/santos/02-25.jpg",
@@ -722,13 +722,13 @@
   "03-07": {
    "file": "assets/santos/03-07.jpg",
    "name": "Santas Perpetua y Felicidad",
-   "wiki_title": "Perpetua y Felicidad",
-   "via": "es-variant:Perpetua y Felicidad",
-   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Verri%C3%A8re_de_Sainte_Perp%C3%A9tue_%28%C3%A9glise_Notre-Dame_de_Vierson%2C_XIXe_si%C3%A8cle%29.jpg/960px-Verri%C3%A8re_de_Sainte_Perp%C3%A9tue_%28%C3%A9glise_Notre-Dame_de_Vierson%2C_XIXe_si%C3%A8cle%29.jpg",
-   "source": "ya descargado",
-   "w": 515,
-   "h": 700,
-   "bytes": 94563
+   "wiki_title": "Perpetua and Felicity",
+   "via": "fix-auditoria-2026-12-13",
+   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Perpetua%2C_Felicitas%2C_Revocatus%2C_Saturninus_and_Secundulus_%28Menologion_of_Basil_II%29.jpg/960px-Perpetua%2C_Felicitas%2C_Revocatus%2C_Saturninus_and_Secundulus_%28Menologion_of_Basil_II%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "source": "wikimedia (fix)",
+   "w": 426,
+   "h": 587,
+   "bytes": 131549
   },
   "03-08": {
    "file": "assets/santos/03-08.jpg",
@@ -788,13 +788,13 @@
   "03-13": {
    "file": "assets/santos/03-13.jpg",
    "name": "Santa Cristina de Persia",
-   "wiki_title": "Cristina",
-   "via": "es-search:Cristina",
-   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Cristina_de_Suecia_a_caballo_%28Bourdon%29.jpg/960px-Cristina_de_Suecia_a_caballo_%28Bourdon%29.jpg",
-   "source": "ya descargado",
-   "w": 614,
-   "h": 700,
-   "bytes": 58778
+   "wiki_title": "File:Francesco Cairo Santa Cristina Castello Sforzesco.jpg",
+   "via": "fix-auditoria-2026-12-13",
+   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Francesco_Cairo_Santa_Cristina_Castello_Sforzesco.jpg/960px-Francesco_Cairo_Santa_Cristina_Castello_Sforzesco.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "source": "wikimedia (fix)",
+   "w": 706,
+   "h": 900,
+   "bytes": 209390
   },
   "03-14": {
    "file": "assets/santos/03-14.jpg",
@@ -876,13 +876,13 @@
   "03-21": {
    "file": "assets/santos/03-21.jpg",
    "name": "Santa Enda de Aran",
-   "wiki_title": "Enda of Aran",
-   "via": "en-firstimage:Enda of Aran",
-   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Armagh_St._Patrick%27s_Cathedral_of_the_Church_of_Ireland_South_Aisle_W12_Millennium_Window_%28Stitched%29_2019_09_09.jpg/960px-Armagh_St._Patrick%27s_Cathedral_of_the_Church_of_Ireland_South_Aisle_W12_Millennium_Window_%28Stitched%29_2019_09_09.jpg",
-   "source": "ya descargado",
-   "w": 355,
-   "h": 700,
-   "bytes": 81207
+   "wiki_title": "File:04 SS Fachnea & Enda by Harry Clarke, St Joseph's Church, Carrickmacross, Stained Glass Window.jpg",
+   "via": "fix-auditoria-2026-12-13",
+   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/04_SS_Fachnea_%26_Enda_by_Harry_Clarke%2C_St_Joseph%27s_Church%2C_Carrickmacross%2C_Stained_Glass_Window.jpg/960px-04_SS_Fachnea_%26_Enda_by_Harry_Clarke%2C_St_Joseph%27s_Church%2C_Carrickmacross%2C_Stained_Glass_Window.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "source": "wikimedia (fix)",
+   "w": 436,
+   "h": 900,
+   "bytes": 134213
   },
   "03-22": {
    "file": "assets/santos/03-22.jpg",
@@ -1052,13 +1052,13 @@
   "04-06": {
    "file": "assets/santos/04-06.jpg",
    "name": "Santa Gala",
-   "wiki_title": "Santa Gala (título cardenalicio)",
-   "via": "es-search:Santa Gala (título cardenalicio)",
-   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Roma_%28Q._Ostiense%29_-_S._Galla_1_Esterno.JPG/960px-Roma_%28Q._Ostiense%29_-_S._Galla_1_Esterno.JPG",
-   "source": "ya descargado",
+   "wiki_title": "Ilustración devota propia",
+   "via": "fix-auditoria-2026-12-13",
+   "image_url": "",
+   "source": "ilustración propia (fix)",
    "w": 700,
-   "h": 525,
-   "bytes": 73583
+   "h": 900,
+   "bytes": 66616
   },
   "04-07": {
    "file": "assets/santos/04-07.jpg",
@@ -1140,13 +1140,13 @@
   "04-14": {
    "file": "assets/santos/04-14.jpg",
    "name": "San Valeriano",
-   "wiki_title": "Valeriano",
-   "via": "es-variant:Valeriano",
-   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Bust_of_Valerian.jpg/500px-Bust_of_Valerian.jpg",
-   "source": "wikimedia thumb500",
-   "w": 500,
-   "h": 634,
-   "bytes": 72926
+   "wiki_title": "File:Amico Aspertini - Legend of Sts Cecilia and Valerian, Scene 5 - WGA01024.jpg",
+   "via": "fix-auditoria-2026-12-13",
+   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Amico_Aspertini_-_Legend_of_Sts_Cecilia_and_Valerian%2C_Scene_5_-_WGA01024.jpg/960px-Amico_Aspertini_-_Legend_of_Sts_Cecilia_and_Valerian%2C_Scene_5_-_WGA01024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "source": "wikimedia (fix)",
+   "w": 900,
+   "h": 810,
+   "bytes": 237466
   },
   "04-15": {
    "file": "assets/santos/04-15.jpg",
@@ -1250,13 +1250,13 @@
   "04-24": {
    "file": "assets/santos/04-24.jpg",
    "name": "San Guillermo Firmato",
-   "wiki_title": "Firmat",
-   "via": "es-search:Firmat",
-   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Argentina_Santa_Fe_location_map.svg/960px-Argentina_Santa_Fe_location_map.svg.png",
-   "source": "ya descargado",
-   "w": 420,
-   "h": 700,
-   "bytes": 23289
+   "wiki_title": "Ilustración devota propia",
+   "via": "fix-auditoria-2026-12-13",
+   "image_url": "",
+   "source": "ilustración propia (fix)",
+   "w": 700,
+   "h": 900,
+   "bytes": 68996
   },
   "04-25": {
    "file": "assets/santos/04-25.jpg",
@@ -1272,13 +1272,13 @@
   "04-26": {
    "file": "assets/santos/04-26.jpg",
    "name": "Santa María de la Paz",
-   "wiki_title": "Our Lady of Peace",
-   "via": "en-firstimage2:Our Lady of Peace",
-   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/%C3%89glise_Notre-Dame_de_la_Paix_%C3%A0_Viville_%28DSCF6498%29.jpg/500px-%C3%89glise_Notre-Dame_de_la_Paix_%C3%A0_Viville_%28DSCF6498%29.jpg",
-   "source": "wikimedia thumb500",
-   "w": 500,
-   "h": 342,
-   "bytes": 50412
+   "wiki_title": "File:Statue of Malia O Ka Malu.jpg",
+   "via": "fix-auditoria-2026-12-13",
+   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Statue_of_Malia_O_Ka_Malu.jpg/960px-Statue_of_Malia_O_Ka_Malu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "source": "wikimedia (fix)",
+   "w": 675,
+   "h": 900,
+   "bytes": 125826
   },
   "04-27": {
    "file": "assets/santos/04-27.jpg",
@@ -1448,13 +1448,13 @@
   "05-12": {
    "file": "assets/santos/05-12.jpg",
    "name": "San Pancracio",
-   "wiki_title": "Pancracio",
-   "via": "es-variant:Pancracio",
-   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Pankration_Black_Terracotta_Panathenaic_prize_amphora_Attributed_to_the_Kleophrades_Painter.jpg/960px-Pankration_Black_Terracotta_Panathenaic_prize_amphora_Attributed_to_the_Kleophrades_Painter.jpg",
-   "source": "ya descargado",
-   "w": 581,
-   "h": 700,
-   "bytes": 68986
+   "wiki_title": "Pancras of Rome",
+   "via": "fix-auditoria-2026-12-13",
+   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Barcelona_Cathedral_Interior_-_Statue_of_Saint_Pancrace_of_Rome.jpg/960px-Barcelona_Cathedral_Interior_-_Statue_of_Saint_Pancrace_of_Rome.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "source": "wikimedia (fix)",
+   "w": 693,
+   "h": 900,
+   "bytes": 200934
   },
   "05-13": {
    "file": "assets/santos/05-13.jpg",
@@ -1525,24 +1525,24 @@
   "05-19": {
    "file": "assets/santos/05-19.jpg",
    "name": "Santa Celestina",
-   "wiki_title": "La Celestina",
-   "via": "es-search:La Celestina",
-   "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/35/Celestina.jpg",
-   "source": "ya descargado",
-   "w": 495,
-   "h": 700,
-   "bytes": 104534
+   "wiki_title": "Ilustración devota propia",
+   "via": "fix-auditoria-2026-12-13",
+   "image_url": "",
+   "source": "ilustración propia (fix)",
+   "w": 700,
+   "h": 900,
+   "bytes": 75893
   },
   "05-20": {
    "file": "assets/santos/05-20.jpg",
    "name": "San Bernardo de Siena",
-   "wiki_title": "Siena",
-   "via": "es-search:Siena",
-   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/02_Sienne_vue_de_San_Clemente.jpg/960px-02_Sienne_vue_de_San_Clemente.jpg",
-   "source": "ya descargado",
-   "w": 700,
-   "h": 525,
-   "bytes": 87617
+   "wiki_title": "Bernardino of Siena",
+   "via": "fix-auditoria-2026-12-13",
+   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Saint_Bernardino_of_Siena.PNG/960px-Saint_Bernardino_of_Siena.PNG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "source": "wikimedia (fix)",
+   "w": 631,
+   "h": 900,
+   "bytes": 136537
   },
   "05-21": {
    "file": "assets/santos/05-21.jpg",
@@ -1679,13 +1679,13 @@
   "06-02": {
    "file": "assets/santos/06-02.jpg",
    "name": "San Marcelino y San Pedro",
-   "wiki_title": "Espeja de San Marcelino",
-   "via": "es-search:Espeja de San Marcelino",
-   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Bandera_de_EspejadeSanMarcelino.svg/960px-Bandera_de_EspejadeSanMarcelino.svg.png",
-   "source": "ya descargado",
-   "w": 700,
-   "h": 467,
-   "bytes": 12199
+   "wiki_title": "Marcellinus and Peter",
+   "via": "fix-auditoria-2026-12-13",
+   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Sanctus_Marcellinus_Martyr_Germany_Seligenstadt_2007.JPG/960px-Sanctus_Marcellinus_Martyr_Germany_Seligenstadt_2007.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "source": "wikimedia (fix)",
+   "w": 480,
+   "h": 662,
+   "bytes": 89853
   },
   "06-03": {
    "file": "assets/santos/06-03.jpg",
@@ -1987,13 +1987,13 @@
   "06-30": {
    "file": "assets/santos/06-30.jpg",
    "name": "Primeros mártires de la Iglesia de Roma",
-   "wiki_title": "Inés de Roma",
-   "via": "es-search:Inés de Roma",
-   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Massimo_Stanzione_-_Saint_Agnes_-_Google_Art_Project.jpg/960px-Massimo_Stanzione_-_Saint_Agnes_-_Google_Art_Project.jpg",
-   "source": "ya descargado",
-   "w": 677,
-   "h": 700,
-   "bytes": 88032
+   "wiki_title": "Ilustración devota propia",
+   "via": "fix-auditoria-2026-12-13",
+   "image_url": "",
+   "source": "ilustración propia (fix)",
+   "w": 700,
+   "h": 900,
+   "bytes": 74100
   },
   "07-01": {
    "file": "assets/santos/07-01.jpg",
@@ -2075,13 +2075,13 @@
   "07-08": {
    "file": "assets/santos/07-08.jpg",
    "name": "San Procopio",
-   "wiki_title": "San Procopio",
-   "via": "es-exact",
-   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/San_Procopio_comune_%28Italy%29.JPG/960px-San_Procopio_comune_%28Italy%29.JPG",
-   "source": "ya descargado",
-   "w": 700,
-   "h": 467,
-   "bytes": 61629
+   "wiki_title": "File:Crkva Svetog Prokopija, Tijanje (opština Lučani) 06.jpg",
+   "via": "fix-auditoria-2026-12-13",
+   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Crkva_Svetog_Prokopija%2C_Tijanje_%28op%C5%A1tina_Lu%C4%8Dani%29_06.jpg/960px-Crkva_Svetog_Prokopija%2C_Tijanje_%28op%C5%A1tina_Lu%C4%8Dani%29_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "source": "wikimedia (fix)",
+   "w": 380,
+   "h": 524,
+   "bytes": 90865
   },
   "07-09": {
    "file": "assets/santos/07-09.jpg",
@@ -2164,12 +2164,12 @@
    "file": "assets/santos/07-16.jpg",
    "name": "Nuestra Señora del Carmen",
    "wiki_title": "Virgen del Carmen",
-   "via": "es-search:Virgen del Carmen",
-   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Holy_Land_2016_P0262_Stella_Maris_Monastery_maina_altar_Our_Lady_of_mount_Carmel.jpg/960px-Holy_Land_2016_P0262_Stella_Maris_Monastery_maina_altar_Our_Lady_of_mount_Carmel.jpg",
-   "source": "ya descargado",
-   "w": 467,
-   "h": 700,
-   "bytes": 73847
+   "via": "fix-auditoria-2026-12-13",
+   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Holy_Land_2016_P0262_Stella_Maris_Monastery_maina_altar_Our_Lady_of_mount_Carmel.jpg/960px-Holy_Land_2016_P0262_Stella_Maris_Monastery_maina_altar_Our_Lady_of_mount_Carmel.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "source": "wikimedia (fix)",
+   "w": 600,
+   "h": 900,
+   "bytes": 147499
   },
   "07-17": {
    "file": "assets/santos/07-17.jpg",
@@ -2746,13 +2746,13 @@
   "09-07": {
    "file": "assets/santos/09-07.jpg",
    "name": "Santa Regina",
-   "wiki_title": "Santa Regina (Buenos Aires)",
-   "via": "es-search:Santa Regina (Buenos Aires)",
-   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Argentina_Buenos_Aires_location_map.svg/960px-Argentina_Buenos_Aires_location_map.svg.png",
-   "source": "ya descargado",
-   "w": 526,
-   "h": 700,
-   "bytes": 39818
+   "wiki_title": "Ilustración devota propia",
+   "via": "fix-auditoria-2026-12-13",
+   "image_url": "",
+   "source": "ilustración propia (fix)",
+   "w": 700,
+   "h": 900,
+   "bytes": 73853
   },
   "09-08": {
    "file": "assets/santos/09-08.jpg",
@@ -2801,13 +2801,13 @@
   "09-12": {
    "file": "assets/santos/09-12.jpg",
    "name": "Santísimo Nombre de María",
-   "wiki_title": "Santísimo Nombre de María en el Foro de Trajano (título cardenalicio)",
-   "via": "es-search:Santísimo Nombre de María en el Foro de Trajano (título cardenalicio)",
-   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Eglise_Santissimo_Nome_di_Maria_al_Foro_Traiano.JPG/960px-Eglise_Santissimo_Nome_di_Maria_al_Foro_Traiano.JPG",
-   "source": "ya descargado",
-   "w": 525,
-   "h": 700,
-   "bytes": 67349
+   "wiki_title": "Most Holy Name of the Blessed Virgin Mary",
+   "via": "fix-auditoria-2026-12-13",
+   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Madonna_Michelangelo_Bruges_-_JPG1.jpg/960px-Madonna_Michelangelo_Bruges_-_JPG1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "source": "wikimedia (fix)",
+   "w": 600,
+   "h": 900,
+   "bytes": 111094
   },
   "09-13": {
    "file": "assets/santos/09-13.jpg",
@@ -2856,13 +2856,13 @@
   "09-17": {
    "file": "assets/santos/09-17.jpg",
    "name": "San Roberto Bellarmino",
-   "wiki_title": "San Roberto Belarmino (título cardenalicio)",
-   "via": "es-search:San Roberto Belarmino (título cardenalicio)",
-   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Parioli_-_San_Roberto_Bellarmino.JPG/960px-Parioli_-_San_Roberto_Bellarmino.JPG",
-   "source": "ya descargado",
-   "w": 700,
-   "h": 525,
-   "bytes": 60024
+   "wiki_title": "Roberto Belarmino",
+   "via": "fix-auditoria-2026-12-13",
+   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Saint_Robert_Bellarmine.png/500px-Saint_Robert_Bellarmine.png",
+   "source": "copia de assets/autores/san-roberto-belarmino.jpg",
+   "w": 500,
+   "h": 628,
+   "bytes": 33352
   },
   "09-18": {
    "file": "assets/santos/09-18.jpg",
@@ -2911,13 +2911,13 @@
   "09-22": {
    "file": "assets/santos/09-22.jpg",
    "name": "San Mauricio y sus compañeros",
-   "wiki_title": "Mauricio",
-   "via": "es-variant:Mauricio",
-   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Flag_of_Mauritius.svg/500px-Flag_of_Mauritius.svg.png",
-   "source": "wikimedia thumb500",
-   "w": 500,
-   "h": 334,
-   "bytes": 4449
+   "wiki_title": "File:El Greco-The Martyrdom of St Maurice.jpg",
+   "via": "fix-auditoria-2026-12-13",
+   "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/da/El_Greco-The_Martyrdom_of_St_Maurice.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "source": "wikimedia (fix)",
+   "w": 850,
+   "h": 1281,
+   "bytes": 284603
   },
   "09-23": {
    "file": "assets/santos/09-23.jpg",
@@ -2955,13 +2955,13 @@
   "09-26": {
    "file": "assets/santos/09-26.jpg",
    "name": "San Cosme y San Damián",
-   "wiki_title": "Cosme",
-   "via": "es-variant:Cosme",
-   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Cosimo_I_de_Medici_in_armour_%281545%29_Oil_on_wood_by_Angelo_Bronzino_-_Galleria_degli_Uffizi_-_Florence.jpg/500px-Cosimo_I_de_Medici_in_armour_%281545%29_Oil_on_wood_by_Angelo_Bronzino_-_Galleria_degli_Uffizi_-_Florence.jpg",
-   "source": "wikimedia thumb500",
-   "w": 500,
-   "h": 614,
-   "bytes": 77669
+   "wiki_title": "Cosmas and Damian",
+   "via": "fix-auditoria-2026-12-13",
+   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Saint_C%C3%B4me_%26_Saint_Damien_Grandes_Heures_Anne_de_Bretagne_XVIe_%28cropped%29.jpg/960px-Saint_C%C3%B4me_%26_Saint_Damien_Grandes_Heures_Anne_de_Bretagne_XVIe_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "source": "wikimedia (fix)",
+   "w": 564,
+   "h": 900,
+   "bytes": 156929
   },
   "09-27": {
    "file": "assets/santos/09-27.jpg",
@@ -3230,13 +3230,13 @@
   "10-21": {
    "file": "assets/santos/10-21.jpg",
    "name": "Santa Úrsula y compañeras",
-   "wiki_title": "Santa Úrsula",
-   "via": "es-variant:Santa Úrsula",
-   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Santa_%C3%9Arsula_01.jpg/500px-Santa_%C3%9Arsula_01.jpg",
-   "source": "wikimedia thumb500",
-   "w": 445,
-   "h": 700,
-   "bytes": 101207
+   "wiki_title": "Saint Ursula",
+   "via": "fix-auditoria-2026-12-13",
+   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Carlo_Crivelli_041.jpg/960px-Carlo_Crivelli_041.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "source": "wikimedia (fix)",
+   "w": 564,
+   "h": 900,
+   "bytes": 117413
   },
   "10-22": {
    "file": "assets/santos/10-22.jpg",
@@ -3252,13 +3252,13 @@
   "10-23": {
    "file": "assets/santos/10-23.jpg",
    "name": "San Juan de Capistrano",
-   "wiki_title": "Juan de Capistrano",
-   "via": "es-variant:Juan de Capistrano",
-   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Wien_-_Stephansdom%2C_Capistrankanzel_%281%29.JPG/500px-Wien_-_Stephansdom%2C_Capistrankanzel_%281%29.JPG",
-   "source": "wikimedia thumb500",
-   "w": 467,
-   "h": 700,
-   "bytes": 105985
+   "wiki_title": "John of Capistrano",
+   "via": "fix-auditoria-2026-12-13",
+   "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/84/82Johannes_von_Capestrano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "source": "wikimedia (fix)",
+   "w": 643,
+   "h": 887,
+   "bytes": 119378
   },
   "10-24": {
    "file": "assets/santos/10-24.jpg",
@@ -3285,13 +3285,13 @@
   "10-26": {
    "file": "assets/santos/10-26.jpg",
    "name": "San Demetrio",
-   "wiki_title": "Demetrio",
-   "via": "es-variant:Demetrio",
-   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/D%C3%A9m%C3%A9trios_Ier_Poliorc%C3%A8te_%28pi%C3%A8ce%29.jpg/500px-D%C3%A9m%C3%A9trios_Ier_Poliorc%C3%A8te_%28pi%C3%A8ce%29.jpg",
-   "source": "wikimedia thumb500",
-   "w": 500,
-   "h": 241,
-   "bytes": 21079
+   "wiki_title": "Demetrius of Thessaloniki",
+   "via": "fix-auditoria-2026-12-13",
+   "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Demetrius_of_Thessalonica_%28St_Michael%27s%2C_Kyiv%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "source": "wikimedia (fix)",
+   "w": 329,
+   "h": 454,
+   "bytes": 102701
   },
   "10-27": {
    "file": "assets/santos/10-27.jpg",
@@ -3428,13 +3428,13 @@
   "11-08": {
    "file": "assets/santos/11-08.jpg",
    "name": "San Godofredo",
-   "wiki_title": "Godofredo",
-   "via": "es-variant:Godofredo",
-   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Godfrey_of_Bouillon%2C_holding_a_pollaxe._%28Manta_Castle%2C_Cuneo%2C_Italy%29.jpg/500px-Godfrey_of_Bouillon%2C_holding_a_pollaxe._%28Manta_Castle%2C_Cuneo%2C_Italy%29.jpg",
-   "source": "wikimedia thumb500",
-   "w": 428,
-   "h": 700,
-   "bytes": 103908
+   "wiki_title": "Godfrey of Amiens",
+   "via": "fix-auditoria-2026-12-13",
+   "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/96/Heiliger_Gottfried.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "source": "wikimedia (fix)",
+   "w": 652,
+   "h": 899,
+   "bytes": 184641
   },
   "11-09": {
    "file": "assets/santos/11-09.jpg",
@@ -3637,13 +3637,13 @@
   "11-27": {
    "file": "assets/santos/11-27.jpg",
    "name": "Nuestra Señora de la Medalla Milagrosa",
-   "wiki_title": "Capilla de Nuestra Señora de la Medalla Milagrosa",
-   "via": "es-search:Capilla de Nuestra Señora de la Medalla Milagrosa",
-   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Bac_M_Miraculeuse.Autel2.jpg/500px-Bac_M_Miraculeuse.Autel2.jpg",
-   "source": "wikimedia thumb500",
-   "w": 500,
-   "h": 375,
-   "bytes": 50223
+   "wiki_title": "File:Statues of Our Lady of Grace (Miraculous Medal) in the Philippines5.jpg",
+   "via": "fix-auditoria-2026-12-13",
+   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Statues_of_Our_Lady_of_Grace_%28Miraculous_Medal%29_in_the_Philippines5.jpg/960px-Statues_of_Our_Lady_of_Grace_%28Miraculous_Medal%29_in_the_Philippines5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "source": "wikimedia (fix)",
+   "w": 675,
+   "h": 900,
+   "bytes": 194860
   },
   "11-28": {
    "file": "assets/santos/11-28.jpg",
@@ -3813,13 +3813,13 @@
   "12-13": {
    "file": "assets/santos/12-13.jpg",
    "name": "Santa Lucía",
-   "wiki_title": "Santa Lucía",
-   "via": "es-exact",
-   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Flag_of_Saint_Lucia.svg/500px-Flag_of_Saint_Lucia.svg.png",
-   "source": "wikimedia thumb500",
-   "w": 500,
-   "h": 250,
-   "bytes": 6148
+   "wiki_title": "Saint Lucy",
+   "via": "fix-auditoria-2026-12-13",
+   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Niccol%C3%B2_di_Segna_-_Saint_Lucy_-_Walters_37756.jpg/960px-Niccol%C3%B2_di_Segna_-_Saint_Lucy_-_Walters_37756.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "source": "wikimedia (fix)",
+   "w": 570,
+   "h": 900,
+   "bytes": 168103
   },
   "12-14": {
    "file": "assets/santos/12-14.jpg",
@@ -3835,13 +3835,13 @@
   "12-15": {
    "file": "assets/santos/12-15.jpg",
    "name": "Santa María de la Rosa",
-   "wiki_title": "Rosa de Lima",
-   "via": "es-search:Rosa de Lima",
-   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Sta_Rosa_de_Lima_por_Claudio_Coello.jpg/500px-Sta_Rosa_de_Lima_por_Claudio_Coello.jpg",
-   "source": "wikimedia thumb500",
-   "w": 466,
-   "h": 700,
-   "bytes": 86694
+   "wiki_title": "Ilustración devota propia",
+   "via": "fix-auditoria-2026-12-13",
+   "image_url": "",
+   "source": "ilustración propia (fix)",
+   "w": 700,
+   "h": 900,
+   "bytes": 76181
   },
   "12-16": {
    "file": "assets/santos/12-16.jpg",
@@ -3879,13 +3879,13 @@
   "12-19": {
    "file": "assets/santos/12-19.jpg",
    "name": "San Nemesio",
-   "wiki_title": "Nemesio",
-   "via": "es-variant:Nemesio",
-   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Peru_location_map.svg/500px-Peru_location_map.svg.png",
-   "source": "wikimedia thumb500",
-   "w": 500,
-   "h": 609,
-   "bytes": 25522
+   "wiki_title": "Ilustración devota propia",
+   "via": "fix-auditoria-2026-12-13",
+   "image_url": "",
+   "source": "ilustración propia (fix)",
+   "w": 700,
+   "h": 900,
+   "bytes": 76456
   },
   "12-20": {
    "file": "assets/santos/12-20.jpg",

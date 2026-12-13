@@ -293,24 +293,24 @@
   "San Clodoveo": {
    "file": "assets/autores/san-clodoveo.jpg",
    "name": "San Clodoveo",
-   "wiki_title": "Clodoveo I",
-   "via": "es-search:Clodoveo I",
-   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Solidus_%C3%A0_la_victoire_sous_frapp%C3%A9_sous_Clovis.jpg/500px-Solidus_%C3%A0_la_victoire_sous_frapp%C3%A9_sous_Clovis.jpg",
-   "source": "wikimedia thumb500",
-   "w": 500,
-   "h": 233,
-   "bytes": 54462
+   "wiki_title": "File:Arles-Église Saint Trophime-Baptême de Clovis-20200306.jpg",
+   "via": "fix-auditoria-2026-12-13",
+   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Arles-%C3%89glise_Saint_Trophime-Bapt%C3%AAme_de_Clovis-20200306.jpg/960px-Arles-%C3%89glise_Saint_Trophime-Bapt%C3%AAme_de_Clovis-20200306.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "source": "wikimedia (fix)",
+   "w": 749,
+   "h": 900,
+   "bytes": 186744
   },
   "San Cosme y San Damián": {
    "file": "assets/autores/san-cosme-y-san-damian.jpg",
    "name": "San Cosme y San Damián",
-   "wiki_title": "Cosme",
-   "via": "es-variant:Cosme",
-   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Cosimo_I_de_Medici_in_armour_%281545%29_Oil_on_wood_by_Angelo_Bronzino_-_Galleria_degli_Uffizi_-_Florence.jpg/500px-Cosimo_I_de_Medici_in_armour_%281545%29_Oil_on_wood_by_Angelo_Bronzino_-_Galleria_degli_Uffizi_-_Florence.jpg",
-   "source": "wikimedia thumb500",
-   "w": 500,
-   "h": 614,
-   "bytes": 77669
+   "wiki_title": "Cosmas and Damian",
+   "via": "fix-auditoria-2026-12-13",
+   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Saint_C%C3%B4me_%26_Saint_Damien_Grandes_Heures_Anne_de_Bretagne_XVIe_%28cropped%29.jpg/960px-Saint_C%C3%B4me_%26_Saint_Damien_Grandes_Heures_Anne_de_Bretagne_XVIe_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "source": "copia de assets/santos/09-26.jpg",
+   "w": 564,
+   "h": 900,
+   "bytes": 156929
   },
   "San Cristóbal": {
    "file": "assets/autores/san-cristobal.jpg",
@@ -755,13 +755,13 @@
   "San Ladislao de Hungría": {
    "file": "assets/autores/san-ladislao-de-hungria.jpg",
    "name": "San Ladislao de Hungría",
-   "wiki_title": "Ladislao el Póstumo",
-   "via": "es-search:Ladislao el Póstumo",
-   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Anonymous_-_Ladislaus_the_Postumous.jpg/500px-Anonymous_-_Ladislaus_the_Postumous.jpg",
-   "source": "wikimedia thumb500",
-   "w": 492,
-   "h": 700,
-   "bytes": 109097
+   "wiki_title": "Ladislao (San Ladislao de Hungría)",
+   "via": "fix-auditoria-2026-12-13",
+   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/King_St._Ladislaus.jpg/500px-King_St._Ladislaus.jpg",
+   "source": "copia de assets/autores/san-ladislao.jpg",
+   "w": 500,
+   "h": 652,
+   "bytes": 96239
   },
   "San León Magno": {
    "file": "assets/autores/san-leon-magno.jpg",
@@ -1030,13 +1030,13 @@
   "San Procopio": {
    "file": "assets/autores/san-procopio.jpg",
    "name": "San Procopio",
-   "wiki_title": "San Procopio",
-   "via": "es-exact",
-   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/San_Procopio_comune_%28Italy%29.JPG/500px-San_Procopio_comune_%28Italy%29.JPG",
-   "source": "wikimedia thumb500",
-   "w": 500,
-   "h": 333,
-   "bytes": 41211
+   "wiki_title": "Procopius of Caesarea",
+   "via": "fix-auditoria-2026-12-13",
+   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Crkva_Svetog_Prokopija%2C_Tijanje_%28op%C5%A1tina_Lu%C4%8Dani%29_06.jpg/960px-Crkva_Svetog_Prokopija%2C_Tijanje_%28op%C5%A1tina_Lu%C4%8Dani%29_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "source": "copia de assets/santos/07-08.jpg",
+   "w": 380,
+   "h": 524,
+   "bytes": 90865
   },
   "San Procopio de Sázava": {
    "file": "assets/autores/san-procopio-de-sazava.jpg",
@@ -1129,13 +1129,13 @@
   "San Roberto Bellarmino": {
    "file": "assets/autores/san-roberto-bellarmino.jpg",
    "name": "San Roberto Bellarmino",
-   "wiki_title": "San Roberto Belarmino (título cardenalicio)",
-   "via": "es-search:San Roberto Belarmino (título cardenalicio)",
-   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Parioli_-_San_Roberto_Bellarmino.JPG/500px-Parioli_-_San_Roberto_Bellarmino.JPG",
-   "source": "wikimedia thumb500",
+   "wiki_title": "Roberto Belarmino",
+   "via": "fix-auditoria-2026-12-13",
+   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Saint_Robert_Bellarmine.png/500px-Saint_Robert_Bellarmine.png",
+   "source": "copia de assets/autores/san-roberto-belarmino.jpg",
    "w": 500,
-   "h": 375,
-   "bytes": 48280
+   "h": 628,
+   "bytes": 33352
   },
   "San Sebastián": {
    "file": "assets/autores/san-sebastian.jpg",
@@ -1525,13 +1525,13 @@
   "Santa Lucía": {
    "file": "assets/autores/santa-lucia.jpg",
    "name": "Santa Lucía",
-   "wiki_title": "Santa Lucía",
-   "via": "es-exact",
-   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Flag_of_Saint_Lucia.svg/500px-Flag_of_Saint_Lucia.svg.png",
-   "source": "wikimedia thumb500",
-   "w": 500,
-   "h": 250,
-   "bytes": 6148
+   "wiki_title": "Saint Lucy (Lucía de Siracusa)",
+   "via": "fix-auditoria-2026-12-13",
+   "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Niccol%C3%B2_di_Segna_-_Saint_Lucy_-_Walters_37756.jpg/960px-Niccol%C3%B2_di_Segna_-_Saint_Lucy_-_Walters_37756.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "source": "copia de assets/santos/12-13.jpg",
+   "w": 570,
+   "h": 900,
+   "bytes": 168103
   },
   "Santa Luisa de Marillac": {
    "file": "assets/autores/santa-luisa-de-marillac.jpg",

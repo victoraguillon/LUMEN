@@ -211,8 +211,17 @@ const LumenUI = {
     // Para cada release: sube APP_VERSION (en sintonía con el CACHE de sw.js)
     // y agrega su entrada en _novedadesPorVersion con los cambios vistos
     // desde el punto de vista del usuario.
-    APP_VERSION: 'v88',
+    APP_VERSION: 'v89',
     _novedadesPorVersion: {
+        'v89': {
+            title: '¡LUMEN se actualiza!',
+            subtitle: 'Esto es lo nuevo que encontrarás hoy:',
+            items: [
+                '<strong>Imágenes de santos corregidas:</strong> revisamos una por una las imágenes del Santo del Día y de los autores de Friendly Reminder, y donde no correspondían a la persona celebrada las reemplazamos por su retrato real o una ilustración devota propia.',
+                '<strong>Cada santo con su rostro:</strong> Santa Lucía y decenas de celebraciones muestran ahora la imagen correcta de quien se está celebrando, sin banderas, mapas ni edificios en su lugar.',
+                '<strong>Retratos mejor encuadrados:</strong> ajustamos el recorte de varias imágenes para que ningún rostro quede cortado al compartirlas como imagen.'
+            ]
+        },
         'v88': {
             title: '¡LUMEN se actualiza!',
             subtitle: 'Esto es lo nuevo que encontrarás hoy:',
