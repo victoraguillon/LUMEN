@@ -119,10 +119,12 @@ const EvangelioView = {
         var base = /\.vercel\.app$/i.test(loc.hostname)
             ? '/api/evangelio'
             : 'https://lumenve.vercel.app/api/evangelio';
-        // Solo se manda ?date= cuando la fecha consultada no es hoy; pedir
-        // "hoy" sin parámetro mantiene la URL clásica (y su copia en caché).
-        if (dateStr && dateStr !== this._todayKey()) return base + '?date=' + encodeURIComponent(dateStr);
-        return base;
+        // Siempre se manda ?date= con la fecha de Caracas (hoy incluido):
+        // sin parámetro la API resolvía "hoy" con el reloj del servidor
+        // (UTC), que desde las 20:00 VE ya apunta al día siguiente. Además,
+        // la URL con fecha hace que la copia en caché sea la de ese día.
+        const key = dateStr || this._todayKey();
+        return base + '?date=' + encodeURIComponent(key);
     },
 
     // load() reintenta la fecha actual; load('AAAA-MM-DD') salta a esa fecha
@@ -190,10 +192,19 @@ const EvangelioView = {
     },
 
     _todayKey: function() {
-        const d = new Date();
-        const mm = String(d.getMonth() + 1).padStart(2, '0');
-        const dd = String(d.getDate()).padStart(2, '0');
-        return d.getFullYear() + '-' + mm + '-' + dd;
+        // Hoy según hora de Venezuela (America/Caracas), no la zona del
+        // dispositivo: así el hero, el botón Hoy y la fecha pedida a la API
+        // coinciden siempre con el día litúrgico que muestra el servidor.
+        try {
+            return new Intl.DateTimeFormat('en-CA', {
+                timeZone: 'America/Caracas', year: 'numeric', month: '2-digit', day: '2-digit'
+            }).format(new Date());
+        } catch (e) {
+            const d = new Date();
+            const mm = String(d.getMonth() + 1).padStart(2, '0');
+            const dd = String(d.getDate()).padStart(2, '0');
+            return d.getFullYear() + '-' + mm + '-' + dd;
+        }
     },
 
     _formatDate: function(key) {

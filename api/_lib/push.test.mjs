@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { milestoneDue, rachaDue, rachaPayload, rolesForAudience, veNow, evangelioDue, devocionalDue } from './push.js';
+import { veTodayKey, veTodayDate } from './ve-time.mjs';
 
 const HOUR = 3600000;
 const now = () => Date.now();
@@ -91,6 +92,18 @@ test('evangelioDue: ventana ampliada de 07:00 a 10:59 VE', () => {
   assert.equal(evangelioDue(ve(10, 59)), true);
   assert.equal(evangelioDue(ve(11, 0)), false);
   assert.equal(evangelioDue(null), false);
+});
+
+test('veTodayKey: el día es el de Caracas, no el UTC del servidor', () => {
+  // 13-dic 01:30 UTC = 12-dic 21:30 VE: en UTC ya es 13, en Caracas aún 12.
+  assert.equal(veTodayKey(new Date('2026-12-13T01:30:00Z')), '2026-12-12');
+  // Borde de medianoche VE (04:00 UTC).
+  assert.equal(veTodayKey(new Date('2026-12-13T03:59:00Z')), '2026-12-12');
+  assert.equal(veTodayKey(new Date('2026-12-13T04:00:00Z')), '2026-12-13');
+  // veTodayDate: mediodía local del día VE (getters estables en cualquier TZ).
+  const d = veTodayDate(new Date('2026-12-13T01:30:00Z'));
+  assert.equal(d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'), '2026-12-12');
+  assert.equal(d.getHours(), 12);
 });
 
 test('devocionalDue: ventana ampliada de 20:00 a 23:59 VE', () => {

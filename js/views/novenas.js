@@ -58,12 +58,26 @@ const NovenasView = {
     // Novenas con ventana de calendario (p. ej. la de Aguinaldos, 12–24 de
     // diciembre, con los nueve días del 16 al 24). El resto de novenas no
     // declara `seasonal` y conserva su comportamiento de siempre.
+    // Hoy en hora de Venezuela (misma regla que el Evangelio): la ventana
+    // 12–24 dic y el día de hoy no deben saltar de noche según el TZ del
+    // dispositivo o del servidor.
+    _veTodayParts: function() {
+        try {
+            const p = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Caracas', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()).split('-');
+            return { year: +p[0], month: +p[1], day: +p[2] };
+        } catch (e) {
+            const n = new Date();
+            return { year: n.getFullYear(), month: n.getMonth() + 1, day: n.getDate() };
+        }
+    },
+
     _seasonalInfo: function(nov) {
         if (!nov || !nov.seasonal) return null;
         const now = new Date();
-        const year = now.getFullYear();
-        const month = now.getMonth() + 1;
-        const day = now.getDate();
+        const ve = this._veTodayParts();
+        const year = ve.year;
+        const month = ve.month;
+        const day = ve.day;
         const startDay = nov.seasonal.novenaStartDay || 16;
         const total = nov.seasonal.novenaDays || nov.days.length;
         const part = function(s, which) { const p = String(s).split('-'); return which === 'm' ? (+p[0]) : (+p[1]); };

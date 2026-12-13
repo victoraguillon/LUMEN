@@ -18,6 +18,7 @@ import {
   reflectionForCelebration,
   reflectionFromOfficiumOutput,
 } from "./_lib/excepciones.mjs";
+import { veTodayDate } from "./_lib/ve-time.mjs";
 
 const SITE_URL = "https://lumenve.vercel.app";
 
@@ -144,7 +145,9 @@ function parseDateParam(req) {
       }
     }
   } catch { /* sin fecha válida: hoy */ }
-  return new Date();
+  // "Hoy" es el día de Caracas, no el del servidor: en Vercel (UTC) un
+  // new Date() ya apunta a mañana desde las 20:00 VE.
+  return veTodayDate();
 }
 
 export default async function handler(req, res) {

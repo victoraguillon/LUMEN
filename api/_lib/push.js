@@ -9,6 +9,9 @@
 
 import webpush from "web-push";
 import { createClient } from "@supabase/supabase-js";
+import { VE_TZ, veNow } from "./ve-time.mjs";
+
+export { veNow };
 
 const {
   SUPABASE_URL = "",
@@ -50,8 +53,6 @@ export async function logSec(tipo, detalle = {}, ip = "", ua = "") {
     console.error("[sec]", tipo, e.message);
   }
 }
-
-const VE_TZ = "America/Caracas";
 
 export const sb = SUPABASE_URL ? createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY) : null;
 
@@ -125,26 +126,9 @@ export async function subsDeInscritos(userIds) {
   return { subs, conSub: new Set(subs.map((s) => s.user_id)).size };
 }
 
-// ---------- hora / fecha en Venezuela (independiente del TZ del servidor) ----------
-
-export function veNow(now = new Date()) {
-  const parts = Object.fromEntries(
-    new Intl.DateTimeFormat("en-CA", {
-      timeZone: VE_TZ,
-      hourCycle: "h23",
-      year: "numeric", month: "2-digit", day: "2-digit",
-      hour: "2-digit", minute: "2-digit",
-    })
-      .formatToParts(now)
-      .filter((p) => p.type !== "literal")
-      .map((p) => [p.type, p.value])
-  );
-  return {
-    date: `${parts.year}-${parts.month}-${parts.day}`,
-    hour: Number(parts.hour),
-    minute: Number(parts.minute),
-  };
-}
+// ---------- hora / fecha en Venezuela ----------
+// veNow vive en ./ve-time.mjs (compartido con /api/evangelio); se reexporta
+// arriba para conservar la interfaz de este módulo.
 
 // ---------- racha diaria (18:00 VE, recuperación hasta las 21:00) ----------
 
