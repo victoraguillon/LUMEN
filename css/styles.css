@@ -6858,3 +6858,183 @@ body.dark-theme .module-icon { background: var(--surface-sunken); }
 .bento-box .module-link:hover,
 .bento-box .module-link:focus-visible { border-color: var(--accent-text); }
 
+/* Solemnidad/Fiesta del Día (v91): tarjeta protagonista del Devocional,
+   aviso en Inicio y marcas del calendario. */
+.celeb-card {
+    display: grid;
+    grid-template-columns: minmax(240px, 360px) 1fr;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--sombra-media);
+    margin-bottom: 32px;
+    min-width: 0;
+}
+.celeb-media {
+    background: var(--gradiente-lumen);
+    min-height: 220px;
+}
+.celeb-media img {
+    width: 100%;
+    height: 100%;
+    min-height: 220px;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+}
+.celeb-body {
+    padding: 24px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+.celeb-eyebrow {
+    align-self: flex-start;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #fff;
+    background: var(--gradiente-lumen);
+    border-radius: 999px;
+    padding: 5px 12px;
+    margin-bottom: 12px;
+}
+.celeb-title {
+    font-family: var(--font-liturgical);
+    font-size: clamp(22px, 3.4vw, 30px);
+    line-height: 1.18;
+    color: var(--texto-oscuro);
+    margin: 0 0 6px;
+    overflow-wrap: break-word;
+}
+.celeb-date {
+    font-size: 12.5px;
+    color: var(--texto-gris);
+    text-transform: capitalize;
+    margin: 0 0 14px;
+}
+.celeb-bio {
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: var(--texto-gris);
+    margin: 0 0 20px;
+}
+.celeb-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: auto;
+}
+.celeb-actions .btn-yt {
+    flex: 1 1 160px;
+    background: #FF0000;
+    color: #fff;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+    transition: transform 0.16s var(--ease-out), box-shadow 0.2s var(--ease-out);
+}
+.celeb-actions .btn-yt:hover { transform: scale(1.02); box-shadow: 0 4px 14px rgba(255,0,0,0.3); }
+.celeb-actions .btn-yt:active { transform: scale(0.97); }
+.celeb-actions .btn-share { flex: 1 1 160px; justify-content: center; }
+@media (max-width: 700px) {
+    .celeb-card { grid-template-columns: 1fr; }
+    .celeb-media, .celeb-media img { min-height: 200px; }
+}
+.santo-conmemoracion {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--dorado);
+    margin-bottom: 6px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+}
+.devocional-grid--single { grid-template-columns: 1fr; }
+.devocional-grid--single > .santo-card { max-width: 640px; }
+.celeb-home-hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    background: var(--gradiente-lumen);
+    box-shadow: var(--sombra-media);
+    padding: 24px;
+    margin-bottom: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px;
+    min-width: 0;
+}
+.celeb-home-hero-copy { position: relative; flex: 1 1 280px; min-width: 0; }
+.celeb-home-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--dorado);
+}
+.celeb-home-hero h2 {
+    margin: 6px 0 8px;
+    font-size: clamp(22px, 4vw, 30px);
+    line-height: 1.15;
+    color: #fff;
+    overflow-wrap: break-word;
+}
+.celeb-home-hero p { margin: 0; max-width: 620px; color: rgba(255,255,255,0.88); line-height: 1.55; }
+.celeb-home-img {
+    width: 120px;
+    height: 120px;
+    flex-shrink: 0;
+    object-fit: cover;
+    object-position: top center;
+    border-radius: 16px;
+    border: 2px solid rgba(255,255,255,0.35);
+    box-shadow: var(--sombra-media);
+}
+.celeb-home-actions {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    flex-basis: 100%;
+}
+@media (max-width: 560px) {
+    .celeb-home-img { width: 84px; height: 84px; }
+    .celeb-home-actions .btn { flex: 1 1 auto; }
+}
+.saint-calendar-grid .cal-day.has-celeb::after {
+    background: var(--dorado);
+    width: 8px;
+    height: 8px;
+    box-shadow: 0 0 6px var(--dorado);
+}
+.saint-calendar-grid .cal-day.has-celeb {
+    border-color: var(--dorado);
+    font-weight: 700;
+}
+.saint-modal-celeb {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-text-2);
+    margin: 0 0 8px;
+}
+.saint-modal-conmem {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border-color);
+}
+.saint-modal-conmem strong { color: var(--texto-oscuro); font-size: 14px; }
+

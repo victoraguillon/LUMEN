@@ -631,9 +631,40 @@ const LumenShare = {
         '\u201C' + p.text + '\u201D\n(' + p.cite + ')\n\n' + p.reflection + '\n\n(lumenve.vercel.app)');
     },
 
-    santoDia: function() {
+    santoDia: function(modo) {
         const d = new Date();
         const key = String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        const res = (typeof resolverCelebracionDia === 'function') ? resolverCelebracionDia(d) : null;
+        // Desde la tarjeta secundaria («Hoy también celebramos a:…»): el santo fijo.
+        if (modo === 'conmemorado' && res && res.conmemorado) {
+            const c = res.conmemorado;
+            this.share({
+                kind: 'Santo del día',
+                theme: 'santo',
+                portrait: c.imagen,
+                title: c.titulo,
+                paragraphs: this._paras(c.bio),
+                date: this._todayLong(),
+                shareTitle: 'Santo del día (LUMEN)'
+            }, 'santo-del-dia-' + this._dateSlug() + '.png', c.titulo + '\n\n' + c.bio + '\n\n(lumenve.vercel.app)');
+            return;
+        }
+        // Día de Solemnidad/Fiesta: manda la celebración (v91).
+        if (res && res.principal && res.principal.clase !== 'santo') {
+            const p = res.principal;
+            const esSol = p.clase === 'solemnidad';
+            const kind = esSol ? 'Solemnidad del día' : 'Fiesta del día';
+            this.share({
+                kind: kind,
+                theme: 'santo',
+                portrait: p.imagen,
+                title: p.titulo,
+                paragraphs: this._paras(p.bio),
+                date: this._todayLong(),
+                shareTitle: kind + ' (LUMEN)'
+            }, (esSol ? 'solemnidad-del-dia-' : 'fiesta-del-dia-') + this._dateSlug() + '.png', p.titulo + '\n\n' + p.bio + '\n\n(lumenve.vercel.app)');
+            return;
+        }
         const s = (typeof SANTORAL !== 'undefined' && SANTORAL[key]) ? SANTORAL[key] : null;
         if (!s) { LumenUI.showToast('No hay santo registrado para hoy', 'error'); return; }
         this.share({
@@ -645,6 +676,10 @@ const LumenShare = {
             date: this._todayLong(),
             shareTitle: 'Santo del día (LUMEN)'
         }, 'santo-del-dia-' + this._dateSlug() + '.png', s.n + '\n\n' + s.b + '\n\n(lumenve.vercel.app)');
+    },
+
+    santoDiaConmemorado: function() {
+        this.santoDia('conmemorado');
     },
 
     aguinaldoDia: function(dayNum) {

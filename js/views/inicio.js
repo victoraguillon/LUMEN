@@ -79,6 +79,37 @@ const InicioView = {
             </div>
         </section>`;
     },
+    // Aviso destacado de la Solemnidad/Fiesta del Día en el inicio (v91):
+    // solo el día de la celebración; el resto del año no ocupa espacio.
+    _celebracionHomeHero: function() {
+        if (typeof resolverCelebracionDia !== 'function') return '';
+        const now = new Date();
+        const res = resolverCelebracionDia(now);
+        if (!res || !res.principal || res.principal.clase === 'santo') return '';
+        const p = res.principal;
+        const iso = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+        const lecturasBtn = (typeof EvangelioView !== 'undefined' && EvangelioView.openDate)
+            ? `<button type="button" class="btn" onclick="EvangelioView.openDate('${iso}')">Lecturas de la Misa</button>`
+            : '';
+        const shareBtn = (typeof LumenShare !== 'undefined' && LumenShare.buttonHTML)
+            ? LumenShare.buttonHTML('LumenShare.santoDia()', 'Compartir imagen')
+            : '';
+        const conmem = res.conmemorado ? ` Hoy también celebramos a: ${res.conmemorado.titulo}.` : '';
+        const body = `Hoy la Iglesia celebra a ${p.titulo}.${conmem} Lee su historia en el Devocional y prepárate para la Misa de hoy.`;
+        return `<section class="celeb-home-hero reveal" aria-label="${p.etiqueta}: ${p.titulo}">
+            <div class="celeb-home-hero-copy">
+                <span class="celeb-home-eyebrow">${p.etiqueta}</span>
+                <h2>${p.titulo}</h2>
+                <p>${body}</p>
+            </div>
+            <img class="celeb-home-img" src="${p.imagen}" alt="" loading="lazy" onerror="this.remove()">
+            <div class="celeb-home-actions">
+                <button type="button" class="btn btn-primary" onclick="LumenRouter.navigateTo('devocional')">Ver en el Devocional</button>
+                ${lecturasBtn}
+                ${shareBtn}
+            </div>
+        </section>`;
+    },
     openFormacion: function(id) {
         const abrir = function() {
             if (typeof FormacionView !== 'undefined' && FormacionView.go) FormacionView.go(id);
@@ -189,6 +220,7 @@ const InicioView = {
                     </div>
 
                     ${this._aguinaldoHomeHero()}
+                    ${this._celebracionHomeHero()}
                     ${this._todayPanel()}
 
                     <div class="bento-grid v-stagger">
@@ -365,6 +397,7 @@ const InicioView = {
                 </div>
 
                 ${this._aguinaldoHomeHero()}
+                ${this._celebracionHomeHero()}
                 ${this._todayPanel()}
 
                 <div class="bento-grid v-stagger">

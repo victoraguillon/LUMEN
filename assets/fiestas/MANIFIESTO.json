@@ -1,0 +1,117 @@
+{
+ "generado": "auditoria-fiestas-2026-12-13",
+ "entries": {
+  "bautismo-del-senor": {
+   "archivo": "assets/fiestas/bautismo-del-senor.jpg",
+   "fuente": "Baptism of Christ by Cima da Conegliano",
+   "w": 653,
+   "h": 900,
+   "bytes": 206633
+  },
+  "miercoles-de-ceniza": {
+   "archivo": "assets/fiestas/miercoles-de-ceniza.jpg",
+   "fuente": "Crossofashes (Commons)",
+   "w": 900,
+   "h": 643,
+   "bytes": 132705
+  },
+  "domingo-de-ramos": {
+   "archivo": "assets/fiestas/domingo-de-ramos.jpg",
+   "fuente": "The Entry into Jerusalem (SM hm17)",
+   "w": 746,
+   "h": 900,
+   "bytes": 221493
+  },
+  "jueves-santo": {
+   "archivo": "assets/fiestas/jueves-santo.jpg",
+   "fuente": "Christ Washing St Peter's Feet (SM hm19)",
+   "w": 776,
+   "h": 900,
+   "bytes": 220237
+  },
+  "viernes-santo": {
+   "archivo": "assets/fiestas/viernes-santo.jpg",
+   "fuente": "Crucifixion of Christ by Pietro Perugino",
+   "w": 787,
+   "h": 865,
+   "bytes": 265792
+  },
+  "sabado-santo": {
+   "archivo": "assets/fiestas/sabado-santo.jpg",
+   "fuente": "Ibaan Easter Vigil Paschal Candle 2024",
+   "w": 675,
+   "h": 900,
+   "bytes": 273550
+  },
+  "domingo-de-pascua": {
+   "archivo": "assets/fiestas/domingo-de-pascua.jpg",
+   "fuente": "Résurrection par Corneille (fresco)",
+   "w": 408,
+   "h": 900,
+   "bytes": 150388
+  },
+  "divina-misericordia": {
+   "archivo": "assets/fiestas/divina-misericordia.jpg",
+   "fuente": "Imagen de Jesús de la Divina Misericordia (activo del repo)",
+   "w": 675,
+   "h": 900,
+   "bytes": 115180
+  },
+  "buen-pastor": {
+   "archivo": "assets/fiestas/buen-pastor.jpg",
+   "fuente": "El Buen Pastor, Murillo (1660)",
+   "w": 722,
+   "h": 900,
+   "bytes": 171523
+  },
+  "ascension": {
+   "archivo": "assets/fiestas/ascension.jpg",
+   "fuente": "Ascensión de Jesús (Wikipedia ES)",
+   "w": 652,
+   "h": 900,
+   "bytes": 154095
+  },
+  "pentecostes": {
+   "archivo": "assets/fiestas/pentecostes.jpg",
+   "fuente": "Paloma del Espíritu Santo (activo del repo)",
+   "w": 665,
+   "h": 900,
+   "bytes": 177623
+  },
+  "santisima-trinidad": {
+   "archivo": "assets/fiestas/santisima-trinidad.jpg",
+   "fuente": "Santa Trinidad, Andréi Rubliov",
+   "w": 727,
+   "h": 900,
+   "bytes": 355510
+  },
+  "corpus-christi": {
+   "archivo": "assets/fiestas/corpus-christi.jpg",
+   "fuente": "Custodia del Corpus Christi de Baeza (Commons)",
+   "w": 653,
+   "h": 900,
+   "bytes": 160304
+  },
+  "sagrado-corazon": {
+   "archivo": "assets/fiestas/sagrado-corazon.jpg",
+   "fuente": "Sagrado Corazón de Jesús (activo del repo)",
+   "w": 412,
+   "h": 485,
+   "bytes": 33629
+  },
+  "cristo-rey": {
+   "archivo": "assets/fiestas/cristo-rey.jpg",
+   "fuente": "Cristo Rey del Cerro del Cubilete, Silao (Commons)",
+   "w": 522,
+   "h": 720,
+   "bytes": 66947
+  },
+  "nuestra-senora-de-coromoto": {
+   "archivo": "assets/fiestas/nuestra-senora-de-coromoto.jpg",
+   "fuente": "Imagen de Nuestra Señora de Coromoto (Wikipedia ES)",
+   "w": 726,
+   "h": 900,
+   "bytes": 263710
+  }
+ }
+}

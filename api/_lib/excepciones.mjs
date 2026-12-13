@@ -165,12 +165,11 @@ export const EXCEPCIONES = {
     desdeCelebracion: "our_lady_of_mount_carmel",
     sustituciones: { GOSPEL: "Lc 1, 39-45" },
   },
-  // Patrona de Venezuela (08-09). En el calendario de España ese día es la
-  // Natividad de la Virgen María; aquí se celebra con su formulario propio
-  // (mismo juego de lecturas de la Natividad: Mi 5,1-4 / Sal 12,6 / Mt 1).
+  // Patrona de Venezuela: solemnidad propia el 11 de septiembre. Se celebra
+  // con el formulario de la Natividad de la Virgen María (Mi 5,1-4 / Sal 12,6 / Mt 1).
   our_lady_of_coromoto: {
     titulo: "Nuestra Señora de Coromoto",
-    mesDia: "09-08",
+    mesDia: "09-11",
     precedenciaElevada: "PROPER_SOLEMNITY_4A",
     reemplazaId: "nativity_of_the_blessed_virgin_mary",
     desdeCelebracion: "nativity_of_the_blessed_virgin_mary",

@@ -17,6 +17,11 @@ const DevocionalView = {
         const mesData = DEVOCIONAL_DATA.meses[month];
         const dayKey = `${String(month).padStart(2, '0')}-${String(dayOfMonth).padStart(2, '0')}`;
         const saint = (typeof SANTORAL !== 'undefined' && SANTORAL[dayKey]) ? SANTORAL[dayKey] : { n: "Celebración del día", b: "Hoy la Iglesia nos invita a vivir en santidad y alegría, aunque no haya una festividad específica en nuestro calendario." };
+        const celebRes = (typeof resolverCelebracionDia === 'function') ? resolverCelebracionDia(todayDate) : null;
+        const celebPrincipal = (celebRes && celebRes.principal && celebRes.principal.clase !== 'santo') ? celebRes.principal : null;
+        const celebConmemorado = (celebRes && celebRes.conmemorado) ? celebRes.conmemorado : null;
+        const santoOculto = !!(celebPrincipal && celebPrincipal.esSantoMismo);
+        const santoPrefijo = celebConmemorado ? '<span class="santo-conmemoracion">Hoy también celebramos a:</span>' : '';
         const saintYT = saint.youtube || 'https://www.youtube.com/results?search_query=santo+' + encodeURIComponent(saint.n);
 
         const monthNames = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
@@ -54,14 +59,16 @@ const DevocionalView = {
                 </article>
 
                 ${this._aguinaldoBanner(todayDate)}
+                ${this._celebracionProtagonista(celebPrincipal, todayFormatted)}
 
                 <!-- 2-COL: SANTO + DEVOCION DEL MES -->
-                <div class="devocional-grid v-stagger">
+                <div class="devocional-grid v-stagger${santoOculto ? ' devocional-grid--single' : ''}">
                     <!-- SANTO DEL DÍA -->
-                    <section class="santo-card reveal reveal-delay-2" aria-label="Santo del día">
+                    <section class="santo-card reveal reveal-delay-2${santoOculto ? ' v-hide' : ''}" aria-label="Santo del día">
                         <div class="santo-banner">
                             <img src="assets/santos.jpg" alt="Banner de los santos" class="santo-banner-img" loading="lazy" width="1287" height="816">
                             <div class="santo-banner-overlay">
+                                ${santoPrefijo}
                                 <h3 class="santo-banner-title">${saint.n}</h3>
                                 <div class="santo-date">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
@@ -78,7 +85,7 @@ const DevocionalView = {
                                 <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
                                 Ver en YouTube
                             </a>
-                            <button class="btn btn-share" onclick="LumenShare.santoDia()" aria-label="Compartir el santo de hoy como imagen">
+                            <button class="btn btn-share" onclick="${celebPrincipal ? 'LumenShare.santoDiaConmemorado()' : 'LumenShare.santoDia()'}" aria-label="Compartir el santo de hoy como imagen">
                                 ${LumenIcons.share}
                                 <span>Compartir imagen</span>
                             </button>
@@ -191,6 +198,34 @@ const DevocionalView = {
         `;
     },
 
+    // Tarjeta protagonista de la Solemnidad/Fiesta del Día (v91): manda sobre
+    // el santo fijo, que queda debajo como conmemoración («Hoy también…»).
+    _celebracionProtagonista: function(p, todayFormatted) {
+        if (!p) return '';
+        const yt = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(p.titulo);
+        return `<section class="celeb-card reveal" aria-label="${p.etiqueta}: ${p.titulo}">
+            <div class="celeb-media">
+                <img src="${p.imagen}" alt="${p.titulo}" loading="lazy" onerror="this.remove()">
+            </div>
+            <div class="celeb-body">
+                <span class="celeb-eyebrow">${p.etiqueta}</span>
+                <h2 class="celeb-title">${p.titulo}</h2>
+                <p class="celeb-date">${todayFormatted}</p>
+                <p class="celeb-bio">${p.bio}</p>
+                <div class="celeb-actions">
+                    <a href="${yt}" target="_blank" rel="noopener noreferrer" class="btn-yt" aria-label="Ver video de ${p.titulo} en YouTube">
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                        Ver en YouTube
+                    </a>
+                    <button type="button" class="btn btn-share" onclick="LumenShare.santoDia()" aria-label="Compartir la celebración de hoy como imagen">
+                        ${LumenIcons.share}
+                        <span>Compartir imagen</span>
+                    </button>
+                </div>
+            </div>
+        </section>`;
+    },
+
     // Banner de temporada de la Novena de Aguinaldos: visible del 12 al 24 de
     // diciembre (preparación del 12 al 15; Misas de Aguinaldo del 16 al 24).
     _aguinaldoBanner: function(todayDate) {
@@ -253,11 +288,18 @@ const DevocionalView = {
             const dd = String(d).padStart(2, '0');
             const key = `${mm}-${dd}`;
             const hasSaint = typeof SANTORAL !== 'undefined' && SANTORAL[key];
+            const fechaDia = new Date(year, month, d);
+            const celebDia = (typeof resolverCelebracionDia === 'function') ? resolverCelebracionDia(fechaDia) : null;
+            const celebPrin = (celebDia && celebDia.principal && celebDia.principal.clase !== 'santo') ? celebDia.principal : null;
             const isToday = d === todayDate && month === todayMonth && year === todayYear;
             const classes = ['cal-day'];
             if (isToday) classes.push('today');
             if (hasSaint) classes.push('has-saint');
-            html += `<button class="${classes.join(' ')}" onclick="DevocionalView.viewDaySaint('${key}')" aria-label="Ver santo del ${d} de ${new Date(year, month, d).toLocaleDateString('es-VE', {month:'long'})}">${d}</button>`;
+            if (celebPrin) classes.push('has-celeb');
+            const ariaDia = celebPrin
+                ? `Ver ${celebPrin.etiqueta} del ${d} de ${fechaDia.toLocaleDateString('es-VE', {month:'long'})}: ${celebPrin.titulo}`
+                : `Ver santo del ${d} de ${fechaDia.toLocaleDateString('es-VE', {month:'long'})}`;
+            html += `<button class="${classes.join(' ')}" title="${celebPrin ? (celebPrin.etiqueta + ': ' + celebPrin.titulo) : ''}" onclick="DevocionalView.viewDaySaint('${key}', ${year})" aria-label="${ariaDia}">${d}</button>`;
         }
         return html;
     },
@@ -352,20 +394,37 @@ const DevocionalView = {
         if (grid) grid.innerHTML = this._renderCalendarGrid(this._calendarMonth, this._calendarYear, new Date());
     },
 
-    viewDaySaint: function(dayKey) {
-        if (typeof SANTORAL === 'undefined' || !SANTORAL[dayKey]) {
+    viewDaySaint: function(dayKey, year) {
+        const mm = parseInt(String(dayKey).slice(0, 2), 10) - 1;
+        const dd = parseInt(String(dayKey).slice(3, 5), 10);
+        const fechaDia = new Date((typeof year === 'number' ? year : new Date().getFullYear()), mm, dd);
+        const res = (typeof resolverCelebracionDia === 'function') ? resolverCelebracionDia(fechaDia) : null;
+        const prin = (res && res.principal && res.principal.clase !== 'santo') ? res.principal : null;
+        if (!prin && (typeof SANTORAL === 'undefined' || !SANTORAL[dayKey])) {
             LumenUI.showToast('No hay santo registrado para este día', 'error');
             return;
         }
-        const saint = SANTORAL[dayKey];
         LumenUI.openModal('confirm-modal');
         const title = document.getElementById('confirm-title');
         const msg = document.getElementById('confirm-message');
         const acceptBtn = document.getElementById('confirm-accept-btn');
-        if (title) title.textContent = saint.n;
-        if (msg) {
-            msg.innerHTML = `<p class="saint-modal-bio">${saint.b}</p>`;
-            msg.style.textAlign = 'left';
+        if (prin) {
+            if (title) title.textContent = prin.titulo;
+            if (msg) {
+                let html = `<p class="saint-modal-celeb">${prin.etiqueta}</p><p class="saint-modal-bio">${prin.bio}</p>`;
+                if (res.conmemorado) {
+                    html += `<div class="saint-modal-conmem"><strong>Hoy también celebramos a: ${res.conmemorado.titulo}</strong><p class="saint-modal-bio">${res.conmemorado.bio}</p></div>`;
+                }
+                msg.innerHTML = html;
+                msg.style.textAlign = 'left';
+            }
+        } else {
+            const saint = SANTORAL[dayKey];
+            if (title) title.textContent = saint.n;
+            if (msg) {
+                msg.innerHTML = `<p class="saint-modal-bio">${saint.b}</p>`;
+                msg.style.textAlign = 'left';
+            }
         }
         if (acceptBtn) {
             acceptBtn.textContent = 'Cerrar';

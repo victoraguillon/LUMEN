@@ -50,7 +50,9 @@
 // v77: sin landing (la app abre en el inicio devocional); comunidad tras login
 // v87: aviso destacado de Aguinaldos en Inicio + ventana de novedades al actualizar (en sintonía con LumenUI.APP_VERSION)
 // v88: moldes nuevos de imágenes compartibles por apartado (medallón, arco, pesebre, velo papel, sangre oscura) + retratos de santos/autores
-const CACHE = "lumen-cache-v90";
+// v91: solemnidades/fiestas del Día con protagonismo (Inicio, Devocional, calendario, imagen compartida) + imágenes en assets/fiestas/
+// v90: retratos corregidos de santos y autores (también en v90)
+const CACHE = "lumen-cache-v91";
 
 // Endpoint de eco: la API confirma el recibo (diagnóstico de entrega).
 const PUSH_ENDPOINT = "https://lumenve.vercel.app/api/send-push";

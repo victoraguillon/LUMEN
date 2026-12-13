@@ -211,8 +211,19 @@ const LumenUI = {
     // Para cada release: sube APP_VERSION (en sintonía con el CACHE de sw.js)
     // y agrega su entrada en _novedadesPorVersion con los cambios vistos
     // desde el punto de vista del usuario.
-    APP_VERSION: 'v90',
+    APP_VERSION: 'v91',
     _novedadesPorVersion: {
+        'v91': {
+            title: '¡LUMEN se actualiza!',
+            subtitle: 'Esto es lo nuevo que encontrarás hoy:',
+            items: [
+                '<strong>Solemnidades y fiestas del Señor con protagonismo propio:</strong> en el Inicio y en el Devocional verás la Solemnidad del Día o Fiesta del Día —Pascua, Pentecostés, Corpus Christi, Sagrado Corazón, Cristo Rey, los días de Semana Santa y más— con su imagen y su historia.',
+                '<strong>El santo del día no desaparece:</strong> cuando manda una solemnidad o fiesta movible, el santo fijo del día queda debajo con el rótulo «Hoy también celebramos a:», con su biografía y su imagen compartible.',
+                '<strong>Calendario del santoral renovado:</strong> los días de solemnidad y fiesta llevan su marca dorada y, al tocarlos, verás primero la celebración del día y debajo al santo conmemorado.',
+                '<strong>Nuestra Señora de Coromoto el 11 de septiembre:</strong> la Patrona de Venezuela se celebra como solemnidad propia, con imagen y lecturas acordes a su día.',
+                '<strong>Traslados litúrgicos contemplados:</strong> la Anunciación y San José se corren de fecha cuando caen en Semana Santa o en domingo, igual que en el calendario de la Iglesia.'
+            ]
+        },
         'v90': {
             title: '¡LUMEN se actualiza!',
             subtitle: 'Esto es lo nuevo que encontrarás hoy:',

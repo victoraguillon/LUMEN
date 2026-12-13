@@ -561,9 +561,10 @@
    "via": "es-search:Josemaría Escrivá de Balaguer",
    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Josemaria_Escriva.jpg/500px-Josemaria_Escriva.jpg",
    "source": "wikimedia thumb500",
-   "w": 500,
-   "h": 627,
-   "bytes": 50849
+   "w": 900,
+   "h": 600,
+   "bytes": 75996,
+   "archivo": "assets/autores/san-josemaria-escriva.jpg"
   },
   "San José": {
    "file": "assets/autores/san-jose.jpg",
@@ -1529,9 +1530,10 @@
    "via": "fix-auditoria-2026-12-13",
    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Niccol%C3%B2_di_Segna_-_Saint_Lucy_-_Walters_37756.jpg/960px-Niccol%C3%B2_di_Segna_-_Saint_Lucy_-_Walters_37756.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
    "source": "copia de assets/santos/12-13.jpg",
-   "w": 570,
+   "w": 730,
    "h": 900,
-   "bytes": 168103
+   "bytes": 87708,
+   "archivo": "assets/autores/santa-lucia.jpg"
   },
   "Santa Luisa de Marillac": {
    "file": "assets/autores/santa-luisa-de-marillac.jpg",

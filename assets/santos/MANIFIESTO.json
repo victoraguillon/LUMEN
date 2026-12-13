@@ -825,9 +825,10 @@
    "via": "auditoria-2026-12-13",
    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Rathausturm_K%C3%B6ln_-_Heribert_%28detail%29.jpg/500px-Rathausturm_K%C3%B6ln_-_Heribert_%28detail%29.jpg",
    "source": "revisión del usuario (segunda auditoría)",
-   "w": 495,
-   "h": 619,
-   "bytes": 57204
+   "w": 224,
+   "h": 374,
+   "bytes": 38678,
+   "archivo": "assets/santos/03-16.jpg"
   },
   "03-17": {
    "file": "assets/santos/03-17.jpg",
@@ -1947,9 +1948,10 @@
    "via": "es-manual:Pelayo de Córdoba",
    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Juan_soreda-martirio_de_san_pelayo.jpg/500px-Juan_soreda-martirio_de_san_pelayo.jpg",
    "source": "wikimedia thumb500",
-   "w": 463,
-   "h": 700,
-   "bytes": 78636
+   "w": 900,
+   "h": 600,
+   "bytes": 75996,
+   "archivo": "assets/santos/06-26.jpg"
   },
   "06-27": {
    "file": "assets/santos/06-27.jpg",

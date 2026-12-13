@@ -175,7 +175,7 @@ const SANTORAL = {
     "06-23": { n: "San José Cafasso", b: "Sacerdote italiano (1811-1860), nacido en Castelnuovo d'Asti, Piamonte. Estudió en el Seminario de Turín y fue ordenado sacerdote en 1833. Se convirtió en profesor de teología moral en el Colegio de los Santos Eulogios y en director espiritual de jóvenes sacerdotes, entre los que se encontraba San Juan Bosco, a quien guió en su vocación. Es conocido como el 'santo del patíbulo' por su ministerio especial con los presos y condenados a muerte en las cárceles de Turín, a quienes asistía hasta el último momento. Murió en 1860 y fue canonizado en 1947." },
     "06-24": { n: "Nacimiento de San Juan Bautista", b: "Solemnidad que conmemora el nacimiento del precursor de Jesús, único santo (aparte de la Virgen María) cuya natividad se celebra en el calendario litúrgico. Hijo del sacerdote Zacarías y de Santa Isabel, fue anunciado por el ángel Gabriel y llenó del Espíritu Santo en el seno materno. Su nacimiento fue precedido por el milagro del padre que recobró la palabra al escribir su nombre. Vivió en el desierto hasta el día de su manifestación a Israel, y bautizó a Jesús en el Jordán, reconociéndolo como el Cordero de Dios. Es modelo de penitencia y de fidelidad a la verdad." },
     "06-25": { n: "San Próspero de Aquitania", b: "Teólogo y escritor (c. 390-463), nacido en Burdeos, Francia. Discípulo fiel de San Agustín de Hipona, defendió su doctrina sobre la gracia divina contra los pelagianos tras la muerte del Obispo de Hipona. Compuso el poema épico 'Contra ingratos', que narra la vida de San Agustín, y las 'Sentencias de San Agustín', una recopilación sistemática de su pensamiento. Su obra 'De vocatione omnium gentium' profundizó en el problema de la predestinación y la universalidad de la salvación." },
-    "06-26": { n: "San Pelayo", b: "Mártir español (c. 912-925), niño de trece años originario de la región de Galicia. Fue capturado por piratas musulmanes y vendido como esclavo en el mercado de Córdoba al califa Abderramán III. Cuando el califa intentó someterlo a perversiones sexuales, el niño se negó con valentía y proclamó su fe en Cristo. Fue sometido a terribles torturas durante tres días y finalmente decapitado. Su martirio conmovió a los cristianos de Al-Ándalus y fue venerado como símbolo de pureza y fidelidad. Su culto se extendió por toda la Península Ibérica." },
+    "06-26": {n: "San Josemaría Escrivá de Balaguer", b: "Sacerdote español (1902-1975) y fundador del Opus Dei, reconocido por difundir el mensaje de la llamada universal a la santidad en la vida ordinaria. Nacido en Barbastro, descubrió su vocación sacerdotal en su juventud y en 1928 recibió la inspiración divina para iniciar una institución dedicada a recordar que todos los bautizados pueden alcanzar la santidad a través del trabajo profesional y los deberes cotidianos. Su obra espiritual más célebre, 'Camino', ha guiado a millones de fieles en todo el mundo hacia una relación cercana y filial con Dios. Falleció en Roma con fama de santidad y fue canonizado en 2002 por el Papa San Juan Pablo II, quien lo llamó 'el santo de lo ordinario'. Su vida recuerda que cualquier actividad humana honesta puede convertirse en lugar de encuentro con Cristo."},
     "06-27": { n: "San Cirilo de Alejandría", b: "Obispo y Doctor de la Iglesia (c. 376-444), nacido en Alejandría, Egipto. Sucesor de San Teófilo en la sede patriarcal, fue el principal defensor de la plena divinidad de Cristo contra Nestorio, patriarca de Constantinopla, que negaba el título de 'Theotokos' (Madre de Dios) a la Virgen María. Presidió el Concilio de Éfeso en 431, que condenó el nestorianismo y proclamó a María Madre de Dios. Es autor de importantes comentarios bíblicos, incluyendo su 'Comentario al Evangelio de San Juan' y sus 'Comentarios al Profeta Isaías'. Fue declarado Doctor de la Iglesia en 1882." },
     "06-28": { n: "San Ireneo de Lyon", b: "Obispo y Padre de la Iglesia (c. 130-202), nacido en Esmirna, Asia Menor. Fue discípulo de San Policarpo, que a su vez había recibido la enseñanza del apóstol San Juan Evangelista. Viajó de Asia Menor a Galia, donde se convirtió en obispo de Lyon. Su obra principal, 'Adversus haereses' (Contra las Herejías), es la refutación más completa del gnosticismo en los primeros siglos de la Iglesia, y una exposición sistemática de la doctrina cristiana. También es autor de 'Demostración de la predicación apostólica'. Murió mártir en Lyon alrededor del año 202." },
     "06-29": { n: "San Pedro y San Pablo Apóstoles", b: "Solemnidad de los dos grandes pilares de la Iglesia, celebrada conjuntamente porque ambos fueron martirizados en Roma bajo la persecución de Nerón, probablemente en el año 67. San Pedro (Simón), pescador de Galilea, fue elegido por Jesús como piedra angular de su Iglesia, recibió las llaves del Reino y negó a su Maestro tres veces antes del canto del gallo, pero fue restaurado por la misericordia divina. San Pablo (Saulo), fariseo y perseguidor de cristianos, tuvo una conversión espectacular en el camino de Damasco y se convirtió en el apóstol más grande de los gentiles, llevando el Evangelio hasta Roma. Pedro fue crucificado boca abajo por no sentirse digno de morir igual que su Maestro, y Pablo fue decapitado por ser ciudadano romano." },
@@ -365,3 +365,146 @@ const SANTORAL = {
     "12-30": { n: "Santa Familia de Nazaret", b: "Festividad que honra a Jesús, María y San José como modelo de vida familiar cristiana. Esta fiesta, instituida por el Papa León XIII en 1892 y fijada al domingo dentro de la octave de Navidad, celebra la vida oculta de la Familia de Nazaret durante los treinta años que Jesús vivió con sus padres adoptivos en el humilde taller de carpintería de José. Es un modelo de amor, obediencia, trabajo y vida doméstica santificada. La Santa Familia es invocada por las familias que enfrentan dificultades y es modelo de educación cristiana de los hijos." },
     "12-31": { n: "San Silvestre I", b: "Papa (f. 335), conocido por su pontificado durante el reinado de Constantino y la celebración del Concilio de Nicea." }
 };
+
+// ---------------------------------------------------------------------------
+// Solemnidades y fiestas del Señor: fijas y movibles (v91).
+// Las solemnidades fijas conservan su entrada en SANTORAL (bio e imagen ya
+// auditadas) pero dejan de tratarse como «santo del día»: el resolver las
+// presenta como Solemnidad del Día. Las movibles se calculan offline desde
+// el cómputo pascual gregoriano, con las mismas precedencias de romcal que
+// ya usa el Evangelio (Triduo > solemnidades > fiestas > santo fijo).
+// ---------------------------------------------------------------------------
+const CELEB_FIESTAS = {
+    'bautismo-del-senor': { titulo: 'Bautismo del Señor', b: 'Con el bautismo de Jesús en el Jordán culmina la Navidad: el Hijo de Dios se pone a la fila con los pecadores, el cielo se abre y el Espíritu desciende como paloma mientras el Padre proclama: «Este es mi Hijo amado, en quien me complazco». Es la epifanía de la Trinidad y el momento en que la Iglesia recuerda su propio bautismo: sumergidos con Cristo, nacemos a la vida de hijos de Dios.' },
+    'miercoles-de-ceniza': { titulo: 'Miércoles de Ceniza', b: 'Con la imposición de la ceniza comienza la Cuaresma, el desierto de cuarenta días que prepara a la Iglesia para la Pascua. La ceniza —de los ramos bendecidos el año anterior— recuerda la fragilidad humana y la llamada a la conversión: «Conviértanse y crean en el Evangelio». Es un día de ayuno y abstinencia, puerta de entrada a cuarenta días de oración, limosna y penitencia.' },
+    'domingo-de-ramos': { titulo: 'Domingo de Ramos', b: 'En este domingo la Iglesia abre la Semana Santa recordando la entrada triunfal de Jesús en Jerusalén: montado en un pollino, aclamado con palmas y mantos como Rey, pero camino ya hacia la cruz. La procesión con los ramos bendecidos anuncia la victoria de Cristo y dispone el corazón para vivir el Triduo Pascual con fe y recogimiento.' },
+    'jueves-santo': { titulo: 'Jueves Santo', b: 'Por la tarde comienza el Triduo Pascual con la Misa de la Cena del Señor: Jesús instituye la Eucaristía y el sacerdocio, y lava los pies de sus apóstoles como mandamiento de amor fraterno. En la mañana se celebra la Misa Crismal, en la que el obispo bendice los óleos que se usarán todo el año. Es el día del amor que se hace servicio y alimento.' },
+    'viernes-santo': { titulo: 'Viernes Santo', b: 'Día de severa penitencia en el que la Iglesia contempla a Cristo crucificado. No se celebra la Eucaristía; se proclama la Pasión según San Juan, se ora por las intenciones del mundo y se adora la santa Cruz. El silencio del templo y el altar desnudo enseñan que todo viene de la Cruz: en ella el amor de Dios se entrega hasta el extremo por la salvación de los hombres.' },
+    'sabado-santo': { titulo: 'Sábado Santo', b: 'Vigilia pascual: la noche santa en la que Cristo vence a la muerte. Con el fuego nuevo y el cirio pascual, la Iglesia celebra la Resurrección en la liturgia más rica del año: el pregón, la liturgia de la Palabra, el bautismo de los catecúmenos y la renovación de las promesas bautismales. Es la madre de todas las vigilias y el corazón de la alegría cristiana.' },
+    'domingo-de-pascua': { titulo: 'Domingo de Pascua de Resurrección', b: 'Cristo ha resucitado: este es el centro del año litúrgico y de la fe cristiana. El sepulcro vacío se convierte en fuente de esperanza para todo creyente: la muerte ya no tiene la última palabra. La Iglesia vive hoy y durante cincuenta días en clima pascual, cantando el aleluya y dejando que la luz del Resucitado ilumine cada día.' },
+    'divina-misericordia': { titulo: 'Domingo de la Divina Misericordia', b: 'Segundo domingo de Pascua, instituido por San Juan Pablo II en el año 2000 a petición de las revelaciones de Santa Faustina Kowalska. Contemplamos a Jesús resucitado, que muestra las heridas de la cruz y derrama los rayos de misericordia —el blanco del agua y el rojo de la sangre— sobre el mundo. Es el domingo de la confianza: «Jesús, en Ti confío».' },
+    'buen-pastor': { titulo: 'Jesús Buen Pastor', b: 'En el cuarto domingo de Pascua resuena la voz del Buen Pastor: «Yo soy el buen pastor; el buen pastor da su vida por las ovejas» (Jn 10). Jesús conoce a los suyos por su nombre, los guía a pastos verdes y los defiende del lobo. Por eso este domingo es también la Jornada Mundial de Oración por las Vocaciones: del corazón del Pastor siguen naciendo pastores y consagrados.' },
+    'ascension': { titulo: 'Ascensión del Señor', b: 'Cuarenta días después de la Resurrección, Cristo sube al cielo ante los ojos de sus discípulos. No los abandona: abre el camino del cielo a la humanidad y envía la promesa del Espíritu. La carta a los Hebreos lo presenta como sumo sacerdote que intercede por nosotros; desde la gloria, sigue acompañando a su Iglesia peregrina.' },
+    'pentecostes': { titulo: 'Domingo de Pentecostés', b: 'Cincuenta días después de Pascua, el Espíritu Santo desciende sobre María y los apóstoles reunidos en el Cenáculo: viento impetuoso y lenguas de fuego. Nace la Iglesia misionera: los apóstoles anuncian en todas las lenguas las maravillas de Dios. Es el cumpleaños de la Iglesia y la fiesta de los dones del Espíritu que hoy siguen vivificando a cada bautizado.' },
+    'santisima-trinidad': { titulo: 'Santísima Trinidad', b: 'El domingo después de Pentecostés, la Iglesia se detiene a adorar el misterio central de la fe: un solo Dios en tres personas —Padre, Hijo y Espíritu Santo—. Todo lo que Dios hace hacia nosotros revela este amor trinitario: el Padre crea y salva, el Hijo redime, el Espíritu santifica. Cada señal de la cruz nos sumerge en este misterio de comunión.' },
+    'corpus-christi': { titulo: 'Santísimo Cuerpo y Sangre de Cristo', b: 'Jueves después de la Santísima Trinidad, la Iglesia celebra la solemnidad del Cuerpo y la Sangre de Cristo. La procesión con la custodia lleva a las calles y plazas al Señor presente en la Eucaristía, fruto de la Última Cena. Es un día de acción de gracias por el Pan de Vida que acompaña a la Iglesia en su peregrinación hacia el cielo.' },
+    'sagrado-corazon': { titulo: 'Sagrado Corazón de Jesús', b: 'El viernes siguiente al domingo después de Pentecostés celebramos el Sagrado Corazón: el corazón traspasado de Cristo, símbolo del amor misericordioso de Dios por la humanidad. Las apariciones a Santa Margarita María Alacoque en el siglo XVII impulsaron esta devoción, que la Iglesia extendió al mundo entero como escuela de reparación, confianza y amor.' },
+    'cristo-rey': { titulo: 'Nuestro Señor Jesucristo, Rey del Universo', b: 'Último domingo del año litúrgico: coronamos el camino de la fe proclamando a Cristo Rey del universo. Su realeza no es la de los poderosos de la tierra: es el Rey crucificado que reina desde la cruz con el cetro del amor y la verdad. Al cerrar el año litúrgico, la Iglesia nos invita a renovar nuestra entrega al único Señor de la historia y de cada corazón.' },
+    'nuestra-senora-de-coromoto': { titulo: 'Nuestra Señora de Coromoto', b: 'Patrona de Venezuela. Según la tradición, la Virgen se apareció al cacique Coromoto y a su tribu en los llanos de Guanare (1652), dejando como señal su imagen impresa en una pequeña estampa que hoy se venera en la Basílica Santuario Nacional. Su fiesta, el 11 de septiembre, es solemnidad propia de Venezuela: toda la nación se pone bajo el manto de la Coromoto, Reina y Patrona.' }
+};
+const SOLEMNIDADES_FIJAS = {
+    '01-01': { titulo: 'Santa María, Madre de Dios' },
+    '01-06': { titulo: 'Epifanía del Señor' },
+    '03-19': { titulo: 'San José, Esposo de la Virgen María', trasladoJose: true },
+    '03-25': { titulo: 'Anunciación del Señor', trasladoAnunciacion: true },
+    '06-24': { titulo: 'Natividad de San Juan Bautista' },
+    '06-29': { titulo: 'San Pedro y San Pablo, Apóstoles' },
+    '08-15': { titulo: 'Asunción de la Santísima Virgen María' },
+    '09-11': { titulo: 'Nuestra Señora de Coromoto', slug: 'nuestra-senora-de-coromoto' },
+    '11-01': { titulo: 'Todos los Santos' },
+    '12-08': { titulo: 'Inmaculada Concepción de la Virgen María' },
+    '12-25': { titulo: 'Natividad del Señor' }
+};
+// Desplazamiento en días desde el Domingo de Pascua (el -7 es Ramos, el 0 Pascua).
+const MOVIBLES_DESDE_PASCUA = {
+    '-46': { slug: 'miercoles-de-ceniza', clase: 'fiesta', rango: 2 },
+    '-7': { slug: 'domingo-de-ramos', clase: 'fiesta', rango: 2 },
+    '-3': { slug: 'jueves-santo', clase: 'fiesta', rango: 1 },
+    '-2': { slug: 'viernes-santo', clase: 'fiesta', rango: 1 },
+    '-1': { slug: 'sabado-santo', clase: 'fiesta', rango: 1 },
+    '0': { slug: 'domingo-de-pascua', clase: 'solemnidad', rango: 1 },
+    '7': { slug: 'divina-misericordia', clase: 'fiesta', rango: 4 },
+    '21': { slug: 'buen-pastor', clase: 'fiesta', rango: 4 },
+    '39': { slug: 'ascension', clase: 'solemnidad', rango: 2 },
+    '49': { slug: 'pentecostes', clase: 'solemnidad', rango: 2 },
+    '56': { slug: 'santisima-trinidad', clase: 'solemnidad', rango: 2 },
+    '60': { slug: 'corpus-christi', clase: 'solemnidad', rango: 2 },
+    '68': { slug: 'sagrado-corazon', clase: 'solemnidad', rango: 2 }
+};
+function _lumenDomingoPascua(year) {
+    const a = year % 19, b = Math.floor(year / 100), c = year % 100;
+    const d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25);
+    const g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30;
+    const i = Math.floor(c / 4), k = c % 4;
+    const l = (32 + 2 * e + 2 * i - h - k) % 7;
+    const m = Math.floor((a + 11 * h + 22 * l) / 451);
+    const mes = Math.floor((h + l - 7 * m + 114) / 31) - 1;
+    const dia = ((h + l - 7 * m + 114) % 31) + 1;
+    return new Date(year, mes, dia);
+}
+function _lumenSoloFecha(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+function _lumenSumarDias(d, n) { const x = _lumenSoloFecha(d); x.setDate(x.getDate() + n); return x; }
+function _lumenMismoDia(a, b) { return _lumenSoloFecha(a).getTime() === _lumenSoloFecha(b).getTime(); }
+function _lumenFiestaMovible(fecha) {
+    const y = fecha.getFullYear();
+    const pascua = _lumenDomingoPascua(y);
+    const diff = Math.round((Date.UTC(fecha.getFullYear(), fecha.getMonth(), fecha.getDate()) - Date.UTC(y, pascua.getMonth(), pascua.getDate())) / 86400000);
+    const def = MOVIBLES_DESDE_PASCUA[String(diff)];
+    if (def) return def;
+    // Bautismo del Señor: domingo estrictamente siguiente a la Epifanía (7–13 ene).
+    const epifania = new Date(y, 0, 6);
+    let hastaDomingo = (7 - epifania.getDay()) % 7; if (!hastaDomingo) hastaDomingo = 7;
+    if (_lumenMismoDia(fecha, _lumenSumarDias(epifania, hastaDomingo))) return { slug: 'bautismo-del-senor', clase: 'fiesta', rango: 4 };
+    // Cristo Rey: domingo anterior al I Domingo de Adviento (que abre entre el 27 nov y el 3 dic).
+    const baseAdv = new Date(y, 10, 27);
+    const adviento = _lumenSumarDias(baseAdv, (7 - baseAdv.getDay()) % 7);
+    if (_lumenMismoDia(fecha, _lumenSumarDias(adviento, -7))) return { slug: 'cristo-rey', clase: 'solemnidad', rango: 2 };
+    return null;
+}
+function _lumenSolemnidadFija(fecha, pascua) {
+    const y = fecha.getFullYear();
+    const palma = _lumenSumarDias(pascua, -7);
+    const enSemanaSanta = function (d) { return d >= palma && d <= _lumenSoloFecha(pascua); };
+    for (const claveSrc in SOLEMNIDADES_FIJAS) {
+        const def = SOLEMNIDADES_FIJAS[claveSrc];
+        const mm = +claveSrc.slice(0, 2), dd = +claveSrc.slice(3, 5);
+        let observada = new Date(y, mm - 1, dd);
+        if (def.trasladoAnunciacion && enSemanaSanta(observada)) observada = _lumenSumarDias(pascua, 8);
+        else if (def.trasladoJose) {
+            if (enSemanaSanta(observada)) observada = _lumenSumarDias(pascua, 8);
+            else if (observada.getDay() === 0) observada = _lumenSumarDias(observada, 1);
+        }
+        if (_lumenMismoDia(fecha, observada)) return { claveSrc: claveSrc, def: def, mismaFecha: _lumenMismoDia(fecha, new Date(y, mm - 1, dd)) };
+    }
+    return null;
+}
+// Resolución única de la celebración del día. Devuelve
+// { principal: {clase:'solemnidad'|'fiesta'|'santo', etiqueta, titulo, bio, imagen},
+//   conmemorado: {titulo, bio, imagen} | null }
+// donde conmemorado es el santo fijo del día cuando manda otra celebración.
+function resolverCelebracionDia(fecha) {
+    if (!fecha) return null;
+    const clave = String(fecha.getMonth() + 1).padStart(2, '0') + '-' + String(fecha.getDate()).padStart(2, '0');
+    const santoFijo = (typeof SANTORAL !== 'undefined' && SANTORAL[clave]) ? SANTORAL[clave] : null;
+    const pascua = _lumenDomingoPascua(fecha.getFullYear());
+    const candidatos = [];
+    const mov = _lumenFiestaMovible(fecha);
+    if (mov) {
+        const c = CELEB_FIESTAS[mov.slug] || {};
+        candidatos.push({ rango: mov.rango, clase: mov.clase, titulo: c.titulo || mov.slug, bio: c.b || '', imagen: 'assets/fiestas/' + mov.slug + '.jpg', esSantoMismo: false });
+    }
+    const fija = _lumenSolemnidadFija(fecha, pascua);
+    if (fija) {
+        if (fija.def.slug) {
+            const c = CELEB_FIESTAS[fija.def.slug] || {};
+            candidatos.push({ rango: 3, clase: 'solemnidad', titulo: fija.def.titulo, bio: c.b || '', imagen: 'assets/fiestas/' + fija.def.slug + '.jpg', esSantoMismo: false });
+        } else {
+            const src = SANTORAL[fija.claveSrc] || {};
+            candidatos.push({ rango: 3, clase: 'solemnidad', titulo: fija.def.titulo, bio: src.b || '', imagen: 'assets/santos/' + fija.claveSrc + '.jpg', esSantoMismo: !!fija.mismaFecha });
+        }
+    }
+    if (candidatos.length) {
+        candidatos.sort(function (a, b) { return a.rango - b.rango; });
+        const p = candidatos[0];
+        const principal = { clase: p.clase, etiqueta: p.clase === 'solemnidad' ? 'Solemnidad del Día' : 'Fiesta del Día', titulo: p.titulo, bio: p.bio, imagen: p.imagen, esSantoMismo: !!p.esSantoMismo };
+        const conmemorado = (!p.esSantoMismo && santoFijo)
+            ? { titulo: santoFijo.n, bio: santoFijo.b, imagen: 'assets/santos/' + clave + '.jpg' }
+            : null;
+        return { principal: principal, conmemorado: conmemorado };
+    }
+    if (!santoFijo) return null;
+    return {
+        principal: { clase: 'santo', etiqueta: 'Santo del Día', titulo: santoFijo.n, bio: santoFijo.b, imagen: 'assets/santos/' + clave + '.jpg' },
+        conmemorado: null
+    };
+}
