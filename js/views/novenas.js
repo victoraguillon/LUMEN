@@ -119,7 +119,7 @@ const NovenasView = {
         if (!s) return '';
         let eyebrow = 'Misas de Aguinaldo · Del 16 al 24 de diciembre';
         let title = '', body = '', actions = '';
-        const goBtn = `<button type="button" class="btn" onclick="NovenasView.goToDay(${s.focusDay})">${s.phase === 'active' ? 'Ir al día de hoy' : 'Empezar por el Día 1'}</button>`;
+        const goBtn = `<button type="button" class="btn" onclick="NovenasView.goToDay(${s.focusDay}, true)">${s.phase === 'active' ? 'Ir al día de hoy' : 'Empezar por el Día 1'}</button>`;
         if (s.phase === 'active') {
             const d = nov.days[s.todayDayNum - 1] || {};
             title = 'Hoy es el Día ' + s.todayDayNum + ' de ' + nov.days.length;
@@ -198,6 +198,34 @@ const NovenasView = {
         arr.sort(function(a, b) { return a - b; });
         p[nov.id] = arr;
         this._save(p);
+    },
+    _aguinaldoDone: function(nov) {
+        return this._read()[nov.id] || [];
+    },
+    // Un día se puede abrir si es el primero, si ya está completado, si el
+    // anterior está completado (recién desbloqueado) o si es el día en
+    // curso. Todo lo demás permanece bloqueado en el selector.
+    _aguinaldoCanOpen: function(nov, dayNum) {
+        if (dayNum <= 1) return true;
+        const done = this._aguinaldoDone(nov);
+        if (done.indexOf(dayNum) > -1 || done.indexOf(dayNum - 1) > -1) return true;
+        const cur = (this._aguinaldoPos != null && this._aguinaldoPos < nov.days.length) ? nov.days[this._aguinaldoPos] : null;
+        return !!cur && cur.day === dayNum;
+    },
+    _aguinaldoDayNavHTML: function(nov) {
+        const done = this._aguinaldoDone(nov);
+        const curDay = (this._aguinaldoPos != null && this._aguinaldoPos < nov.days.length) ? nov.days[this._aguinaldoPos].day : null;
+        return nov.days.map((d) => {
+            const isDone = done.indexOf(d.day) > -1;
+            const isCurrent = curDay === d.day;
+            const can = this._aguinaldoCanOpen(nov, d.day);
+            const cls = ['aguinaldo-day-chip', isDone ? 'is-done' : '', isCurrent ? 'is-current' : '', can ? '' : 'is-locked'].filter(Boolean).join(' ');
+            const label = isDone
+                ? ('Día ' + d.day + ', completado')
+                : (can ? ('Ir al Día ' + d.day) : ('Día ' + d.day + ' bloqueado: completa primero el Día ' + (d.day - 1)));
+            const inner = isDone ? '✓' : (can ? String(d.day) : '🔒');
+            return `<button type="button" class="${cls}"${can ? '' : ' aria-disabled="true"'} aria-label="${label}"${isCurrent ? ' aria-current="true"' : ''} title="${label}" onclick="NovenasView.goToDay(${d.day})">${inner}</button>`;
+        }).join('');
     },
     _aguinaldoCurrent: function() {
         const nov = NOVENAS_DATA.find((n) => n.id === this._nov);
@@ -283,6 +311,8 @@ const NovenasView = {
         const total = nov.days.length;
         const pos = this._aguinaldoPos;
         box.innerHTML = this._aguinaldoStepHTML(nov, seasonal);
+        const dayNav = document.getElementById('aguinaldo-day-nav');
+        if (dayNav) dayNav.innerHTML = this._aguinaldoDayNavHTML(nov);
         const counter = document.getElementById('aguinaldo-counter');
         if (counter) counter.textContent = 'Día ' + Math.min(pos + 1, total) + ' / ' + total;
         const nav = document.getElementById('aguinaldo-nav');
@@ -313,23 +343,36 @@ const NovenasView = {
         if (step && step.key === 'gozos' && this._aguinaldoPos < total) {
             this._aguinaldoSetDone(nov, nov.days[this._aguinaldoPos].day, true);
         }
+        let congrats = null;
         if (this._aguinaldoStep < steps.length - 1) {
             this._aguinaldoStep++;
         } else if (this._aguinaldoPos < total - 1) {
             // Cierre del día (Niño Jesús): por si se llegó sin pasar por los
-            // Gozos, el día también queda rezado al avanzar.
-            this._aguinaldoSetDone(nov, nov.days[this._aguinaldoPos].day, true);
+            // Gozos, el día también queda rezado al avanzar. Al terminar el
+            // día se muestra el aviso de felicitación y el siguiente queda
+            // desbloqueado en el selector.
+            const finishedDay = nov.days[this._aguinaldoPos].day;
+            const nextDay = nov.days[this._aguinaldoPos + 1].day;
+            this._aguinaldoSetDone(nov, finishedDay, true);
             this._aguinaldoPos++;
             this._aguinaldoStep = 0;
+            congrats = {
+                title: '¡Día ' + finishedDay + ' completado!',
+                msg: 'Has terminado el Día ' + finishedDay + ' de la Novena de Aguinaldos. El Día ' + nextDay + ' ya está desbloqueado: puedes continuar o elegirlo en el selector de días.'
+            };
         } else {
             this._aguinaldoPos = total;
             this._aguinaldoStep = 0;
-            if (typeof LumenUI !== 'undefined' && LumenUI.celebrate) {
-                LumenUI.celebrate('¡Novena completada!', 'Has rezado los nueve días de la Novena de Aguinaldos junto a María y José camino de Belén.');
-            }
+            congrats = {
+                title: '¡Novena completada!',
+                msg: 'Has rezado los nueve días de la Novena de Aguinaldos junto a María y José camino de Belén. ¡Felicitaciones!'
+            };
         }
         this._aguinaldoSave();
         this._rerenderAguinaldo(nov, seasonal);
+        if (congrats && typeof LumenUI !== 'undefined' && LumenUI.celebrate) {
+            LumenUI.celebrate(congrats.title, congrats.msg);
+        }
     },
     aguinaldoPrev: function() {
         const cur = this._aguinaldoCurrent();
@@ -352,12 +395,21 @@ const NovenasView = {
         this._aguinaldoSave();
         this._rerenderAguinaldo(cur.nov, cur.seasonal);
     },
-    goToDay: function(dayNum) {
-        // En Aguinaldos (modo plan) el banner lleva al día indicado
-        // («Ir al día de hoy» / «Empezar por el Día 1») como un paso más.
+    goToDay: function(dayNum, force) {
+        // En Aguinaldos el selector de días solo abre un día si el anterior
+        // está completado. El banner litúrgico («Ir al día de hoy») pasa
+        // force=true para conservar su acceso directo al día corriente.
         const cur = this._aguinaldoCurrent();
         if (cur) {
-            this._aguinaldoPos = Math.max(0, Math.min(cur.nov.days.length - 1, dayNum - 1));
+            const total = cur.nov.days.length;
+            const target = Math.max(1, Math.min(total, dayNum));
+            if (!force && !this._aguinaldoCanOpen(cur.nov, target)) {
+                if (typeof LumenUI !== 'undefined' && LumenUI.showToast) {
+                    LumenUI.showToast('Completa primero el Día ' + (target - 1) + ' para desbloquear el Día ' + target + '.', 'error');
+                }
+                return;
+            }
+            this._aguinaldoPos = target - 1;
             this._aguinaldoStep = 0;
             this._aguinaldoSave();
             this._rerenderAguinaldo(cur.nov, cur.seasonal);
@@ -484,10 +536,12 @@ const NovenasView = {
         // Aguinaldos: un paso por pantalla (como los planes litúrgicos y el
         // Rosario), con contador, barra y Anterior/Siguiente. Debajo de la
         // navegación va la barra fija de acciones del día (imagen y lecturas),
-        // fuera del paso para que persista al cambiar de reflexión. La
-        // preparación (oraciones comunes) queda debajo del recorrido.
+        // fuera del paso para que persista al cambiar de reflexión. Arriba
+        // va el selector de días: solo se abre un día si completaste el
+        // anterior. La preparación (oraciones comunes) queda debajo.
         const stepSection = seasonal ? `<section class="novena-block reveal" aria-label="Recorrido paso a paso de la Novena de Aguinaldos">
                 <div class="rosario-stage">
+                    <div id="aguinaldo-day-nav" class="aguinaldo-day-nav" role="group" aria-label="Selecciona el día de la novena">${this._aguinaldoDayNavHTML(nov)}</div>
                     <div id="aguinaldo-step" class="plan-step">${this._aguinaldoStepHTML(nov, seasonal)}</div>
                     <nav class="flat-nav" id="aguinaldo-nav" aria-label="Avanza por la novena"${this._aguinaldoPos >= nov.days.length ? ' style="display:none"' : ''}>
                         <button id="aguinaldo-prev-btn" class="btn btn-outline" ${(this._aguinaldoPos <= 0 && this._aguinaldoStep <= 0) ? 'disabled' : ''} onclick="NovenasView.aguinaldoPrev()">← Anterior</button>

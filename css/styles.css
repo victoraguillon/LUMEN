@@ -3107,6 +3107,17 @@ body.dark-theme .fav-btn.on { background: #3b0f1f; border-color: #6b2137; }
 .novena-prayer-title { font-weight: 700; font-size: 13.5px; color: var(--texto-oscuro); margin: 12px 0 4px; }
 .aguinaldo-day-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
 .aguinaldo-persist-actions { justify-content: center; margin-top: 12px; }
+.aguinaldo-day-nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 0 0 14px; }
+.aguinaldo-day-chip {
+    width: 40px; height: 40px; border-radius: 999px;
+    border: 1px solid var(--border-color); background: var(--card-bg);
+    color: var(--texto-oscuro); font-weight: 700; font-size: 14px; line-height: 1;
+    display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer; padding: 0;
+}
+.aguinaldo-day-chip.is-done { background: rgba(201,168,76,0.18); border-color: rgba(201,168,76,0.55); color: var(--dorado-texto); }
+.aguinaldo-day-chip.is-current { outline: 2px solid var(--accent-text); outline-offset: 2px; box-shadow: var(--sombra-media); }
+.aguinaldo-day-chip.is-locked { opacity: 0.45; cursor: not-allowed; }
 .aguinaldo-verse {
     margin: 0 0 14px; padding: 10px 14px;
     border-left: 3px solid var(--dorado, #c9a84c);
