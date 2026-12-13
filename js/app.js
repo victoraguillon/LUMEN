@@ -580,6 +580,30 @@ const initServiceWorker = async () => {
             if (typeof LumenUI !== 'undefined' && LumenUI.mostrarBannerActualizacion) LumenUI.mostrarBannerActualizacion();
         });
 
+        // Refuerzo de llegada del aviso: además del controllerchange, se
+        // escucha updatefound (worker nuevo instalado) y se re-chequea el SW
+        // al volver a la app (foco / pestaña visible), con throttle de 60 s.
+        // Así, si el primer aviso se pierde, el banner aparece igual.
+        reg.addEventListener('updatefound', () => {
+            const nw = reg.installing;
+            if (!nw) return;
+            nw.addEventListener('statechange', () => {
+                if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+                    try { localStorage.setItem('lumen_update_pending', '1'); } catch (e) {}
+                    if (typeof LumenUI !== 'undefined' && LumenUI.mostrarBannerActualizacion) LumenUI.mostrarBannerActualizacion();
+                }
+            });
+        });
+        let lastSwCheck = Date.now();
+        const revisarSW = () => {
+            const ahora = Date.now();
+            if (ahora - lastSwCheck < 60000) return;
+            lastSwCheck = ahora;
+            try { const p = reg.update(); if (p && p.catch) p.catch(() => {}); } catch (e) {}
+        };
+        document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') revisarSW(); });
+        window.addEventListener('focus', revisarSW);
+
         if (!navigator.serviceWorker.controller && sessionStorage.getItem('lumen_sw_reload') !== '1') {
             sessionStorage.setItem('lumen_sw_reload', '1');
             location.reload();
@@ -616,6 +640,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const updatePendiente = (() => { try { return localStorage.getItem('lumen_update_pending') === '1'; } catch (e) { return false; } })();
     if (updatePendiente && typeof LumenUI !== 'undefined' && LumenUI.mostrarBannerActualizacion) {
         LumenUI.mostrarBannerActualizacion();
+    }
+
+    // Ventana de novedades: si la app se actualizó sin pasar por el banner,
+    // se muestra una sola vez al arrancar (ver revisarNovedades en ui.js).
+    if (typeof LumenUI !== 'undefined' && LumenUI.revisarNovedades) {
+        try { LumenUI.revisarNovedades(); } catch (e) {}
     }
 
 

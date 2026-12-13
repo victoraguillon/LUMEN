@@ -3118,6 +3118,51 @@ body.dark-theme .fav-btn.on { background: #3b0f1f; border-color: #6b2137; }
 .aguinaldo-day-chip.is-done { background: rgba(201,168,76,0.18); border-color: rgba(201,168,76,0.55); color: var(--dorado-texto); }
 .aguinaldo-day-chip.is-current { outline: 2px solid var(--accent-text); outline-offset: 2px; box-shadow: var(--sombra-media); }
 .aguinaldo-day-chip.is-locked { opacity: 0.45; cursor: not-allowed; }
+.aguinaldo-home-hero {
+    position: relative; overflow: hidden; border-radius: 20px;
+    padding: 22px 20px; margin: 0 0 18px; color: #fff;
+    background: linear-gradient(120deg, #0B2545 0%, #123A63 52%, #8a6d2f 135%);
+    box-shadow: var(--sombra-media);
+}
+.aguinaldo-home-hero::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(320px circle at 88% 0%, rgba(216,185,104,0.35), transparent 60%), radial-gradient(240px circle at 8% 100%, rgba(0,95,138,0.45), transparent 60%);
+}
+.aguinaldo-star { position: absolute; color: var(--dorado); opacity: 0.9; line-height: 1; }
+.aguinaldo-star.s1 { top: 12px; left: 18px; font-size: 18px; }
+.aguinaldo-star.s2 { top: 20px; right: 22%; font-size: 12px; }
+.aguinaldo-star.s3 { bottom: 14px; right: 16px; font-size: 16px; }
+.aguinaldo-home-hero-copy { position: relative; }
+.aguinaldo-home-eyebrow { letter-spacing: 0.14em; text-transform: uppercase; font-size: 12px; font-weight: 700; color: var(--dorado-texto); }
+.aguinaldo-home-hero h2 { margin: 6px 0 8px; font-size: clamp(22px, 4vw, 30px); line-height: 1.15; color: #fff; }
+.aguinaldo-home-hero p { margin: 0; max-width: 640px; color: rgba(255,255,255,0.88); line-height: 1.55; }
+.aguinaldo-home-hero-actions { position: relative; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+@media (max-width: 420px) {
+    .aguinaldo-home-hero { padding: 18px 16px; }
+    .aguinaldo-home-hero-actions .btn { flex: 1 1 auto; }
+}
+.novedades-overlay {
+    position: fixed; inset: 0; z-index: 1200; padding: 16px;
+    background: rgba(7,26,51,0.55);
+    display: flex; align-items: center; justify-content: center;
+}
+.novedades-card {
+    position: relative; width: 100%; max-width: 520px; max-height: 88vh; overflow-y: auto;
+    background: var(--card-bg); color: var(--texto-oscuro);
+    border-radius: 20px; border-top: 4px solid var(--dorado);
+    padding: 26px 22px 20px; box-shadow: var(--sombra-media);
+}
+.novedades-close {
+    position: absolute; top: 8px; right: 10px; background: none; border: none;
+    font-size: 15px; cursor: pointer; color: var(--texto-oscuro); padding: 8px; line-height: 1;
+}
+.novedades-eyebrow { display: block; text-align: center; letter-spacing: 0.14em; text-transform: uppercase; font-size: 12px; font-weight: 700; color: var(--dorado-texto); }
+.novedades-card h3 { text-align: center; margin: 8px 0 4px; font-size: 24px; }
+.novedades-sub { text-align: center; opacity: 0.85; margin: 0 0 14px; line-height: 1.5; }
+.novedades-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.novedades-list li { position: relative; padding-left: 22px; line-height: 1.5; }
+.novedades-list li::before { content: "✦"; position: absolute; left: 0; top: 0; color: var(--dorado-texto); }
+.novedades-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; flex-wrap: wrap; }
 .aguinaldo-verse {
     margin: 0 0 14px; padding: 10px 14px;
     border-left: 3px solid var(--dorado, #c9a84c);

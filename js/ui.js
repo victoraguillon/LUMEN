@@ -182,9 +182,10 @@ const LumenUI = {
         if (!banner) return;
         if (this._bannerActMostrado) return;
         this._bannerActMostrado = true;
-        // El "Recargar" se cablea aquí (el confirm de recarga limpia el pendiente).
+        // El botón abre la ventana de novedades; desde allí se confirma la
+        // actualización (que limpia el pendiente y recarga).
         const reloadBtn = document.getElementById('pwa-update-reload-btn');
-        if (reloadBtn) reloadBtn.onclick = () => this.recargarActualizacion();
+        if (reloadBtn) reloadBtn.onclick = () => this.mostrarNovedades({ desdeActualizacion: true });
         banner.style.display = 'block';
     },
     cerrarBannerActualizacion: function() {
@@ -195,7 +196,111 @@ const LumenUI = {
     },
     recargarActualizacion: function() {
         try { localStorage.removeItem('lumen_update_pending'); } catch (e) {}
+        try { localStorage.setItem('lumen_seen_app_version', this.APP_VERSION); } catch (e) {}
         location.reload();
+    },
+    // ------------------------------------------------------------------
+    // Ventana de NOVEDADES (permanente, en toda actualización)
+    // ------------------------------------------------------------------
+    // Cómo funciona SIEMPRE:
+    // 1) Al detectar una nueva versión, el banner de actualización invita a
+    //    "Ver novedades": se abre esta ventana con la lista de cambios y el
+    //    botón "Actualizar ahora" recarga la app ya actualizada.
+    // 2) Si la app se actualiza sin pasar por el banner (p. ej. al reabrirla),
+    //    al arrancar se muestra una sola vez la ventana de la nueva versión.
+    // Para cada release: sube APP_VERSION (en sintonía con el CACHE de sw.js)
+    // y agrega su entrada en _novedadesPorVersion con los cambios vistos
+    // desde el punto de vista del usuario.
+    APP_VERSION: 'v87',
+    _novedadesPorVersion: {
+        'v87': {
+            title: '¡LUMEN se actualiza!',
+            subtitle: 'Esto es lo nuevo que encontrarás hoy:',
+            items: [
+                '<strong>Evangelio del día renovado:</strong> lecturas completas de cada celebración, con selector cuando coinciden dos celebraciones y selector de fecha para consultar las lecturas de cualquier día.',
+                '<strong>Meditación patrística:</strong> cada celebración incluye ahora su reflexión para orar el Evangelio a fondo.',
+                '<strong>Comparte la Palabra:</strong> genera imágenes con las lecturas del día en distintos formatos para enviarlas a quien quieras.',
+                '<strong>Nueva Novena de Aguinaldos:</strong> nueve días junto a María y José camino de Belén, con las oraciones y la reflexión de cada jornada.',
+                '<strong>Recorrido paso a paso:</strong> reza un día a la vez y, dentro de cada día, avanza por la oración diaria, la meditación, los Gozos y la oración al Niño Jesús. La app retoma donde ibas.',
+                '<strong>Felicitación y desbloqueo:</strong> al terminar cada día verás tu aviso de felicitación, y el selector de días abre el día siguiente solo cuando completas el anterior.',
+                '<strong>Siempre a la mano:</strong> bajo el botón «Siguiente» fijos, en todos los pasos, la imagen del día y las lecturas de la Misa.',
+                '<strong>El día correcto, también de noche:</strong> el Evangelio y la Novena usan la hora de Caracas, así que al caer la noche ya no saltan al día siguiente.',
+                '<strong>Inicio directo:</strong> la app abre directamente en tu espacio de oración diaria, sin pantalla previa.',
+                '<strong>Y cada actualización traerá su ventana:</strong> desde ahora, cuando LUMEN se actualice, este aviso de novedades te estará esperando.'
+            ]
+        }
+    },
+    _novedadesActuales: function() {
+        return this._novedadesPorVersion[this.APP_VERSION] || null;
+    },
+    mostrarNovedades: function(opts) {
+        opts = opts || {};
+        if (document.querySelector('.novedades-overlay')) return;
+        const data = this._novedadesActuales();
+        const items = (data && data.items && data.items.length) ? data.items : ['Hemos mejorado tu experiencia de oración diaria.'];
+        const overlay = document.createElement('div');
+        overlay.className = 'novedades-overlay';
+        overlay.setAttribute('role', 'dialog');
+        overlay.setAttribute('aria-modal', 'true');
+        overlay.setAttribute('aria-label', 'Novedades de la actualización');
+        overlay.innerHTML = `<div class="novedades-card">
+            <button type="button" class="novedades-close" aria-label="Cerrar novedades">✖</button>
+            <span class="novedades-eyebrow">✦ ¡Qué hay de nuevo! ✦</span>
+            <h3>${this.escapeHTML(data && data.title ? data.title : '¡LUMEN se actualiza!')}</h3>
+            <p class="novedades-sub">${this.escapeHTML(data && data.subtitle ? data.subtitle : 'Estos son los cambios de esta versión:')}</p>
+            <ul class="novedades-list">${items.map((it) => '<li>' + it + '</li>').join('')}</ul>
+            <div class="novedades-actions">
+                <button type="button" class="btn btn-outline" data-nov="later">Ahora no</button>
+                <button type="button" class="btn btn-primary" data-nov="go">${opts.desdeActualizacion ? 'Actualizar ahora' : '¡Genial!'}</button>
+            </div>
+        </div>`;
+        document.body.appendChild(overlay);
+        const cerrar = () => overlay.remove();
+        const marcarVista = () => { try { localStorage.setItem('lumen_seen_app_version', this.APP_VERSION); } catch (e) {} };
+        overlay.querySelector('.novedades-close').addEventListener('click', () => { if (opts.marcaVista) marcarVista(); cerrar(); });
+        overlay.querySelector('[data-nov="later"]').addEventListener('click', () => { if (opts.marcaVista) marcarVista(); cerrar(); });
+        overlay.addEventListener('click', (e) => { if (e.target === overlay) { if (opts.marcaVista) marcarVista(); cerrar(); } });
+        overlay.querySelector('[data-nov="go"]').addEventListener('click', () => {
+            if (opts.desdeActualizacion) {
+                this.recargarActualizacion();
+            } else {
+                marcarVista();
+                cerrar();
+            }
+        });
+    },
+    // Arranque: si la versión cambió respecto a la última vista (y no hay un
+    // banner de actualización pendiente que la presente), se muestra una vez.
+    // En instalaciones nuevas se marca vista en silencio (sin ventana).
+    revisarNovedades: function() {
+        if (!this._novedadesActuales()) return;
+        let seen = null, pending = false;
+        try {
+            seen = localStorage.getItem('lumen_seen_app_version');
+            pending = localStorage.getItem('lumen_update_pending') === '1';
+        } catch (e) {}
+        if (seen === this.APP_VERSION) return;
+        if (seen) {
+            if (!pending) this.mostrarNovedades({ marcaVista: true });
+            return;
+        }
+        // Primera vez que este código corre en el dispositivo: si ya había
+        // uso previo de la app (claves lumen_* de versiones anteriores o un
+        // pendiente de actualización), es una actualización real: mostrarla.
+        let usoPrevio = pending;
+        if (!usoPrevio) {
+            try {
+                for (let i = 0; i < localStorage.length; i++) {
+                    const k = localStorage.key(i);
+                    if (k && k.indexOf('lumen') === 0 && k !== 'lumen_seen_app_version') { usoPrevio = true; break; }
+                }
+            } catch (e) {}
+        }
+        if (usoPrevio) {
+            this.mostrarNovedades({ marcaVista: true });
+        } else {
+            try { localStorage.setItem('lumen_seen_app_version', this.APP_VERSION); } catch (e) {}
+        }
     },
     firebaseMessages: {
         'auth/invalid-email': 'El correo no es válido. Revísalo e inténtalo de nuevo.',

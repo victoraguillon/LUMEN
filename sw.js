@@ -48,7 +48,8 @@
 // v75: centrado del selector de fecha en iOS (ancho completo + stretch en móvil)
 // v76: selector de fecha con appearance:none en móvil (Safari iOS lo ensanchaba)
 // v77: sin landing (la app abre en el inicio devocional); comunidad tras login
-const CACHE = "lumen-cache-v86";
+// v87: aviso destacado de Aguinaldos en Inicio + ventana de novedades al actualizar (en sintonía con LumenUI.APP_VERSION)
+const CACHE = "lumen-cache-v87";
 
 // Endpoint de eco: la API confirma el recibo (diagnóstico de entrega).
 const PUSH_ENDPOINT = "https://lumenve.vercel.app/api/send-push";

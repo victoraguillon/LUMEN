@@ -49,6 +49,36 @@ const InicioView = {
         const diaDelAno = Math.floor((actual - inicio) / 86400000);
         return mods[(diaDelAno - 1) % mods.length] || mods[0];
     },
+    // Aviso destacado de la Novena de Aguinaldos en el inicio (12–24 de
+    // diciembre, en hora del dispositivo): antes del 16 luce como
+    // preparación («Falta poco…»); desde el 16 acompaña el camino.
+    _aguinaldoHomeHero: function() {
+        const now = new Date();
+        if (now.getMonth() !== 11) return '';
+        const day = now.getDate();
+        if (day < 12 || day > 24) return '';
+        const enCamino = day < 16;
+        const n = enCamino ? 1 : (day - 15);
+        const title = enCamino ? 'Falta poco para las Misas de Aguinaldo' : '¡Ya vivimos las Misas de Aguinaldo!';
+        const body = enCamino
+            ? 'La Novena de Aguinaldos ya está en LUMEN: nueve días junto a María y José camino de Belén, paso a paso y a tu ritmo. Prepara el pesebre en familia y comienza hoy.'
+            : 'Camina día a día con María y José rumbo a Belén: oración, meditación y Gozos en un recorrido sencillo para rezar en familia al amanecer.';
+        const shareBtn = (typeof LumenShare !== 'undefined' && LumenShare.buttonHTML)
+            ? LumenShare.buttonHTML('LumenShare.aguinaldoDia(' + n + ')', 'Compartir imagen del día')
+            : '';
+        return `<section class="aguinaldo-home-hero reveal" aria-label="Novena de Aguinaldos">
+            <span class="aguinaldo-star s1" aria-hidden="true">✦</span><span class="aguinaldo-star s2" aria-hidden="true">✦</span><span class="aguinaldo-star s3" aria-hidden="true">✦</span>
+            <div class="aguinaldo-home-hero-copy">
+                <span class="aguinaldo-home-eyebrow">✦ Misas de Aguinaldo ✦</span>
+                <h2>${title}</h2>
+                <p>${body}</p>
+            </div>
+            <div class="aguinaldo-home-hero-actions">
+                <button type="button" class="btn btn-primary" onclick="NovenasView.open('novena-aguinaldos')">${enCamino ? 'Comenzar la Novena' : 'Ir a la Novena'}</button>
+                ${shareBtn}
+            </div>
+        </section>`;
+    },
     openFormacion: function(id) {
         const abrir = function() {
             if (typeof FormacionView !== 'undefined' && FormacionView.go) FormacionView.go(id);
@@ -158,6 +188,7 @@ const InicioView = {
                         <p class="v-sub">Tu espacio diario de oración: el Evangelio de hoy, el devocional, el rosario y formación para caminar con Dios.</p>
                     </div>
 
+                    ${this._aguinaldoHomeHero()}
                     ${this._todayPanel()}
 
                     <div class="bento-grid v-stagger">
@@ -333,6 +364,7 @@ const InicioView = {
                     </div>
                 </div>
 
+                ${this._aguinaldoHomeHero()}
                 ${this._todayPanel()}
 
                 <div class="bento-grid v-stagger">
