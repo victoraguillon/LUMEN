@@ -54,6 +54,14 @@ function normRefKey(refVal) {
 export function buildPool(dataset) {
   const refMap = new Map((dataset.commons.lecturas_referencia || []).map((r) => [r.id, r.val]));
   const txtMap = new Map((dataset.commons.lecturas_texto || []).map((r) => [r.id, r.val]));
+  // Tablas del Oficio de Lecturas (comentario patrístico): título/cita/texto.
+  const oficioTitMap = new Map((dataset.commons.oficio_titulos || []).map((r) => [r.id, r.val]));
+  const oficioCitMap = new Map((dataset.commons.oficio_citas || []).map((r) => [r.id, r.val]));
+  const oficioTxtMap = new Map((dataset.commons.oficio_textos || []).map((r) => [r.id, r.val]));
+  const oficioById = new Map();
+  for (const e of dataset.schedules.officium || []) {
+    if (e && e.id && !oficioById.has(e.id)) oficioById.set(e.id, e);
+  }
   const scheduleById = new Map();
   const byRef = new Map(); // normRef -> Map(textoId -> {count, text, ref})
 
@@ -73,7 +81,7 @@ export function buildPool(dataset) {
       else m.set(l.texto, { count: 1, text, ref: shortRef(refMap.get(l.ref)) });
     }
   }
-  return { refMap, txtMap, scheduleById, byRef };
+  return { refMap, txtMap, scheduleById, byRef, oficioTitMap, oficioCitMap, oficioTxtMap, oficioById };
 }
 
 // Busca un pasaje por su referencia ("Lc 1, 39-45") en todo el pool.
@@ -311,6 +319,77 @@ export function resolveRawReadings(pool, id, commonsDefs, cycle) {
     if (rep && rep.some((r) => r.kind === "GOSPEL")) return rep;
   }
   return own;
+}
+
+// ---------------------------------------------------------------------------
+// Comentario patrístico (segunda lectura del Oficio de Lecturas) — Meditación
+// ---------------------------------------------------------------------------
+// Breviarium expone el comentario en tres variantes por día (_a/_i/_p) y no
+// elige: su README documenta y muestra la principal (_a). Se toma _a como
+// variante principal y _p/_i solo como respaldo si _a viniera vacía (en las
+// memorias/fiestas propias las tres suelen coincidir).
+export function cleanPatristicText(s) {
+  if (!s) return "";
+  return String(s)
+    .replace(/<[^>]*>/g, "") // etiquetas <i>…</i> propias del dataset
+    .replace(/\$/g, "") // marcadores de itálica $…$ en título/cita/texto
+    .replace(/[ \t]+/g, " ")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+}
+
+function cleanPatristicLine(s) {
+  return cleanPatristicText(s).replace(/\s+/g, " ").trim();
+}
+
+// Reflexión desde una entrada cruda del Oficio (ids numéricos del dataset).
+export function reflectionFromOfficiumEntry(pool, entry) {
+  if (!pool || !entry) return null;
+  for (const suf of ["a", "p", "i"]) {
+    const text = cleanPatristicText(pool.oficioTxtMap && pool.oficioTxtMap.get(entry["lp_texto_" + suf]));
+    if (!text) continue;
+    return {
+      titulo: cleanPatristicLine(pool.oficioTitMap && pool.oficioTitMap.get(entry["lp_tit_" + suf])),
+      text,
+      cite: cleanPatristicLine(pool.oficioCitMap && pool.oficioCitMap.get(entry["lp_cita_" + suf])),
+    };
+  }
+  return null;
+}
+
+// Reflexión desde la salida ya resuelta de getOfficium() (strings).
+export function reflectionFromOfficiumOutput(off) {
+  if (!off) return null;
+  for (const suf of ["a", "p", "i"]) {
+    const text = cleanPatristicText(off["lectura_patristica_texto_" + suf]);
+    if (!text) continue;
+    return {
+      titulo: cleanPatristicLine(off["lectura_patristica_titulo_" + suf]),
+      text,
+      cite: cleanPatristicLine(off["lectura_patristica_cita_" + suf]),
+    };
+  }
+  return null;
+}
+
+// Reflexión propia de una celebración: entrada del Oficio > celebración de
+// referencia del overlay (p. ej. Guadalupe → Monte Carmelo) > Común de su
+// categoría, en la misma lógica con la que se resuelven las lecturas.
+export function reflectionForCelebration(pool, id, commonsDefs) {
+  if (!pool || !pool.oficioById || !id) return null;
+  const direct = reflectionFromOfficiumEntry(pool, pool.oficioById.get(id));
+  if (direct) return direct;
+  const ov = EXCEPCIONES[id];
+  if (ov && ov.desdeCelebracion) {
+    const ref = reflectionFromOfficiumEntry(pool, pool.oficioById.get(ov.desdeCelebracion));
+    if (ref) return ref;
+  }
+  const repId = COMMON_REPRESENTATIVES[commonCategoryFor(id, commonsDefs)];
+  if (repId && repId !== id) {
+    const rep = reflectionFromOfficiumEntry(pool, pool.oficioById.get(repId));
+    if (rep) return rep;
+  }
+  return null;
 }
 
 // ---------------------------------------------------------------------------

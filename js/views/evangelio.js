@@ -92,6 +92,10 @@ const EvangelioView = {
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
                             Compartir
                         </button>
+                        <button class="btn" onclick="EvangelioView.shareImages()" aria-label="Compartir las lecturas como imágenes">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                            Imagen
+                        </button>
                     </div>
                 </article>
 
@@ -257,7 +261,7 @@ const EvangelioView = {
         if (data && Array.isArray(data.options) && data.options.length) {
             return data.options.filter(o => o && o.lecturas && o.lecturas.length);
         }
-        return [{ id: '__principal', titulo: (data && data.title) || 'Lecturas de hoy', relacion: 'calendario', lecturas: (data && data.readings) || [] }];
+        return [{ id: '__principal', titulo: (data && data.title) || 'Lecturas de hoy', relacion: 'calendario', lecturas: (data && data.readings) || [], reflection: (data && data.reflection) || null }];
     },
 
     _selectedOption: function(data, options) {
@@ -270,6 +274,29 @@ const EvangelioView = {
         if (byStored) return byStored;
         const byDefault = data.defaultOptionId && opts.find(o => o.id === data.defaultOptionId);
         return byDefault || opts[0];
+    },
+
+    // Meditación de la opción elegida; si esa opción no trae la suya, la
+    // clásica del día (data.reflection). Así las festividades muestran su
+    // propio comentario patrístico y las respuestas cacheadas siguen bien.
+    _reflectionFor: function(data, selected) {
+        if (selected && selected.reflection && selected.reflection.text) return selected.reflection;
+        return (data && data.reflection && data.reflection.text) ? data.reflection : null;
+    },
+
+    // Orden litúrgico estable: Primera lectura → Salmo → Segunda/Tercera
+    // lectura → Aclamación → Evangelio (que va destacado al final).
+    _sortedLecturas: function(selected) {
+        const orderOf = (r) => {
+            const lbl = String(r.label || '').toLowerCase();
+            if (r.type === 'gospel') return 4;
+            if (lbl.indexOf('primera') === 0) return 0;
+            if (r.type === 'salmo') return 1;
+            if (r.type === 'aleluya') return 3;
+            if (r.type === 'lectura') return 2;
+            return 5;
+        };
+        return ((selected && selected.lecturas) || []).slice().sort((a, b) => orderOf(a) - orderOf(b));
     },
 
     selectOption: function(id) {
@@ -286,33 +313,23 @@ const EvangelioView = {
         const options = this._options(data);
         const selected = this._selectedOption(data, options);
 
+        const reflection = this._reflectionFor(data, selected);
         let medCard = '';
-        if (data.reflection && data.reflection.text) {
+        if (reflection && reflection.text) {
             medCard = `
                 <section class="evangelio-meditacion reveal reveal-delay-3" aria-label="Meditación del día">
                     <h3>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
                         Meditación
                     </h3>
-                    <div class="evangelio-med-text">${this._paragraphs(data.reflection.text)}</div>
-                    ${data.reflection.cite ? `<cite class="evangelio-med-cite">${this._escape(data.reflection.cite)}</cite>` : ''}
+                    ${reflection.titulo ? `<p class="evangelio-med-titulo">${this._escape(reflection.titulo)}</p>` : ''}
+                    <div class="evangelio-med-text">${this._paragraphs(reflection.text)}</div>
+                    ${reflection.cite ? `<cite class="evangelio-med-cite">${this._escape(reflection.cite)}</cite>` : ''}
                 </section>
             `;
         }
 
-        // Orden litúrgico estable: Primera lectura → Salmo → Segunda/Tercera
-        // lectura → Aclamación → Evangelio (que va destacado al final).
-        // Así se vea bien venga en ese orden (Breviarium) o en cualquier otro.
-        const orderOf = (r) => {
-            const lbl = String(r.label || '').toLowerCase();
-            if (r.type === 'gospel') return 4;
-            if (lbl.indexOf('primera') === 0) return 0;
-            if (r.type === 'salmo') return 1;
-            if (r.type === 'aleluya') return 3;
-            if (r.type === 'lectura') return 2;
-            return 5;
-        };
-        const sorted = (selected.lecturas || []).slice().sort((a, b) => orderOf(a) - orderOf(b));
+        const sorted = this._sortedLecturas(selected);
         const gospel = sorted.find(r => r.type === 'gospel');
         const others = sorted.filter(r => r.type !== 'gospel');
 
@@ -416,8 +433,12 @@ const EvangelioView = {
             const ref = r.ref ? ' (' + r.ref + ')' : '';
             return label + ref + '\n' + r.text;
         }));
-        if (d.reflection && d.reflection.text) {
-            lines.push('Meditación\n' + (d.reflection.cite ? d.reflection.cite + ' — ' : '') + d.reflection.text);
+        const reflection = this._reflectionFor(d, selected);
+        if (reflection && reflection.text) {
+            lines.push('Meditación\n'
+                + (reflection.titulo ? reflection.titulo + '\n' : '')
+                + (reflection.cite ? reflection.cite + ' — ' : '')
+                + reflection.text);
         }
         return lines.join('\n\n') + '\n\n(LUMEN · Evangelio del día)';
     },
@@ -448,5 +469,169 @@ const EvangelioView = {
         } else {
             this.copy();
         }
+    },
+
+    // Una imagen por lectura elegida (y la Meditación si está marcada):
+    // primero se pregunta qué imágenes se desean; luego LumenShare pide el
+    // formato una sola vez y descarga/publica un archivo por cada selección.
+    shareImages: function() {
+        const d = this._data;
+        if (!d || !d.readings || !d.readings.length) {
+            LumenUI.showToast('Las lecturas aún se están cargando', 'error');
+            return;
+        }
+        if (typeof LumenShare === 'undefined') {
+            LumenUI.showToast('No se pudo abrir el generador de imágenes', 'error');
+            return;
+        }
+        const self = this;
+        const options = this._options(d);
+        const selected = this._selectedOption(d, options);
+        const reflection = this._reflectionFor(d, selected);
+        const sorted = this._sortedLecturas(selected);
+        if (!sorted.length && !reflection) {
+            LumenUI.showToast('No hay lecturas para compartir como imagen', 'error');
+            return;
+        }
+        // Etiquetas en orden litúrgico (con 1ª/2ª lectura numeradas).
+        let lectIdx = 0;
+        const items = sorted.map((r) => {
+            const label = self._cardLabel(r, r.type === 'lectura' ? ++lectIdx : 0);
+            return { kind: 'lectura', r, label };
+        });
+        if (reflection && reflection.text) items.push({ kind: 'meditacion', r: reflection, label: 'Meditación' });
+
+        const overlay = document.createElement('div');
+        overlay.className = 'share-fmt-overlay';
+        overlay.setAttribute('role', 'presentation');
+        const sheet = document.createElement('div');
+        sheet.className = 'share-fmt-sheet evangelio-img-sheet';
+        sheet.setAttribute('role', 'dialog');
+        sheet.setAttribute('aria-modal', 'true');
+        sheet.setAttribute('aria-label', 'Elige qué imágenes descargar');
+
+        let settled = false;
+        const settle = function() {
+            if (settled) return;
+            settled = true;
+            document.removeEventListener('keydown', onKey, true);
+            if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
+        };
+        const onKey = function(e) { if (e.key === 'Escape') settle(); };
+        document.addEventListener('keydown', onKey, true);
+        overlay.addEventListener('click', function(e) { if (e.target === overlay) settle(); });
+
+        const head = document.createElement('div');
+        head.className = 'share-fmt-head';
+        const title = document.createElement('div');
+        title.className = 'share-fmt-title';
+        title.textContent = '¿Qué imágenes deseas?';
+        const close = document.createElement('button');
+        close.type = 'button';
+        close.className = 'share-fmt-close';
+        close.setAttribute('aria-label', 'Cancelar');
+        close.innerHTML = '&times;';
+        close.addEventListener('click', settle);
+        head.appendChild(title);
+        head.appendChild(close);
+        sheet.appendChild(head);
+
+        const sub = document.createElement('p');
+        sub.className = 'evangelio-img-sub';
+        sub.textContent = options.length > 1 && selected.titulo
+            ? selected.titulo + ' · Se descarga una imagen por selección.'
+            : 'Se descarga una imagen por cada selección.';
+        sheet.appendChild(sub);
+
+        const list = document.createElement('div');
+        list.className = 'evangelio-img-list';
+        items.forEach(function(it, i) {
+            const row = document.createElement('label');
+            row.className = 'evangelio-img-row';
+            const cb = document.createElement('input');
+            cb.type = 'checkbox';
+            cb.checked = true;
+            cb.className = 'evangelio-img-check';
+            cb.setAttribute('data-idx', String(i));
+            const txt = document.createElement('span');
+            txt.className = 'evangelio-img-rowtxt';
+            const ref = it.kind === 'lectura' && it.r.ref ? ' · ' + it.r.ref : '';
+            txt.textContent = it.label + ref;
+            row.appendChild(cb);
+            row.appendChild(txt);
+            list.appendChild(row);
+        });
+        sheet.appendChild(list);
+
+        const foot = document.createElement('div');
+        foot.className = 'evangelio-img-foot';
+        const cancel = document.createElement('button');
+        cancel.type = 'button';
+        cancel.className = 'btn evangelio-img-cancel';
+        cancel.textContent = 'Cancelar';
+        cancel.addEventListener('click', settle);
+        const go = document.createElement('button');
+        go.type = 'button';
+        go.className = 'btn btn-primary evangelio-img-go';
+        const refreshGo = function() {
+            const n = sheet.querySelectorAll('.evangelio-img-check:checked').length;
+            go.disabled = !n;
+            go.textContent = n === 1 ? 'Generar 1 imagen' : 'Generar ' + n + ' imágenes';
+        };
+        list.addEventListener('change', refreshGo);
+        go.addEventListener('click', function() {
+            const chosen = [];
+            sheet.querySelectorAll('.evangelio-img-check:checked').forEach(function(cb) {
+                chosen.push(items[+cb.getAttribute('data-idx')]);
+            });
+            settle();
+            if (chosen.length) self._shareChosenImages(d, selected, chosen);
+        });
+        refreshGo();
+        foot.appendChild(cancel);
+        foot.appendChild(go);
+        sheet.appendChild(foot);
+
+        overlay.appendChild(sheet);
+        document.body.appendChild(overlay);
+    },
+
+    _shareChosenImages: function(d, selected, chosen) {
+        const self = this;
+        const viewedKey = this._viewedKey(d);
+        const dateLong = this._formatDate(viewedKey);
+        const celeb = (this._options(d).length > 1 && selected.titulo) ? selected.titulo : (d.title || 'Evangelio del día');
+        const list = chosen.map(function(it) {
+            if (it.kind === 'meditacion') {
+                const ref = it.r;
+                return {
+                    opts: {
+                        kind: 'Meditación',
+                        title: ref.titulo || 'Meditación',
+                        cite: ref.cite || '',
+                        paragraphs: LumenShare._paras(ref.text || ''),
+                        date: dateLong,
+                        shareTitle: 'Meditación del día (LUMEN)'
+                    },
+                    filename: 'evangelio-' + viewedKey + '-meditacion.png',
+                    shareText: 'Meditación\n' + (ref.cite ? ref.cite + ' — ' : '') + ref.text + '\n\n(LUMEN · Evangelio del día)'
+                };
+            }
+            const r = it.r;
+            const title = it.label + (r.ref ? ' · ' + r.ref : '');
+            return {
+                opts: {
+                    kind: 'Evangelio del día',
+                    title: title,
+                    subhead: celeb,
+                    paragraphs: LumenShare._paras(r.text || ''),
+                    date: dateLong,
+                    shareTitle: title + ' (LUMEN)'
+                },
+                filename: 'evangelio-' + viewedKey + '-' + LumenShare._slug(it.label) + '.png',
+                shareText: title + '\n' + r.text + '\n\n(LUMEN · Evangelio del día)'
+            };
+        });
+        LumenShare.shareItems(list, 'Evangelio del día (LUMEN)').catch(function() {});
     }
 };

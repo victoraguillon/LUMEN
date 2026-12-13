@@ -8,6 +8,9 @@ import {
   buildPool,
   heuristicCategory,
   resolveRawReadings,
+  cleanPatristicText,
+  reflectionFromOfficiumOutput,
+  reflectionForCelebration,
 } from "./excepciones.mjs";
 
 test("precNum extrae el rango de la precedencia", () => {
@@ -119,4 +122,58 @@ test("resolución de lecturas reales desde el pool de Breviarium", async () => {
   // Celebración con juego propio en el dataset: manda el suyo, no el Común.
   const boniface = resolveRawReadings(pool, "boniface_of_mainz_bishop", []);
   assert.ok(boniface && boniface.find((r) => r.kind === "GOSPEL").ref.includes("Jn 10"));
+});
+
+test("cleanPatristicText quita etiquetas y marcadores $…$ de Breviarium", () => {
+  assert.equal(
+    cleanPatristicText("<i>Escucha</i> mis $palabras$  hoy."),
+    "Escucha mis palabras hoy."
+  );
+  assert.equal(cleanPatristicText(""), "");
+  assert.equal(cleanPatristicText(null), "");
+});
+
+test("reflectionFromOfficiumOutput elige _a y respalda con _p/_i", () => {
+  const off = {
+    lectura_patristica_titulo_a: "Título A",
+    lectura_patristica_cita_a: "Autor $Obra $",
+    lectura_patristica_texto_a: "Texto <i>A</i>.",
+    lectura_patristica_titulo_p: "Título P",
+    lectura_patristica_cita_p: "Autor P",
+    lectura_patristica_texto_p: "Texto P.",
+    lectura_patristica_texto_i: "Texto I.",
+  };
+  const r = reflectionFromOfficiumOutput(off);
+  assert.equal(r.titulo, "Título A");
+  assert.equal(r.cite, "Autor Obra");
+  assert.equal(r.text, "Texto A.");
+
+  const sinA = { ...off, lectura_patristica_texto_a: "  " };
+  assert.equal(reflectionFromOfficiumOutput(sinA).titulo, "Título P");
+
+  assert.equal(reflectionFromOfficiumOutput(null), null);
+  assert.equal(reflectionFromOfficiumOutput({}), null);
+});
+
+test("reflexión patrística real: día, festividad propia y Guadalupe", async () => {
+  const pool = buildPool(await loadBundledDataset());
+
+  // Día con Oficio propio (Adviento): la variante principal _a.
+  const adv = reflectionForCelebration(pool, "advent_4_sunday", []);
+  assert.ok(adv && adv.text.length > 500);
+  assert.match(adv.cite, /Ambrosio/);
+  assert.doesNotMatch(adv.text, /[$<]/);
+  assert.doesNotMatch(adv.cite, /\$/);
+
+  // Festividad sin entrada propia en el Oficio: celebración de referencia.
+  const gua = reflectionForCelebration(pool, "our_lady_of_guadalupe", []);
+  assert.ok(gua && gua.text.length > 500);
+  assert.match(gua.cite, /León Magno/);
+
+  const cor = reflectionForCelebration(pool, "our_lady_of_coromoto", []);
+  assert.ok(cor && cor.text.length > 500);
+
+  // Memoria sin entrada propia: respaldo por su Común.
+  const ang = reflectionForCelebration(pool, "angela_merici_virgin", ["Virgins"]);
+  assert.ok(ang && ang.text.length > 500);
 });

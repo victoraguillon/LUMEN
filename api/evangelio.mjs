@@ -15,6 +15,8 @@ import {
   buildPool,
   resolveRawReadings,
   rawToView,
+  reflectionForCelebration,
+  reflectionFromOfficiumOutput,
 } from "./_lib/excepciones.mjs";
 
 const SITE_URL = "https://lumenve.vercel.app";
@@ -159,9 +161,12 @@ export default async function handler(req, res) {
   try {
     const today = parseDateParam(req);
     const breviarium = new Breviarium(today);
-    const [info, sets] = await Promise.all([
+    const [info, sets, officium] = await Promise.all([
       breviarium.getLiturgyInformation(today),
       breviarium.getLectures(today),
+      // Comentario patrístico del Oficio de Lecturas (Meditación). Si falla,
+      // degrada a reflexión vacía sin romper las lecturas.
+      breviarium.getOfficium(today).catch(() => null),
     ]);
     const set = pickSet(sets, info && info.cycle);
     const readings = set ? mapLecturas(set.lecturas) : [];
@@ -229,12 +234,16 @@ export default async function handler(req, res) {
             lecturas = raw ? rawToView(raw) : [];
           }
           if (!lecturas || !lecturas.length) continue;
+          // Meditación propia de esta celebración (también para festividades):
+          // entrada del Oficio, celebración de referencia o Común de respaldo.
+          const refl = reflectionForCelebration(pool, oid, commonsFor(oid));
           options.push({
             id: oid,
             titulo: (EXCEPCIONES[oid] && EXCEPCIONES[oid].titulo) || e.titulo,
             relacion: oid === romcalMainId && !EXCEPCIONES[oid] ? "calendario" : "festividad",
             precedencia: e.precedenciaElevada || e.precedencia || "",
             lecturas,
+            ...(refl ? { reflection: refl } : {}),
           });
         }
         commemoraciones = plan.commemoraciones
@@ -263,6 +272,9 @@ export default async function handler(req, res) {
     // Forma clásica: title/readings reflejan la opción preseleccionada.
     let finalTitle = (info && info.celebration) || "";
     let finalReadings = readings;
+    // Meditación clásica (retrocompatible): la del Oficio del día; si la
+    // opción preseleccionada trae la suya propia, esa manda.
+    let reflection = reflectionFromOfficiumOutput(officium);
     if (options && options.length) {
       const def =
         options.find((o) => o.id === defaultOptionId) || options[0];
@@ -270,6 +282,7 @@ export default async function handler(req, res) {
       finalTitle =
         def.id === romcalMainId && readings.length ? finalTitle : def.titulo;
       if (!finalTitle) finalTitle = def.titulo;
+      if (def.reflection && def.reflection.text) reflection = def.reflection;
     }
 
     if (!finalReadings || !finalReadings.length) {
@@ -283,7 +296,9 @@ export default async function handler(req, res) {
       readings: finalReadings,
       ...(options ? { options, defaultOptionId } : {}),
       commemoraciones,
-      reflection: { text: "", cite: "" },
+      reflection: reflection
+        ? { titulo: reflection.titulo || "", text: reflection.text, cite: reflection.cite || "" }
+        : { text: "", cite: "" },
     });
   } catch (e) {
     console.error("[evangelio]", e);

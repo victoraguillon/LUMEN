@@ -508,6 +508,54 @@ const LumenShare = {
         });
     },
 
+    // Varias tarjetas a la vez (p. ej. una imagen por lectura del día) con UN
+    // solo selector de formato: renderiza cada opts en secuencia y publica
+    // todos los archivos juntos (hoja de compartir o descarga de cada imagen).
+    // list: [{ opts, filename, shareText }]
+    shareItems: function(list, shareTitle, shareText) {
+        const self = this;
+        const items = (list || []).filter(function(it) { return it && it.opts; });
+        if (!items.length) { LumenUI.showToast('No hay nada para compartir', 'error'); return Promise.resolve(false); }
+        return self.chooseFormat().then(function(fmtKey) {
+            if (!fmtKey) return false;
+            self.setFormat(fmtKey);
+            let chain = Promise.resolve([]);
+            items.forEach(function(it) {
+                chain = chain.then(function(acc) {
+                    return self._toCanvases(it.opts).then(function(canvases) {
+                        return Promise.all((canvases || []).map(function(c) {
+                            return new Promise(function(resolve) { c.toBlob(resolve, 'image/png'); });
+                        })).then(function(blobs) {
+                            const valid = (blobs || []).filter(Boolean);
+                            const fname = self._filenameFor(fmtKey, it.filename || 'lumen.png');
+                            valid.forEach(function(b, i) {
+                                acc.push({ blob: b, name: self._pageFilename(fname, i + 1, valid.length), text: it.shareText || '' });
+                            });
+                            return acc;
+                        });
+                    }).catch(function(err) {
+                        console.error('[share] item', err);
+                        return acc;
+                    });
+                });
+            });
+            return chain.then(function(files) {
+                self._cleanup();
+                if (!files.length) { LumenUI.showToast('No se pudo generar la imagen', 'error'); return false; }
+                const text = shareText || (files.length === 1
+                    ? (files[0].text || '')
+                    : items.map(function(it) { return it.shareText || ''; }).filter(Boolean).join('\n\n'));
+                self._publishFiles(files, { shareTitle: shareTitle || 'LUMEN' }, text);
+                return true;
+            }).catch(function(err) {
+                console.error('[share]', err);
+                self._cleanup();
+                LumenUI.showToast('No se pudo generar la imagen', 'error');
+                return false;
+            });
+        });
+    },
+
     // ---- generadores por contenido ----
     friendlyReminder: function() {
         const f = (typeof obtenerFraseDelDia === 'function') ? obtenerFraseDelDia() : { frase: 'Dios nos ama y nos acompaña siempre.', autor: 'Lumen' };
