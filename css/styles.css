@@ -4848,8 +4848,11 @@ body.dark-theme .btn-share:hover { background: var(--gradiente-lumen); color: va
 .sc-th-santo .sc-title-s1 { font-size: calc(66px * var(--sc)); line-height: 1.12; }
 .sc-th-santo .sc-title-s2 { font-size: calc(56px * var(--sc)); line-height: 1.14; }
 /* Biografía natural y continua, tal como el boceto v5: alineación normal
-   (sin justificar) y flujo del DOM junto al arco, sin saltos ni huecos. */
-.sc-th-santo .sc-body { text-align: left; font-size: calc(29px * var(--sc)); line-height: 1.58; }
+   (sin justificar) y flujo del DOM junto al arco, sin saltos ni huecos.
+   display:block (no flex): un contenedor flex junto al float se estrecha en
+   todo su alto en Safari/iOS y el texto nunca se abre a todo ancho debajo
+   del retrato; un bloque normal sí ensancha sus líneas bajo el float. */
+.sc-th-santo .sc-body { display: block; text-align: left; font-size: calc(29px * var(--sc)); line-height: 1.58; }
 .share-card.sc-fmt-post.sc-th-santo .sc-body { font-size: calc(27px * var(--sc)); line-height: 1.52; }
 .share-card.sc-fmt-cuadrado.sc-th-santo .sc-body { font-size: calc(26px * var(--sc)); line-height: 1.48; }
 .sc-th-santo .sc-body p { margin: 0 0 calc(18px * var(--sc)); }

@@ -211,8 +211,15 @@ const LumenUI = {
     // Para cada release: sube APP_VERSION (en sintonía con el CACHE de sw.js)
     // y agrega su entrada en _novedadesPorVersion con los cambios vistos
     // desde el punto de vista del usuario.
-    APP_VERSION: 'v93',
+    APP_VERSION: 'v94',
     _novedadesPorVersion: {
+        'v94': {
+            title: '¡LUMEN se actualiza!',
+            subtitle: 'Esto es lo nuevo que encontrarás hoy:',
+            items: [
+                '<strong>Corregido en la imagen del Santo del Día:</strong> en algunos dispositivos el texto se quedaba en la columna estrecha junto al retrato; ahora la biografía fluye junto al arco y se abre a todo ancho debajo de él, tal como el diseño, en historia, post vertical y cuadrado.'
+            ]
+        },
         'v93': {
             title: '¡LUMEN se actualiza!',
             subtitle: 'Esto es lo nuevo que encontrarás hoy:',
