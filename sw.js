@@ -49,7 +49,8 @@
 // v76: selector de fecha con appearance:none en móvil (Safari iOS lo ensanchaba)
 // v77: sin landing (la app abre en el inicio devocional); comunidad tras login
 // v87: aviso destacado de Aguinaldos en Inicio + ventana de novedades al actualizar (en sintonía con LumenUI.APP_VERSION)
-const CACHE = "lumen-cache-v87";
+// v88: moldes nuevos de imágenes compartibles por apartado (medallón, arco, pesebre, velo papel, sangre oscura) + retratos de santos/autores
+const CACHE = "lumen-cache-v88";
 
 // Endpoint de eco: la API confirma el recibo (diagnóstico de entrega).
 const PUSH_ENDPOINT = "https://lumenve.vercel.app/api/send-push";
@@ -104,6 +105,8 @@ const SHELL = [
   "/assets/icons/favicon-48.png",
   "/assets/icons/favicon-192.png",
   "/assets/icons/notification-badge.png",
+  "/assets/pesebre-aguinaldo.png",
+  "/assets/biblia-alimento.png",
 ];
 
 self.addEventListener("install", (event) => {

@@ -211,8 +211,21 @@ const LumenUI = {
     // Para cada release: sube APP_VERSION (en sintonía con el CACHE de sw.js)
     // y agrega su entrada en _novedadesPorVersion con los cambios vistos
     // desde el punto de vista del usuario.
-    APP_VERSION: 'v87',
+    APP_VERSION: 'v88',
     _novedadesPorVersion: {
+        'v88': {
+            title: '¡LUMEN se actualiza!',
+            subtitle: 'Esto es lo nuevo que encontrarás hoy:',
+            items: [
+                '<strong>Imágenes compartibles renovadas:</strong> cada apartado estrena un diseño propio al compartir como imagen, con la identidad de LUMEN.',
+                '<strong>El rostro en Friendly Reminder:</strong> la frase del día aparece ahora junto al retrato de la persona que la dijo, en un medallón dorado.',
+                '<strong>Santo del Día con su imagen:</strong> cada santo se presenta con su retrato o ilustración devota en un arco lateral, y las biografías largas continúan en una segunda imagen sin recortar nada.',
+                '<strong>Novena de Aguinaldos navideña:</strong> la imagen de cada día lleva ahora el pesebre de la Sagrada Familia en los colores propios del Adviento.',
+                '<strong>Formación en velo papel:</strong> la primera imagen de cada tema muestra la ilustración del módulo bajo un velo suave, y las páginas siguientes continúan en papel limpio con todo el contenido completo.',
+                '<strong>Alimento de Hoy en portada:</strong> el pasaje y su reflexión aparecen sobre fondo borgoña oscuro con la Biblia ilustrada, siempre completos.',
+                '<strong>Sin texto cortado:</strong> cuando un contenido es largo, se reparte en varias imágenes con el aviso «Continúa en la siguiente imagen», para que nada se pierda al compartir.'
+            ]
+        },
         'v87': {
             title: '¡LUMEN se actualiza!',
             subtitle: 'Esto es lo nuevo que encontrarás hoy:',

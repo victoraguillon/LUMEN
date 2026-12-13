@@ -170,10 +170,23 @@ const LumenShare = {
         const texts = (page && page.texts) || [];
         const date = o.date ? '<div class="sc-date">' + esc(o.date) + '</div>' : '';
         const img = hero && o.image ? '<img class="sc-image" alt="" crossorigin="anonymous" src="' + esc(o.image) + '">' : '';
+        const banner = hero && o.banner ? '<img class="sc-banner" alt="" crossorigin="anonymous" src="' + esc(o.banner) + '">' : '';
+        const portrait = hero && o.portrait ? '<img alt="" crossorigin="anonymous" src="' + esc(o.portrait) + '">' : '';
         const kind = hero && o.kind ? '<div class="sc-eyebrow">' + esc(o.kind) + '</div>' : '';
         const title = hero && o.title ? '<h1 class="sc-title">' + esc(o.title) + '</h1>' : '';
         const quote = hero && o.quote ? '<blockquote class="sc-quote">\u201C' + esc(o.quote) + '\u201D</blockquote>' : '';
         const cite = hero && o.cite ? '<div class="sc-cite">' + esc(o.cite) + '</div>' : '';
+        // Moldes por apartado (diseño aprobado):
+        // · reminder: medallón con el retrato de quien dijo la frase.
+        // · santo: arco lateral con el retrato/ilustración del santo.
+        // · aguinaldo/devocional: franja ilustrada (pesebre / Biblia).
+        let heroBlock = img + banner + kind + title + quote + cite;
+        if (hero && o.portrait && o.theme === 'reminder') {
+            heroBlock = '<div class="sc-medallion">' + portrait + '</div>' + kind + quote + cite;
+        } else if (hero && o.portrait && o.theme === 'santo') {
+            heroBlock = '<div class="sc-santo-top"><div class="sc-santo-txt">' + kind + title + cite + '</div>'
+                + '<div class="sc-arch">' + portrait + '</div></div>';
+        }
         // Devocional: el título «Reflexión» acompaña a los textos de la reflexión
         // (imagen con la reflexión, nunca suelto sobre el alimento). El resto de
         // temas conserva el subhead solo en la página héroe, como siempre.
@@ -183,12 +196,13 @@ const LumenShare = {
             ? '<div class="sc-body">' + texts.map(function(p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div>'
             : '';
         const pageLabel = total > 1 ? '<div class="sc-page">' + (page.num || 1) + ' / ' + total + '</div>' : '';
+        const contChip = (total > 1 && (page.num || 1) < total) ? '<div class="sc-contchip">Continúa en la siguiente imagen \u2192</div>' : '';
         const foot = o.footnote ? '<span class="sc-footnote">' + esc(o.footnote) + '</span>' : '';
-        return '<div class="share-card' + (o.theme ? ' sc-th-' + o.theme : '') + '">'
+        return '<div class="share-card' + (o.theme ? ' sc-th-' + o.theme : '') + ' sc-fmt-' + (this._fmtKey || 'historia') + (hero ? ' sc-p1' : ' sc-cont') + '">'
             + '<div class="sc-topbar"></div>'
             + '<div class="sc-inner">'
             + '<header class="sc-head"><div class="sc-brand"><span class="sc-mark">' + (typeof LumenIcons !== 'undefined' && LumenIcons.cross ? LumenIcons.cross : '') + '</span>LUMEN</div>' + date + '</header>'
-            + pageLabel + img + kind + title + quote + cite + subhead + paras
+            + pageLabel + heroBlock + subhead + paras + contChip
             + '<div class="sc-spacer"></div>'
             + '<footer class="sc-foot"><span class="sc-rule"></span>'
             + '<div class="sc-foot-row"><strong>LUMEN</strong>' + foot + '<span>lumenve.vercel.app</span></div>'
@@ -207,19 +221,26 @@ const LumenShare = {
         if (this._stage && this._stage.parentNode) this._stage.parentNode.removeChild(this._stage);
         this._stage = null;
     },
-    _prepareImage: function(opts) {
-        if (!opts.image) return Promise.resolve(opts);
+    _prepareOne: function(src) {
         return new Promise(function(resolve) {
             const img = new Image();
-            if (String(opts.image).indexOf('data:') !== 0) img.crossOrigin = 'anonymous';
-            img.onload = function() { resolve(opts); };
-            img.onerror = function() {
-                const o = Object.assign({}, opts);
-                delete o.image;
-                resolve(o);
-            };
-            img.src = opts.image;
+            if (String(src).indexOf('data:') !== 0) img.crossOrigin = 'anonymous';
+            img.onload = function() { resolve(true); };
+            img.onerror = function() { resolve(false); };
+            img.src = src;
         });
+    },
+    _prepareImage: function(opts) {
+        const self = this;
+        const jobs = [];
+        ['image', 'portrait', 'banner'].forEach(function(k) {
+            if (opts[k]) jobs.push({ k: k, p: self._prepareOne(opts[k]) });
+        });
+        if (!jobs.length) return Promise.resolve(opts);
+        const out = Object.assign({}, opts);
+        return Promise.all(jobs.map(function(j) {
+            return j.p.then(function(ok) { if (!ok) delete out[j.k]; });
+        })).then(function() { return out; });
     },
     _waitImages: function(stage) {
         const imgs = Array.prototype.slice.call(stage.querySelectorAll('img'));
@@ -316,6 +337,9 @@ const LumenShare = {
                 current = { hero: false, texts: [para] };
                 return;
             }
+            // El héroe no cabe junto al primer párrafo: se conserva como
+            // primera página propia (título/retrato/franja) en vez de perderlo.
+            if (current.hero && !current.texts.length) closeCurrent();
             current = { hero: false, texts: [] };
             if (fits(current, [para])) { addToCurrent([para]); return; }
             // Párrafo más alto que una página entera: se parte por frases.
@@ -557,11 +581,31 @@ const LumenShare = {
     },
 
     // ---- generadores por contenido ----
+    // Imagen propia de cada módulo de Formación (mismo mapa que la vista):
+    // en la imagen compartida va como velo en la primera página.
+    _formImg: function(id) {
+        const m = {
+            introduccion: 'assets/introduccionalafe.jpg',
+            catecismo: 'assets/catecismo.jpg',
+            liturgia: 'assets/liturgiaysacramentos.jpg',
+            apologetica: 'assets/apologetica.jpg',
+            santos: 'assets/santos.jpg',
+            glosario: 'assets/glosario.jpg',
+            faq: 'assets/santosyvidasejemplares.webp',
+            moral: 'assets/moralcristiana.jpg',
+            'doctrina-social': 'assets/doctrinasocial.jpeg',
+            vocacion: 'assets/vocacionyproposito.jpg',
+            virgen: 'assets/lavirgenmaria.jpg',
+            'mundo-actual': 'assets/feymundoactual.jpg'
+        };
+        return m[id] || '';
+    },
     friendlyReminder: function() {
         const f = (typeof obtenerFraseDelDia === 'function') ? obtenerFraseDelDia() : { frase: 'Dios nos ama y nos acompaña siempre.', autor: 'Lumen' };
         this.share({
             kind: 'Friendly Reminder',
             theme: 'reminder',
+            portrait: 'assets/autores/' + this._slug(f.autor) + '.jpg',
             quote: f.frase,
             cite: f.autor,
             date: this._todayLong(),
@@ -576,6 +620,7 @@ const LumenShare = {
         this.share({
             kind: 'Alimento de Hoy',
             theme: 'devocional',
+            banner: 'assets/biblia-alimento.png',
             quote: p.text,
             cite: p.cite,
             subhead: 'Reflexión',
@@ -594,6 +639,7 @@ const LumenShare = {
         this.share({
             kind: 'Santo del día',
             theme: 'santo',
+            portrait: 'assets/santos/' + key + '.jpg',
             title: s.n,
             paragraphs: this._paras(s.b),
             date: this._todayLong(),
@@ -626,6 +672,7 @@ const LumenShare = {
         this.share({
             kind: 'Novena de Aguinaldos · Día ' + d.day + ' de ' + nov.days.length,
             theme: 'aguinaldo',
+            banner: 'assets/pesebre-aguinaldo.png',
             title: d.title,
             quote: verse.text || '',
             cite: verse.cite || '',
@@ -684,6 +731,7 @@ const LumenShare = {
         this.share({
             kind: mod.title + (unit ? ' · ' + unit.title : ''),
             theme: 'formacion',
+            image: this._formImg(mod.id),
             title: title,
             paragraphs: paras,
             date: this._todayLong(),
@@ -703,9 +751,19 @@ const LumenShare = {
             });
         });
         if (!saint) { LumenUI.showToast('No se encontró el santo', 'error'); return; }
+        // Retrato del santoral cuando el nombre coincide con una entrada.
+        let santoPortrait = '';
+        if (typeof SANTORAL !== 'undefined') {
+            const target = this._slug(saint.name);
+            const hit = Object.keys(SANTORAL).find(function(k) {
+                return SANTORAL[k] && this._slug(SANTORAL[k].n) === target;
+            }.bind(this));
+            if (hit) santoPortrait = 'assets/santos/' + hit + '.jpg';
+        }
         this.share({
             kind: 'Santos · ' + (unit ? unit.title : mod.title),
             theme: 'santo',
+            portrait: santoPortrait,
             title: saint.name,
             subhead: saint.feast ? 'Fiesta: ' + saint.feast : '',
             cite: (saint.patronOf && saint.patronOf.length) ? 'Patrono de: ' + saint.patronOf.join(', ') : '',
@@ -730,6 +788,7 @@ const LumenShare = {
         this.share({
             kind: 'Glosario · ' + (unit ? unit.title : mod.title),
             theme: 'formacion',
+            image: this._formImg('glosario'),
             title: term.term,
             subhead: term.etymology ? 'Etimología: ' + term.etymology : '',
             paragraphs: this._paras(term.definition),
@@ -750,6 +809,7 @@ const LumenShare = {
         this.share({
             kind: 'FAQ · ' + (unit ? unit.title : mod.title),
             theme: 'formacion',
+            image: this._formImg('faq'),
             title: q.question,
             paragraphs: this._paras(q.answer),
             date: this._todayLong(),

@@ -4804,6 +4804,70 @@ body.dark-theme .btn-share:hover { background: var(--gradiente-lumen); color: va
 .sc-foot-row strong { color: var(--sc-brand); font-family: var(--font-liturgical); letter-spacing: calc(4px * var(--sc)); }
 .sc-footnote { font-size: calc(18px * var(--sc)); color: var(--sc-mute2); letter-spacing: 0; text-align: center; flex: 1; }
 
+/* ---------- Moldes aprobados por apartado (v88) ---------- */
+.sc-contchip {
+    align-self: flex-end; margin-top: calc(30px * var(--sc));
+    font-size: calc(21px * var(--sc)); font-weight: 600; color: var(--sc-accent);
+    background: var(--sc-chip-bg); border: 1px solid var(--sc-chip-bd);
+    border-radius: 999px; padding: calc(10px * var(--sc)) calc(24px * var(--sc));
+}
+/* Friendly Reminder: medallón con retrato */
+.sc-medallion {
+    width: calc(470px * var(--sc)); height: calc(470px * var(--sc));
+    border-radius: 50%; overflow: hidden; margin: 0 auto calc(46px * var(--sc));
+    border: calc(10px * var(--sc)) solid var(--sc-mark);
+    box-shadow: 0 calc(18px * var(--sc)) calc(44px * var(--sc)) var(--sc-glow);
+    flex: 0 0 auto;
+}
+.sc-medallion img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.share-card.sc-fmt-cuadrado .sc-medallion, .share-card.sc-fmt-post .sc-medallion { width: calc(350px * var(--sc)); height: calc(350px * var(--sc)); }
+.share-card.sc-th-reminder .sc-quote { text-align: center; font-size: calc(58px * var(--sc)); }
+.share-card.sc-th-reminder .sc-cite { text-align: center; font-size: calc(27px * var(--sc)); }
+.share-card.sc-th-reminder .sc-eyebrow { justify-content: center; }
+/* Santo del Día: arco lateral adaptativo */
+.sc-santo-top { display: flex; align-items: flex-start; margin-bottom: calc(14px * var(--sc)); }
+.sc-santo-txt { flex: 1 1 auto; min-width: 0; margin-right: calc(40px * var(--sc)); }
+.sc-arch {
+    flex: 0 0 calc(330px * var(--sc)); width: calc(330px * var(--sc)); height: calc(455px * var(--sc));
+    border-radius: calc(999px * var(--sc)) calc(999px * var(--sc)) calc(26px * var(--sc)) calc(26px * var(--sc));
+    overflow: hidden; border: calc(8px * var(--sc)) solid var(--sc-mark);
+    box-shadow: 0 calc(16px * var(--sc)) calc(40px * var(--sc)) var(--sc-glow);
+}
+.sc-arch img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.share-card.sc-fmt-post .sc-arch { flex-basis: calc(280px * var(--sc)); width: calc(280px * var(--sc)); height: calc(390px * var(--sc)); }
+.share-card.sc-fmt-cuadrado .sc-arch { flex-basis: calc(230px * var(--sc)); width: calc(230px * var(--sc)); height: calc(300px * var(--sc)); }
+.share-card.sc-fmt-cuadrado .sc-santo-txt { margin-right: calc(28px * var(--sc)); }
+/* Franja ilustrada (Aguinaldos: pesebre · Alimento: Biblia) */
+.sc-banner {
+    width: 100%; height: calc(330px * var(--sc)); object-fit: cover; object-position: center 32%;
+    border-radius: calc(26px * var(--sc)); display: block; margin-bottom: calc(42px * var(--sc));
+}
+.share-card.sc-th-devocional .sc-banner { height: calc(240px * var(--sc)); object-position: center 40%; margin-bottom: calc(36px * var(--sc)); }
+.share-card.sc-fmt-post .sc-banner { height: calc(225px * var(--sc)); }
+.share-card.sc-fmt-cuadrado .sc-banner { height: calc(240px * var(--sc)); }
+/* Aguinaldos: toque navideño */
+.share-card.sc-th-aguinaldo { --sc-top-a:#b91c1c; --sc-top-b:#7f1d1d; }
+.share-card.sc-th-aguinaldo .sc-title { color:#7f1d1d; }
+/* Formación F1: velo papel solo en la primera página; continuaciones en papel limpio */
+.share-card.sc-th-formacion.sc-p1 .sc-image {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    border-radius: 0; margin: 0; opacity: 0.30; object-fit: cover;
+}
+.share-card.sc-th-formacion.sc-p1 .sc-inner > *:not(.sc-image) { position: relative; z-index: 1; }
+.share-card.sc-th-formacion.sc-cont { background-image: linear-gradient(160deg, #f7f2e7 0%, #fffdf6 55%, #fffdf6 100%); }
+/* Alimento de Hoy A2: sangre oscura tipo portada */
+.share-card.sc-th-devocional {
+    --sc-top-a:#8a1f2d; --sc-top-b:#5c1220;
+    --sc-brand:#f2dcab; --sc-mark:#d9a441; --sc-accent:#e3b959;
+    --sc-chip-bg:rgba(217,164,65,0.16); --sc-chip-bd:rgba(217,164,65,0.55);
+    --sc-strong:#f8ecd2; --sc-ink:#e9dcc0; --sc-sub:#e3b959;
+    --sc-mute:#c4ab7e; --sc-mute2:#a98f63;
+    background-image: radial-gradient(circle at 100% 0%, rgba(217,164,65,0.22), transparent 45%), linear-gradient(165deg, #3d0f1c 0%, #2a0a14 55%, #1d060d 100%);
+}
+.share-card.sc-th-devocional .sc-date { color: #f2dcab; }
+.share-card.sc-th-devocional .sc-quote { font-size: calc(56px * var(--sc)); }
+.share-card.sc-th-devocional .sc-cite { color:#e3b959; }
+
 /* ---------- Selector de formato al compartir (LumenShare.chooseFormat) ---------- */
 .share-fmt-overlay {
     position: fixed; inset: 0; z-index: 20000;

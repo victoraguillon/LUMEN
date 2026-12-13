@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="Pesebre con María, José y el Niño Jesús bajo la estrella">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#12264d"/>
+      <stop offset=".55" stop-color="#274472"/>
+      <stop offset=".82" stop-color="#b7791f"/>
+      <stop offset="1" stop-color="#e8b34b"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff6d8" stop-opacity=".95"/>
+      <stop offset=".35" stop-color="#ffdf8a" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#ffdf8a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="warm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd98a"/>
+      <stop offset="1" stop-color="#e08a2e"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#sky)"/>
+  <!-- estrellas -->
+  <g fill="#ffffff">
+    <circle cx="90" cy="70" r="3" opacity=".8"/><circle cx="220" cy="120" r="2.2" opacity=".6"/>
+    <circle cx="350" cy="60" r="2.6" opacity=".75"/><circle cx="480" cy="105" r="2" opacity=".5"/>
+    <circle cx="730" cy="70" r="2.4" opacity=".7"/><circle cx="860" cy="115" r="3" opacity=".8"/>
+    <circle cx="1010" cy="65" r="2.2" opacity=".6"/><circle cx="1120" cy="140" r="2.8" opacity=".75"/>
+    <circle cx="160" cy="190" r="2" opacity=".5"/><circle cx="960" cy="200" r="2" opacity=".5"/>
+  </g>
+  <!-- estrella de Belén -->
+  <circle cx="600" cy="118" r="120" fill="url(#glow)"/>
+  <path d="M600 46 L612 104 L670 112 L624 146 L638 200 L600 168 L562 200 L576 146 L530 112 L588 104 Z" fill="#ffe9a8"/>
+  <circle cx="600" cy="118" r="10" fill="#fff8dc"/>
+  <!-- cerros -->
+  <path d="M0 470 Q300 400 560 455 T1200 440 V675 H0 Z" fill="#1d3a2a"/>
+  <path d="M0 540 Q340 480 640 525 T1200 515 V675 H0 Z" fill="#132a1e"/>
+  <!-- pinos -->
+  <g fill="#0e2418">
+    <path d="M70 560 L120 430 L170 560 Z"/><rect x="114" y="555" width="12" height="34"/>
+    <path d="M150 585 L195 470 L240 585 Z"/><rect x="189" y="580" width="12" height="30"/>
+    <path d="M1030 560 L1080 430 L1130 560 Z"/><rect x="1074" y="555" width="12" height="34"/>
+    <path d="M960 585 L1005 470 L1050 585 Z"/><rect x="999" y="580" width="12" height="30"/>
+  </g>
+  <!-- establo -->
+  <g>
+    <path d="M380 470 L600 330 L820 470 Z" fill="#4a3220"/>
+    <path d="M405 462 L600 348 L795 462 Z" fill="#5d4128"/>
+    <rect x="430" y="455" width="340" height="150" fill="url(#warm)" opacity=".92"/>
+    <rect x="420" y="448" width="22" height="158" fill="#3a2817"/>
+    <rect x="758" y="448" width="22" height="158" fill="#3a2817"/>
+    <rect x="590" y="470" width="20" height="136" fill="#3a2817"/>
+  </g>
+  <!-- Sagrada Familia -->
+  <g>
+    <!-- José -->
+    <path d="M522 606 L538 508 Q540 488 556 488 Q572 488 574 508 L590 606 Z" fill="#6b4423"/>
+    <circle cx="556" cy="474" r="17" fill="#e8b98a"/>
+    <path d="M538 470 Q556 452 574 470 Q574 458 556 454 Q538 458 538 470Z" fill="#8a5a2b"/>
+    <rect x="584" y="478" width="6" height="128" rx="3" fill="#4a3220" transform="rotate(6 587 478)"/>
+    <!-- María -->
+    <path d="M612 606 L632 512 Q636 492 654 492 Q672 492 676 512 L696 606 Z" fill="#2f4f8f"/>
+    <path d="M630 512 Q654 470 678 512 L672 528 Q654 508 636 528Z" fill="#dfe9f5"/>
+    <circle cx="654" cy="480" r="16" fill="#f2c79b"/>
+    <!-- pesebre con el Niño -->
+    <path d="M548 606 L566 556 H648 L666 606 Z" fill="#7a5327"/>
+    <rect x="540" y="548" width="134" height="14" rx="6" fill="#8f652f"/>
+    <ellipse cx="607" cy="546" rx="26" ry="12" fill="#fff3d6"/>
+    <circle cx="607" cy="536" r="9" fill="#f7d3a8"/>
+    <path d="M596 540 Q607 530 618 540 L616 548 Q607 542 598 548Z" fill="#ffe9a8"/>
+  </g>
+  <!-- animales (siluetas suaves) -->
+  <g fill="#241a12" opacity=".85">
+    <ellipse cx="472" cy="592" rx="46" ry="24"/>
+    <path d="M432 580 Q420 556 436 548 L452 560 Q458 576 450 590Z"/>
+    <rect x="440" y="606" width="10" height="26"/><rect x="496" y="606" width="10" height="26"/>
+    <ellipse cx="738" cy="596" rx="40" ry="21"/>
+    <path d="M768 584 Q782 560 796 552 L806 566 Q798 584 784 594Z"/>
+    <rect x="716" y="608" width="9" height="24"/><rect x="764" y="608" width="9" height="24"/>
+  </g>
+  <!-- suelo -->
+  <path d="M0 630 Q600 600 1200 628 V675 H0Z" fill="#0c1f14"/>
+</svg>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="Biblia abierta con luz cálida">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a2a18"/>
+      <stop offset=".6" stop-color="#5a3d1e"/>
+      <stop offset="1" stop-color="#2c1e0f"/>
+    </linearGradient>
+    <linearGradient id="page" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fdf6e0"/>
+      <stop offset="1" stop-color="#f3e5bd"/>
+    </linearGradient>
+    <radialGradient id="halo" cx=".5" cy=".32" r=".55">
+      <stop offset="0" stop-color="#ffdf8a" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#ffdf8a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <circle cx="600" cy="210" r="380" fill="url(#halo)"/>
+  <!-- rayos -->
+  <g fill="#ffd98a" opacity=".14">
+    <path d="M560 0 L640 0 L700 430 L520 430Z"/>
+    <path d="M380 0 L430 0 L540 430 L440 430Z"/>
+    <path d="M770 0 L820 0 L760 430 L660 430Z"/>
+  </g>
+  <!-- mesa -->
+  <path d="M0 520 Q600 480 1200 520 V675 H0Z" fill="#241708"/>
+  <path d="M0 540 Q600 505 1200 540" stroke="#6b4a22" stroke-width="5" fill="none" opacity=".6"/>
+  <!-- Biblia abierta -->
+  <g>
+    <path d="M600 250 Q470 205 300 235 L300 520 Q470 490 600 535 Q730 490 900 520 L900 235 Q730 205 600 250Z" fill="#7a2e1d"/>
+    <path d="M600 262 Q480 222 322 248 L322 502 Q480 475 600 518 Q720 475 878 502 L878 248 Q720 222 600 262Z" fill="url(#page)"/>
+    <path d="M600 262 L600 518" stroke="#d9c48a" stroke-width="5"/>
+    <!-- líneas de texto -->
+    <g stroke="#9b8659" stroke-width="5" stroke-linecap="round" opacity=".65">
+      <path d="M350 285 Q460 268 560 292"/><path d="M350 325 Q460 308 560 332"/>
+      <path d="M350 365 Q460 348 560 372"/><path d="M350 405 Q460 388 560 412"/>
+      <path d="M350 445 Q440 430 520 448"/>
+      <path d="M640 292 Q740 268 850 285"/><path d="M640 332 Q740 308 850 325"/>
+      <path d="M640 372 Q740 348 850 365"/><path d="M640 412 Q740 388 850 405"/>
+      <path d="M640 448 Q720 430 790 442"/>
+    </g>
+    <!-- cinta dorada -->
+    <path d="M612 250 L636 250 L630 420 L612 392 L594 420Z" fill="#c9a84c"/>
+  </g>
+  <!-- rosario -->
+  <g fill="#8a5a2b">
+    <circle cx="955" cy="520" r="13"/><circle cx="985" cy="498" r="13"/><circle cx="1015" cy="478" r="13"/>
+    <circle cx="1048" cy="462" r="13"/><circle cx="1082" cy="452" r="13"/><circle cx="1114" cy="450" r="13"/>
+  </g>
+  <g stroke="#c9a84c" stroke-width="7" stroke-linecap="round">
+    <path d="M1114 463 L1114 505"/><path d="M1096 478 L1132 478"/>
+  </g>
+  <!-- destellos -->
+  <g fill="#ffe9a8">
+    <path d="M250 150 L258 176 L284 184 L258 192 L250 218 L242 192 L216 184 L242 176Z"/>
+    <path d="M950 120 L956 140 L976 146 L956 152 L950 172 L944 152 L924 146 L944 140Z" opacity=".8"/>
+  </g>
+</svg>
