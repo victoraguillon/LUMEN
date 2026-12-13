@@ -25,7 +25,19 @@ const NovenasView = {
         return Math.round((done / nov.days.length) * 100);
     },
 
-    open: function(id) { this._nov = id; LumenRouter.navigateTo('novenas', true); },
+    open: function(id) {
+        // Aguinaldos: cuenta regresiva hasta el 15 de diciembre; la novena
+        // se habilita del 15 al 24 (en diciembre, hora de Caracas).
+        if (id === 'novena-aguinaldos') {
+            const ve = this._veTodayParts();
+            if (ve.month === 12 && ve.day >= 1 && ve.day < 15) {
+                const faltan = 15 - ve.day;
+                LumenUI.showToast('La Novena de Aguinaldos se habilita el 15 de diciembre · faltan ' + faltan + (faltan === 1 ? ' día' : ' días'), 'error');
+                return;
+            }
+        }
+        this._nov = id; LumenRouter.navigateTo('novenas', true);
+    },
     back: function() { this._nov = null; LumenRouter.navigateTo('novenas', true); },
 
     toggleDay: function(novId, dayIdx) {
@@ -97,11 +109,11 @@ const NovenasView = {
             todayDayNum = day - startDay + 1;
         } else if (inWindow && day < startDay) {
             phase = 'prep';
-            daysUntil = startDay - day;
+            daysUntil = Math.max(0, 15 - day);
         } else if (month === winMonth && day > winEnd) {
             phase = 'done';
         } else {
-            const target = new Date(year, winMonth - 1, startDay);
+            const target = new Date(year, winMonth - 1, 15);
             if (now > new Date(year, winMonth - 1, winEnd)) target.setFullYear(year + 1);
             daysUntil = Math.max(0, Math.ceil((target - new Date(year, month - 1, day)) / 86400000));
         }
@@ -111,6 +123,7 @@ const NovenasView = {
             todayDayNum: todayDayNum,
             daysUntil: daysUntil,
             focusDay: phase === 'active' ? todayDayNum : 1,
+            day: day,
             year: year
         };
     },
@@ -119,26 +132,33 @@ const NovenasView = {
         if (!s) return '';
         let eyebrow = 'Misas de Aguinaldo';
         let title = '', body = '', actions = '';
-        const goBtn = `<button type="button" class="btn" onclick="NovenasView.goToDay(${s.focusDay}, true)">${s.phase === 'active' ? 'Ir al día de hoy' : 'Empezar por el Día 1'}</button>`;
+        const shareBtn = function(n) {
+            return (typeof LumenShare !== 'undefined' && LumenShare.buttonHTML)
+                ? LumenShare.buttonHTML('LumenShare.aguinaldoDia(' + n + ')', 'Compartir imagen del día')
+                : '';
+        };
         if (s.phase === 'active') {
             const d = nov.days[s.todayDayNum - 1] || {};
             title = 'Hoy es el Día ' + s.todayDayNum + ' de ' + nov.days.length;
             body = 'En la Misa de Aguinaldo de hoy' + (d.dateLabel ? ' (' + d.dateLabel + ')' : '') + ' meditamos: <strong>' + (d.title || '') + '</strong>. Lee la consideración, reza las oraciones de salida junto a María y José, y comparte la imagen del día.';
-            actions = goBtn + ((typeof LumenShare !== 'undefined' && LumenShare.buttonHTML)
-                ? LumenShare.buttonHTML('LumenShare.aguinaldoDia(' + s.todayDayNum + ')', 'Compartir imagen de hoy')
-                : '');
+            actions = `<button type="button" class="btn" onclick="NovenasView.goToDay(${s.focusDay}, true)">Ir al día de hoy</button>` + shareBtn(s.todayDayNum);
+        } else if (s.phase === 'prep' && s.day < 15) {
+            const faltan = Math.max(0, 15 - s.day);
+            title = 'Cuenta regresiva para las Misas de Aguinaldo';
+            body = 'Faltan <strong>' + faltan + (faltan === 1 ? ' día' : ' días') + '</strong> para que se habilite la Novena de Aguinaldos el 15 de diciembre. Prepara el pesebre en familia y espera, junto a María y José, la llegada del Niño Jesús.';
+            actions = '';
         } else if (s.phase === 'prep') {
-            title = 'Falta poco para las Misas de Aguinaldo';
-            body = 'Desde hoy puedes preparar el pesebre en familia, leer el Día 1 y disponer todo para recibir al Niño Jesús al amanecer.';
-            actions = goBtn;
+            title = '¡Hoy se habilita la Novena de Aguinaldos!';
+            body = 'Camina día a día con María y José rumbo a Belén: oración, meditación y Gozos en un recorrido sencillo para rezar en familia al amanecer.';
+            actions = `<button type="button" class="btn" onclick="NovenasView.goToDay(1, true)">Ir a la Novena</button>` + shareBtn(1);
         } else if (s.phase === 'done') {
             title = 'La Novena de Aguinaldos ya concluyó';
             body = 'Puedes seguir rezándola en familia durante la Navidad para contemplar, día a día, el camino de María y José a Belén.';
-            actions = goBtn;
+            actions = `<button type="button" class="btn" onclick="NovenasView.goToDay(1, true)">Leer la novena</button>`;
         } else {
             title = 'Camino a las Misas de Aguinaldo';
-            body = 'Puedes leerla desde ya para prepararte, junto al pesebre, camino a las Misas de Aguinaldo.';
-            actions = goBtn;
+            body = 'La Novena de Aguinaldos se habilita el 15 de diciembre. Mientras tanto, prepara el pesebre en familia junto a María y José.';
+            actions = '';
         }
         return `<section class="aguinaldo-banner reveal" aria-label="Novena de Aguinaldos">
             <span class="aguinaldo-eyebrow">${eyebrow}</span>

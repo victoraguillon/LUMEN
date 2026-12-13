@@ -49,32 +49,42 @@ const InicioView = {
         const diaDelAno = Math.floor((actual - inicio) / 86400000);
         return mods[(diaDelAno - 1) % mods.length] || mods[0];
     },
-    // Aviso destacado de la Novena de Aguinaldos en el inicio (12–24 de
-    // diciembre, en hora del dispositivo): antes del 16 luce como
-    // preparación («Falta poco…»); desde el 16 acompaña el camino.
+    // Aviso destacado de la Novena de Aguinaldos en el inicio (diciembre,
+    // hora de Caracas): del 1 al 14 muestra la cuenta regresiva hasta el 15
+    // (sin botón de comenzar); del 15 al 24 la novena está habilitada.
     _aguinaldoHomeHero: function() {
+        const ve = (typeof NovenasView !== 'undefined' && NovenasView._veTodayParts) ? NovenasView._veTodayParts() : null;
         const now = new Date();
-        if (now.getMonth() !== 11) return '';
-        const day = now.getDate();
-        if (day < 12 || day > 24) return '';
-        const enCamino = day < 16;
-        const n = enCamino ? 1 : (day - 15);
-        const title = enCamino ? 'Falta poco para las Misas de Aguinaldo' : '¡Ya vivimos las Misas de Aguinaldo!';
-        const body = enCamino
-            ? 'La Novena de Aguinaldos ya está en LUMEN: nueve días junto a María y José camino de Belén, paso a paso y a tu ritmo. Prepara el pesebre en familia y comienza hoy.'
-            : 'Camina día a día con María y José rumbo a Belén: oración, meditación y Gozos en un recorrido sencillo para rezar en familia al amanecer.';
+        const month = ve ? ve.month : now.getMonth() + 1;
+        const day = ve ? ve.day : now.getDate();
+        if (month !== 12 || day > 24) return '';
+        const stars = '<span class="aguinaldo-star s1" aria-hidden="true">✦</span><span class="aguinaldo-star s2" aria-hidden="true">✦</span><span class="aguinaldo-star s3" aria-hidden="true">✦</span>';
+        if (day < 15) {
+            const faltan = 15 - day;
+            const unidad = faltan === 1 ? 'día' : 'días';
+            return `<section class="aguinaldo-home-hero reveal" aria-label="Cuenta regresiva para las Misas de Aguinaldo">
+            ${stars}
+            <div class="aguinaldo-home-hero-copy">
+                <span class="aguinaldo-home-eyebrow">✦ Misas de Aguinaldo ✦</span>
+                <h2>Cuenta regresiva para las Misas de Aguinaldo</h2>
+                <p>Faltan <strong>${faltan} ${unidad}</strong> para que se habilite la Novena de Aguinaldos el 15 de diciembre. Prepara el pesebre en familia y espera, junto a María y José, la llegada del Niño Jesús.</p>
+                <div class="aguinaldo-countdown" aria-hidden="true"><strong>${faltan}</strong><span>${unidad}<br>para el 15 de diciembre</span></div>
+            </div>
+        </section>`;
+        }
+        const n = Math.min(9, Math.max(1, day - 15));
         const shareBtn = (typeof LumenShare !== 'undefined' && LumenShare.buttonHTML)
             ? LumenShare.buttonHTML('LumenShare.aguinaldoDia(' + n + ')', 'Compartir imagen del día')
             : '';
         return `<section class="aguinaldo-home-hero reveal" aria-label="Novena de Aguinaldos">
-            <span class="aguinaldo-star s1" aria-hidden="true">✦</span><span class="aguinaldo-star s2" aria-hidden="true">✦</span><span class="aguinaldo-star s3" aria-hidden="true">✦</span>
+            ${stars}
             <div class="aguinaldo-home-hero-copy">
                 <span class="aguinaldo-home-eyebrow">✦ Misas de Aguinaldo ✦</span>
-                <h2>${title}</h2>
-                <p>${body}</p>
+                <h2>¡Ya vivimos las Misas de Aguinaldo!</h2>
+                <p>Camina día a día con María y José rumbo a Belén: oración, meditación y Gozos en un recorrido sencillo para rezar en familia al amanecer.</p>
             </div>
             <div class="aguinaldo-home-hero-actions">
-                <button type="button" class="btn btn-primary" onclick="NovenasView.open('novena-aguinaldos')">${enCamino ? 'Comenzar la Novena' : 'Ir a la Novena'}</button>
+                <button type="button" class="btn btn-primary" onclick="NovenasView.open('novena-aguinaldos')">Ir a la Novena</button>
                 ${shareBtn}
             </div>
         </section>`;
@@ -131,16 +141,23 @@ const InicioView = {
         const setTitle = { gozosos: 'Gozosos', dolorosos: 'Dolorosos', gloriosos: 'Gloriosos', luminosos: 'Luminosos' }[set];
         const planId = ['adviento', 'navidad', 'cuaresma', 'pascua'].indexOf(info.seasonId) > -1 ? info.seasonId : null;
         const planTitle = planId ? { adviento: 'Adviento', navidad: 'Navidad', cuaresma: 'Cuaresma', pascua: 'Pascua' }[planId] : 'Planes litúrgicos';
-        const _now = new Date();
-        const _aDay = _now.getDate();
-        const _inAguinaldo = _now.getMonth() === 11 && _aDay >= 12 && _aDay <= 24;
+        const _veA = (typeof NovenasView !== 'undefined' && NovenasView._veTodayParts) ? NovenasView._veTodayParts() : null;
+        const _nowA = new Date();
+        const _aMonth = _veA ? _veA.month : _nowA.getMonth() + 1;
+        const _aDay = _veA ? _veA.day : _nowA.getDate();
+        const _inAguinaldo = _aMonth === 12 && _aDay >= 1 && _aDay <= 24;
         const _aNum = (_inAguinaldo && _aDay >= 16) ? (_aDay - 15) : 0;
-        const aguinaldoCard = _inAguinaldo ? `
+        const _aFaltan = 15 - _aDay;
+        const aguinaldoCard = !_inAguinaldo ? '' : (_aDay < 15 ? `
+                <div class="today-card" role="img" aria-label="Cuenta regresiva para la Novena de Aguinaldos: faltan ${_aFaltan} días">
+                    <span class="today-icon">${LumenIcons.novenas}</span>
+                    <span class="today-copy"><strong>Novena de Aguinaldos</strong><small>Faltan ${_aFaltan} ${_aFaltan === 1 ? 'día' : 'días'} · Se habilita el 15 de diciembre</small></span>
+                </div>` : `
                 <button class="today-card" type="button" onclick="NovenasView.open('novena-aguinaldos')" aria-label="Abrir la Novena de Aguinaldos">
                     <span class="today-icon">${LumenIcons.novenas}</span>
-                    <span class="today-copy"><strong>Novena de Aguinaldos</strong><small>${_aNum ? 'Día ' + _aNum + ' de 9 · Misa de Aguinaldo de hoy' : 'Comienza el 16 de diciembre'}</small></span>
+                    <span class="today-copy"><strong>Novena de Aguinaldos</strong><small>${_aNum ? 'Día ' + _aNum + ' de 9 · Misa de Aguinaldo de hoy' : 'Hoy se habilita la Novena de Aguinaldos'}</small></span>
                     <span class="today-arrow">→</span>
-                </button>` : '';
+                </button>`);
         const recent = (typeof LumenUI !== 'undefined' && LumenUI.recentHTML) ? LumenUI.recentHTML(3) : '';
         const streak = (typeof LumenUI !== 'undefined' && LumenUI.streakChipHTML) ? LumenUI.streakChipHTML() : '';
         const formacion = this._formacionSugerida();

@@ -229,7 +229,7 @@ const LumenShare = {
         const pageLabel = total > 1 ? '<div class="sc-page">' + (page.num || 1) + ' / ' + total + '</div>' : '';
         const contChip = (total > 1 && (page.num || 1) < total) ? '<div class="sc-contchip">Continúa en la siguiente imagen \u2192</div>' : '';
         const foot = o.footnote ? '<span class="sc-footnote">' + esc(o.footnote) + '</span>' : '';
-        return '<div class="share-card' + (o.theme ? ' sc-th-' + o.theme : '') + ' sc-fmt-' + (this._fmtKey || 'historia') + (hero ? ' sc-p1' : ' sc-cont') + '">'
+        return '<div class="share-card' + (o.theme ? ' sc-th-' + o.theme : '') + (o.singlePage ? ' sc-single' : '') + ' sc-fmt-' + (this._fmtKey || 'historia') + (hero ? ' sc-p1' : ' sc-cont') + '">'
             + '<div class="sc-topbar"></div>'
             + '<div class="sc-inner">'
             + '<header class="sc-head"><div class="sc-brand"><span class="sc-mark">' + (typeof LumenIcons !== 'undefined' && LumenIcons.cross ? LumenIcons.cross : '') + '</span>LUMEN</div>' + date + '</header>'
@@ -329,6 +329,9 @@ const LumenShare = {
     _assignPages: function(o, paras) {
         const self = this;
         if (!paras || !paras.length) return [{ hero: true, texts: [] }];
+        // Una sola imagen por lectura/meditación: todo el texto va en la
+        // primera página y _applyFit lo escala hasta caber (nunca se parte).
+        if (o.singlePage) return [{ hero: true, texts: paras.slice() }];
         const pages = [];
         let current = { hero: true, texts: [] };
         const stage = document.createElement('div');
@@ -426,13 +429,20 @@ const LumenShare = {
                 guard++;
             }
         }
-        // Santo (v92): html2canvas puede romper alguna línea más que el DOM;
-        // se deja un colchón mínimo para que el texto nunca se corte ni pise
-        // el pie en la captura final (la biografía siempre va en 1 página).
-        if (card.classList.contains('sc-th-santo')) {
+        // Santo y tarjetas de una sola página (v92/v95): html2canvas puede
+        // romper alguna línea más que el DOM; se deja un colchón mínimo para
+        // que el texto nunca se corte ni pise el pie en la captura final.
+        // En las de una sola imagen (lecturas/meditación) se escala más
+        // fuerte y sin partir nunca el texto en varias páginas.
+        const isSingle = card.classList.contains('sc-single');
+        if (card.classList.contains('sc-th-santo') || isSingle) {
+            const minSpill = isSingle ? 140 : 56;
+            const maxGuard = isSingle ? 22 : 5;
+            const minS = isSingle ? 0.34 : 0.5;
+            const factor = isSingle ? 0.94 : 0.96;
             let guardSanto = 0;
-            while (PAGE_H - measure(s) < 56 && guardSanto < 5) {
-                s = Math.max(0.5, s * 0.96);
+            while (PAGE_H - measure(s) < minSpill && guardSanto < maxGuard) {
+                s = Math.max(minS, s * factor);
                 guardSanto++;
             }
         }

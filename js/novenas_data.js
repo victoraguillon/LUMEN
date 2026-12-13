@@ -1251,7 +1251,7 @@ const NOVENAS_DATA = [
   }
  ],
  "seasonal": {
-  "startMonthDay": "12-12",
+  "startMonthDay": "12-01",
   "endMonthDay": "12-24",
   "novenaStartDay": 16,
   "novenaDays": 9

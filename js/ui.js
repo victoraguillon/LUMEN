@@ -211,8 +211,16 @@ const LumenUI = {
     // Para cada release: sube APP_VERSION (en sintonía con el CACHE de sw.js)
     // y agrega su entrada en _novedadesPorVersion con los cambios vistos
     // desde el punto de vista del usuario.
-    APP_VERSION: 'v94',
+    APP_VERSION: 'v95',
     _novedadesPorVersion: {
+        'v95': {
+            title: '¡LUMEN se actualiza!',
+            subtitle: 'Esto es lo nuevo que encontrarás hoy:',
+            items: [
+                '<strong>Cuenta regresiva para las Misas de Aguinaldo:</strong> en diciembre verás cuántos días faltan para el 15, cuando la Novena de Aguinaldos queda habilitada hasta el 24.',
+                '<strong>Lecturas y Meditación en una sola imagen:</strong> al compartir el Evangelio del día, cada lectura y la meditación se generan en una única imagen, con el texto acomodado para caber completo.'
+            ]
+        },
         'v94': {
             title: '¡LUMEN se actualiza!',
             subtitle: 'Esto es lo nuevo que encontrarás hoy:',

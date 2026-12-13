@@ -618,6 +618,7 @@ const EvangelioView = {
                 return {
                     opts: {
                         kind: 'Meditación',
+                        singlePage: true,
                         title: ref.titulo || 'Meditación',
                         cite: ref.cite || '',
                         paragraphs: LumenShare._paras(ref.text || ''),
@@ -633,6 +634,7 @@ const EvangelioView = {
             return {
                 opts: {
                     kind: 'Evangelio del día',
+                    singlePage: true,
                     title: title,
                     subhead: celeb,
                     paragraphs: LumenShare._paras(r.text || ''),
