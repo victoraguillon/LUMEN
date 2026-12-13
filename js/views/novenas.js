@@ -1,6 +1,11 @@
 /* Novenas — Fase 2: 9 días con check, avance y celebración */
 const NovenasView = {
     _nov: null,
+    // Modo paso a paso (como los planes litúrgicos) solo para la novena
+    // estacional de Aguinaldos: posición del día visible, persistida por año.
+    _aguinaldoPos: null,
+    _aguinaldoYear: null,
+    _aguinaldoKey: 'lumen-aguinaldo-pos',
 
     route: function() {
         return { parts: this._nov ? [this._nov] : [], query: null };
@@ -142,7 +147,165 @@ const NovenasView = {
         </section>`;
     },
 
+    // ---- Aguinaldos en modo plan: un día completo por pantalla ----
+    _aguinaldoInit: function(nov, seasonal) {
+        const total = nov.days.length;
+        if (this._aguinaldoPos == null || this._aguinaldoYear !== seasonal.year) {
+            let pos = 0;
+            try {
+                const s = JSON.parse(localStorage.getItem(this._aguinaldoKey));
+                if (s && s.year === seasonal.year && isFinite(s.pos)) {
+                    pos = Math.max(0, Math.min(total, Math.floor(s.pos)));
+                }
+            } catch (e) { /* sin posición guardada: Día 1 */ }
+            this._aguinaldoPos = pos;
+            this._aguinaldoYear = seasonal.year;
+        }
+    },
+    _aguinaldoSave: function() {
+        try { localStorage.setItem(this._aguinaldoKey, JSON.stringify({ year: this._aguinaldoYear, pos: this._aguinaldoPos })); } catch (e) {}
+    },
+    _aguinaldoSetDone: function(nov, dayNum, on) {
+        const p = this._read();
+        const arr = (p[nov.id] || []).slice();
+        const i = arr.indexOf(dayNum);
+        if (on && i < 0) arr.push(dayNum);
+        if (!on && i > -1) arr.splice(i, 1);
+        arr.sort(function(a, b) { return a - b; });
+        p[nov.id] = arr;
+        this._save(p);
+    },
+    _aguinaldoCurrent: function() {
+        const nov = NOVENAS_DATA.find((n) => n.id === this._nov);
+        if (!nov || !nov.seasonal) return null;
+        const seasonal = this._seasonalInfo(nov);
+        this._aguinaldoInit(nov, seasonal);
+        return { nov: nov, seasonal: seasonal };
+    },
+    _aguinaldoDayActions: function(nov, seasonal, d) {
+        const audioText = ((d.verse && d.verse.text) ? (d.verse.cite + ': ' + d.verse.text + '. ') : '') + String(d.meditation || '');
+        const audioBtn = (typeof LumenAudio !== 'undefined' && LumenAudio.buttonHTML && LumenAudio.supported())
+            ? LumenAudio.buttonHTML(audioText, 'Escuchar la meditación') : '';
+        const shareBtn = (typeof LumenShare !== 'undefined' && LumenShare.buttonHTML)
+            ? LumenShare.buttonHTML('LumenShare.aguinaldoDia(' + d.day + ')', 'Compartir imagen del día') : '';
+        const winMonth = (+String(nov.seasonal.startMonthDay || '12-12').split('-')[0]) || 12;
+        const isoDate = seasonal.year + '-' + String(winMonth).padStart(2, '0') + '-' + String(nov.seasonal.novenaStartDay + d.day - 1).padStart(2, '0');
+        const readingsBtn = (typeof EvangelioView !== 'undefined')
+            ? `<button type="button" class="btn" onclick="EvangelioView.openDate('${isoDate}')" aria-label="Ver las lecturas de la Misa del ${d.dateLabel || 'día ' + d.day}">Lecturas de la Misa</button>` : '';
+        const on = (this._read()[nov.id] || []).indexOf(d.day) > -1;
+        const doneBtn = `<button type="button" class="btn${on ? ' btn-primary' : ''}" onclick="NovenasView.aguinaldoToggle()" aria-pressed="${on}">${on ? '✓ Día rezado' : 'Marcar día rezado'}</button>`;
+        return `<div class="aguinaldo-day-actions">${shareBtn}${audioBtn}${readingsBtn}${doneBtn}</div>`;
+    },
+    _aguinaldoDayHTML: function(nov, seasonal) {
+        const total = nov.days.length;
+        const pos = this._aguinaldoPos;
+        if (pos >= total) {
+            return `<div class="plan-step-content">
+                <div class="plan-step-meta"><span class="plan-day">Novena completada</span></div>
+                <h2>¡Novena de Aguinaldos completada!</h2>
+                <p>Has recorrido los nueve días junto a María y José camino de Belén, hasta la víspera del nacimiento. Puedes volver a empezar cuando quieras o seguir celebrando en familia durante la Navidad.</p>
+                <div class="hero-actions v-jcc v-mt20">
+                    <button class="btn btn-primary" onclick="NovenasView.aguinaldoRestart()">Volver a empezar</button>
+                    <button class="btn btn-outline" onclick="NovenasView.back()">Ver otras novenas</button>
+                </div>
+            </div>`;
+        }
+        const d = nov.days[pos];
+        const isToday = !!(seasonal.phase === 'active' && d.day === seasonal.todayDayNum);
+        const sub = [d.dateLabel || '', isToday ? 'Hoy · Misa de Aguinaldo' : ''].filter(Boolean).join(' · ');
+        const verse = d.verse ? `<blockquote class="aguinaldo-verse"><p>&ldquo;${d.verse.text}&rdquo;</p><cite>${d.verse.cite}</cite></blockquote>` : '';
+        const prayers = (d.prayers || []).map(function(p) { return `<p class="novena-prayer">${String(p).replace(/\n/g, '<br>')}</p>`; }).join('');
+        const dailyBlock = (nov.dailyPrayers || []).map(function(p) {
+            return `<p class="novena-prayer-title">${p.title}</p><p class="novena-prayer">${String(p.text || '').replace(/\n/g, '<br>')}</p>`;
+        }).join('');
+        const pct = Math.round((pos / total) * 100);
+        return `<div class="plan-step-content">
+            <div class="plan-step-meta">
+                <span class="plan-day">Día ${d.day} de ${total}</span>
+                ${d.dateLabel ? `<span class="plan-week">${d.dateLabel}</span>` : ''}
+                ${isToday ? '<span class="plan-week">Hoy · Misa de Aguinaldo</span>' : ''}
+            </div>
+            <h2>${d.title}</h2>
+            ${verse}
+            <div class="reading-surface novena-meditation">${String(d.meditation || '').replace(/\n/g, '<br>')}</div>
+            ${prayers ? `<div class="novena-prayers">${prayers}</div>` : ''}
+            ${dailyBlock ? `<div class="aguinaldo-daily"><h4>Para continuar la celebración</h4>${dailyBlock}</div>` : ''}
+            ${this._aguinaldoDayActions(nov, seasonal, d)}
+            <div class="rosario-progress"><i id="aguinaldo-bar" style="width:${pct}%"></i></div>
+        </div>`;
+    },
+    _rerenderAguinaldo: function(nov, seasonal) {
+        const box = document.getElementById('aguinaldo-step');
+        if (!box || !nov) { LumenRouter.navigateTo('novenas', true); return; }
+        if (typeof LumenAudio !== 'undefined' && LumenAudio.stop) LumenAudio.stop();
+        const total = nov.days.length;
+        const pos = this._aguinaldoPos;
+        box.innerHTML = this._aguinaldoDayHTML(nov, seasonal);
+        const counter = document.getElementById('aguinaldo-counter');
+        if (counter) counter.textContent = 'Día ' + Math.min(pos + 1, total) + ' / ' + total;
+        const nav = document.getElementById('aguinaldo-nav');
+        if (nav) nav.style.display = pos >= total ? 'none' : '';
+        const prev = document.getElementById('aguinaldo-prev-btn');
+        if (prev) prev.disabled = pos <= 0;
+        const next = document.getElementById('aguinaldo-next-btn');
+        if (next) next.textContent = pos >= total - 1 ? 'Terminar la novena' : 'Siguiente día →';
+        const bar = document.getElementById('novena-bar');
+        if (bar) bar.style.width = this._novPct(nov.id) + '%';
+        box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    },
+    aguinaldoNext: function() {
+        const cur = this._aguinaldoCurrent();
+        if (!cur) return;
+        const nov = cur.nov, seasonal = cur.seasonal;
+        const total = nov.days.length;
+        if (this._aguinaldoPos < total) {
+            this._aguinaldoSetDone(nov, nov.days[this._aguinaldoPos].day, true);
+        }
+        if (this._aguinaldoPos < total - 1) {
+            this._aguinaldoPos++;
+        } else {
+            this._aguinaldoPos = total;
+            if (typeof LumenUI !== 'undefined' && LumenUI.celebrate) {
+                LumenUI.celebrate('¡Novena completada!', 'Has rezado los nueve días de la Novena de Aguinaldos junto a María y José camino de Belén.');
+            }
+        }
+        this._aguinaldoSave();
+        this._rerenderAguinaldo(nov, seasonal);
+    },
+    aguinaldoPrev: function() {
+        const cur = this._aguinaldoCurrent();
+        if (!cur) return;
+        if (this._aguinaldoPos > 0) this._aguinaldoPos--;
+        this._aguinaldoSave();
+        this._rerenderAguinaldo(cur.nov, cur.seasonal);
+    },
+    aguinaldoRestart: function() {
+        const cur = this._aguinaldoCurrent();
+        if (!cur) return;
+        this._aguinaldoPos = 0;
+        this._aguinaldoSave();
+        this._rerenderAguinaldo(cur.nov, cur.seasonal);
+    },
+    aguinaldoToggle: function() {
+        const cur = this._aguinaldoCurrent();
+        if (!cur) return;
+        const nov = cur.nov;
+        if (this._aguinaldoPos >= nov.days.length) return;
+        const dayNum = nov.days[this._aguinaldoPos].day;
+        const on = (this._read()[nov.id] || []).indexOf(dayNum) > -1;
+        this._aguinaldoSetDone(nov, dayNum, !on);
+        this._rerenderAguinaldo(nov, cur.seasonal);
+    },
     goToDay: function(dayNum) {
+        // En Aguinaldos (modo plan) el banner lleva al día indicado
+        // («Ir al día de hoy» / «Empezar por el Día 1») como un paso más.
+        const cur = this._aguinaldoCurrent();
+        if (cur) {
+            this._aguinaldoPos = Math.max(0, Math.min(cur.nov.days.length - 1, dayNum - 1));
+            this._aguinaldoSave();
+            this._rerenderAguinaldo(cur.nov, cur.seasonal);
+            return;
+        }
         const wrap = document.getElementById('novena-day-wrap-' + dayNum);
         if (!wrap) return;
         const det = wrap.querySelector('details');
@@ -205,6 +368,7 @@ const NovenasView = {
         const pct = this._novPct(nov.id);
 
         const seasonal = nov.seasonal ? this._seasonalInfo(nov) : null;
+        if (seasonal) this._aguinaldoInit(nov, seasonal);
         const dailyBlock = (nov.dailyPrayers || []).map(function(p) {
             return `<p class="novena-prayer-title">${p.title}</p><p class="novena-prayer">${String(p.text || '').replace(/\n/g, '<br>')}</p>`;
         }).join('');
@@ -256,25 +420,40 @@ const NovenasView = {
             return `<details class="si-details"><summary>${p.title}</summary><div class="reading-surface glos-def">${String(p.text || '').replace(/\n/g, '<br>')}</div></details>`;
         }).join('');
 
+        const introHTML = `<section class="formacion-hero compact reveal">
+                <p class="novena-intro">${nov.introduction}</p>
+            </section>`;
+        // Aguinaldos: un día completo por pantalla (como los planes
+        // litúrgicos), con contador, barra y Anterior/Siguiente. La
+        // preparación (oraciones comunes) queda debajo del recorrido.
+        const stepSection = seasonal ? `<section class="novena-block reveal" aria-label="Recorrido día a día de la Novena de Aguinaldos">
+                <div class="rosario-stage">
+                    <div id="aguinaldo-step" class="plan-step">${this._aguinaldoDayHTML(nov, seasonal)}</div>
+                    <nav class="flat-nav" id="aguinaldo-nav" aria-label="Avanza por la novena"${this._aguinaldoPos >= nov.days.length ? ' style="display:none"' : ''}>
+                        <button id="aguinaldo-prev-btn" class="btn btn-outline" ${this._aguinaldoPos <= 0 ? 'disabled' : ''} onclick="NovenasView.aguinaldoPrev()">← Día anterior</button>
+                        <button id="aguinaldo-next-btn" class="btn btn-primary" onclick="NovenasView.aguinaldoNext()">${this._aguinaldoPos >= nov.days.length - 1 ? 'Terminar la novena' : 'Siguiente día →'}</button>
+                    </nav>
+                </div>
+            </section>` : '';
+
         return `
         <div class="view">
             <h1 class="sr-only">${nov.title}</h1>
             <header class="formacion-mhead reveal">
                 <button class="btn btn-icon" onclick="NovenasView.back()" aria-label="Volver a novenas">←</button>
-                <div class="fm-title"><span class="fm-mod">${LumenIcons.novenas}${nov.title}</span>
+                <div class="fm-title"><span class="fm-mod">${LumenIcons.novenas}${nov.title}</span>${seasonal ? `<span id="aguinaldo-counter" class="fm-count">Día ${Math.min(this._aguinaldoPos + 1, nov.days.length)} / ${nov.days.length}</span>` : ''}
                     <span class="fm-progress"><i id="novena-bar" style="width:${pct}%"></i></span>
                 </div>
                 <div class="fm-actions">${this.favHeart('novenas', nov.id, nov.title, 'Novenas')}</div>
             </header>
-            <section class="formacion-hero compact reveal">
-                <p class="novena-intro">${nov.introduction}</p>
-            </section>
-            ${seasonal ? this._seasonalBannerHTML(nov, seasonal) : ''}
+            ${seasonal ? this._seasonalBannerHTML(nov, seasonal) : introHTML}
+            ${stepSection}
+            ${seasonal ? introHTML : ''}
             ${common ? `<section class="novena-block reveal"><h3>${seasonal ? 'Preparación y oración para todos los días' : 'Oraciones iniciales'}</h3>${common}</section>` : ''}
-            <section class="novena-block reveal">
+            ${seasonal ? '' : `<section class="novena-block reveal">
                 <h3>Los ${nov.days.length} días</h3>
                 <div class="novena-days">${days}</div>
-            </section>
+            </section>`}
             ${finals ? `<section class="novena-block reveal"><h3>Oraciones finales</h3>${finals}</section>` : ''}
             ${(nov.sources && nov.sources.length) ? `<p class="novena-sources">Fuentes: ${nov.sources.join(' · ')}</p>` : ''}
         </div>`;
