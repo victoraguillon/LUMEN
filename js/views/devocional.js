@@ -53,6 +53,8 @@ const DevocionalView = {
                     </div>
                 </article>
 
+                ${this._aguinaldoBanner(todayDate)}
+
                 <!-- 2-COL: SANTO + DEVOCION DEL MES -->
                 <div class="devocional-grid v-stagger">
                     <!-- SANTO DEL DÍA -->
@@ -187,6 +189,50 @@ const DevocionalView = {
                 </section>
             </div>
         `;
+    },
+
+    // Banner de temporada de la Novena de Aguinaldos: visible del 12 al 24 de
+    // diciembre (preparación del 12 al 15; Misas de Aguinaldo del 16 al 24).
+    _aguinaldoBanner: function(todayDate) {
+        const month = todayDate.getMonth() + 1;
+        const day = todayDate.getDate();
+        if (month !== 12 || day < 12 || day > 24) return '';
+        const titles = {
+            16: 'Te esperamos, Señor',
+            17: 'Dóciles a la sabiduría del Creador',
+            18: 'La venida de un nuevo Moisés y la creación de un nuevo pueblo',
+            19: 'Todos los pueblos alabarán al Señor',
+            20: 'Con la venida del Salvador no habrá dolor ni muerte',
+            21: 'La vida, luz de los hombres',
+            22: 'Sálvanos a todos y a cada uno',
+            23: 'Dios-con-nosotros, nuestra verdadera salvación',
+            24: 'Oh Virgen de las vírgenes'
+        };
+        let title, body, extra = '';
+        if (day < 16) {
+            title = 'Se acercan las Misas de Aguinaldo';
+            body = 'Del 16 al 24 de diciembre celebramos la Novena de Aguinaldos junto al pesebre. Prepárate para rezar cada amanecer con María y José, camino de Belén.';
+        } else {
+            const n = day - 15;
+            title = 'Día ' + n + ' de 9 · Misa de Aguinaldo';
+            body = 'Hoy meditamos: <strong>' + (titles[day] || '') + '</strong> (' + day + ' de diciembre). Lee la consideración del día, reza las oraciones de salida y comparte su imagen.';
+            if (typeof EvangelioView !== 'undefined' && EvangelioView.openDate) {
+                const iso = todayDate.getFullYear() + '-12-' + String(day).padStart(2, '0');
+                extra = `<button type="button" class="btn" onclick="EvangelioView.openDate('${iso}')">Lecturas de la Misa de hoy</button>`;
+            }
+        }
+        const openNovena = (typeof NovenasView !== 'undefined' && NovenasView.open)
+            ? `onclick="NovenasView.open('novena-aguinaldos')"`
+            : `onclick="LumenRouter.navigateTo('novenas')"`;
+        return `<section class="aguinaldo-banner reveal" aria-label="Novena de Aguinaldos">
+            <span class="aguinaldo-eyebrow">Misas de Aguinaldo · 16–24 de diciembre</span>
+            <h3>${title}</h3>
+            <p>${body}</p>
+            <div class="aguinaldo-banner-actions">
+                <button type="button" class="btn btn-primary" ${openNovena}>${day < 16 ? 'Preparar la novena' : 'Rezar el día de hoy'}</button>
+                ${extra}
+            </div>
+        </section>`;
     },
 
     _renderCalendarGrid: function(month, year, today) {

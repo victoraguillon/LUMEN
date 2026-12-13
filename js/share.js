@@ -553,6 +553,43 @@ const LumenShare = {
         }, 'santo-del-dia-' + this._dateSlug() + '.png', s.n + '\n\n' + s.b + '\n\n(lumenve.vercel.app)');
     },
 
+    aguinaldoDia: function(dayNum) {
+        const nov = (typeof NOVENAS_DATA !== 'undefined')
+            ? NOVENAS_DATA.find(function(n) { return n.id === 'novena-aguinaldos'; })
+            : null;
+        if (!nov) { LumenUI.showToast('Abre la Novena de Aguinaldos primero', 'error'); return; }
+        const d = nov.days.find(function(x) { return x.day === (+dayNum); }) || nov.days[(+dayNum) - 1];
+        if (!d) { LumenUI.showToast('No se encontró el día de la novena', 'error'); return; }
+        // Extracto para la imagen: primer párrafo de la reflexión (se salta la
+        // antífona de apertura cuando el día empieza con ella), recortado por
+        // palabras para que quepa legible sin perder el sentido.
+        const paras = this._paras(d.meditation || '');
+        let base = paras.find(function(p) { return p.indexOf('«') !== 0; }) || paras[0] || '';
+        let extract = String(base || '');
+        if (extract.length > 340) {
+            const slice = extract.slice(0, 340);
+            const sentenceEnd = Math.max(slice.lastIndexOf('. '), slice.lastIndexOf('! '), slice.lastIndexOf('? '));
+            if (sentenceEnd > 120) extract = slice.slice(0, sentenceEnd + 1).trim();
+            else extract = slice.trim().replace(/[,;:]+$/, '') + '…';
+        }
+        const year = new Date().getFullYear();
+        const dateLong = (d.dateLabel || '') ? (d.dateLabel + ' de ' + year) : this._todayLong();
+        const verse = d.verse || {};
+        this.share({
+            kind: 'Novena de Aguinaldos · Día ' + d.day + ' de ' + nov.days.length,
+            theme: 'aguinaldo',
+            title: d.title,
+            quote: verse.text || '',
+            cite: verse.cite || '',
+            subhead: 'Meditación del día',
+            paragraphs: extract ? [extract] : [],
+            footnote: 'Misas de Aguinaldo · 16–24 de diciembre',
+            date: dateLong,
+            shareTitle: 'Novena de Aguinaldos · Día ' + d.day + ': ' + d.title + ' (LUMEN)'
+        }, 'aguinaldo-dia-' + d.day + '-' + this._slug(d.title) + '.png',
+        'Novena de Aguinaldos · Día ' + d.day + ': ' + d.title + '\n\n“' + (verse.text || '') + '” (' + (verse.cite || '') + ')\n\n' + extract + '\n\n(lumenve.vercel.app)');
+    },
+
     blogArticle: function(id) {
         const self = this;
         if (typeof supabase === 'undefined' || !id) return;

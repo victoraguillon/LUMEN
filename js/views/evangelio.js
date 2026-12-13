@@ -14,6 +14,52 @@ const EvangelioView = {
     // así cualquier fecha se resuelve igual que la del día en curso.
     _viewDate: null,
 
+    // Deep link: /evangelio?date=AAAA-MM-DD muestra las lecturas de esa fecha
+    // (lo usan, entre otros, los días de la Novena de Aguinaldos).
+    route: function() {
+        const q = (this._viewDate && this._viewDate !== this._todayKey())
+            ? 'date=' + encodeURIComponent(this._viewDate)
+            : null;
+        return { parts: [], query: q };
+    },
+
+    _validDateKey: function(v) {
+        const s = String(v || '');
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return null;
+        const y = +s.slice(0, 4), m = +s.slice(5, 7), d = +s.slice(8, 10);
+        if (y < 2020 || y > 2030) return null;
+        const dt = new Date(y, m - 1, d);
+        if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) return null;
+        return s;
+    },
+
+    applyRoute: function(params, query) {
+        let v = null;
+        try { v = new URLSearchParams(query || '').get('date'); } catch (e) { v = null; }
+        const key = this._validDateKey(v);
+        const next = (key && key !== this._todayKey()) ? key : null;
+        if (next !== this._viewDate) {
+            this._viewDate = next;
+            this._data = null;
+            this._selectedOptionId = null;
+        }
+    },
+
+    // Abre el Evangelio en una fecha concreta (p. ej. el día de hoy de la
+    // Novena/Misas de Aguinaldo). Reutiliza el mismo render y la misma API.
+    openDate: function(dateStr) {
+        const key = this._validDateKey(dateStr);
+        this._data = null;
+        this._selectedOptionId = null;
+        this._viewDate = (key && key !== this._todayKey()) ? key : null;
+        if (typeof LumenRouter !== 'undefined' && LumenRouter.currentView === 'evangelio') {
+            this.load(this._viewDate);
+            if (LumenRouter._syncUrl) LumenRouter._syncUrl({});
+        } else {
+            LumenRouter.navigateTo('evangelio', true);
+        }
+    },
+
     render: function() {
         const todayKey = this._todayKey();
         const viewedKey = this._viewDate || todayKey;
@@ -130,11 +176,13 @@ const EvangelioView = {
         }
         this._data = null;
         this.load(v);
+        if (typeof LumenRouter !== 'undefined' && LumenRouter._syncUrl) LumenRouter._syncUrl({});
     },
 
     goToday: function() {
         this._data = null;
         this.load(null);
+        if (typeof LumenRouter !== 'undefined' && LumenRouter._syncUrl) LumenRouter._syncUrl({});
     },
 
     _todayKey: function() {

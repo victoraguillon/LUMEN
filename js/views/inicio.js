@@ -70,6 +70,16 @@ const InicioView = {
         const setTitle = { gozosos: 'Gozosos', dolorosos: 'Dolorosos', gloriosos: 'Gloriosos', luminosos: 'Luminosos' }[set];
         const planId = ['adviento', 'navidad', 'cuaresma', 'pascua'].indexOf(info.seasonId) > -1 ? info.seasonId : null;
         const planTitle = planId ? { adviento: 'Adviento', navidad: 'Navidad', cuaresma: 'Cuaresma', pascua: 'Pascua' }[planId] : 'Planes litúrgicos';
+        const _now = new Date();
+        const _aDay = _now.getDate();
+        const _inAguinaldo = _now.getMonth() === 11 && _aDay >= 12 && _aDay <= 24;
+        const _aNum = (_inAguinaldo && _aDay >= 16) ? (_aDay - 15) : 0;
+        const aguinaldoCard = _inAguinaldo ? `
+                <button class="today-card" type="button" onclick="NovenasView.open('novena-aguinaldos')" aria-label="Abrir la Novena de Aguinaldos">
+                    <span class="today-icon">${LumenIcons.novenas}</span>
+                    <span class="today-copy"><strong>Novena de Aguinaldos</strong><small>${_aNum ? 'Día ' + _aNum + ' de 9 · Misa de Aguinaldo de hoy' : 'Comienza el 16 de diciembre'}</small></span>
+                    <span class="today-arrow">→</span>
+                </button>` : '';
         const recent = (typeof LumenUI !== 'undefined' && LumenUI.recentHTML) ? LumenUI.recentHTML(3) : '';
         const streak = (typeof LumenUI !== 'undefined' && LumenUI.streakChipHTML) ? LumenUI.streakChipHTML() : '';
         const formacion = this._formacionSugerida();
@@ -93,6 +103,7 @@ const InicioView = {
                 <div class="today-actions">${streak}<span class="liturgical-badge ${info.cls}"><span class="lit-dot" style="background:${info.color}"></span>${info.label}</span></div>
             </div>
             <div class="today-grid">
+                ${aguinaldoCard}
                 <button class="today-card" type="button" onclick="LumenRouter.navigateTo('evangelio')">
                     <span class="today-icon">${LumenIcons.book}</span>
                     <span class="today-copy"><strong>Evangelio del día</strong><small>Palabra y reflexión</small></span>
