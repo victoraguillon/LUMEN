@@ -4824,19 +4824,36 @@ body.dark-theme .btn-share:hover { background: var(--gradiente-lumen); color: va
 .share-card.sc-th-reminder .sc-quote { text-align: center; font-size: calc(58px * var(--sc)); }
 .share-card.sc-th-reminder .sc-cite { text-align: center; font-size: calc(27px * var(--sc)); }
 .share-card.sc-th-reminder .sc-eyebrow { justify-content: center; }
-/* Santo del Día: arco lateral adaptativo */
+/* Santo del Día: arco flotante con texto continuo a su alrededor (v92, bocetos v5).
+   El arco flota a la derecha; el título y la biografía empiezan justo debajo
+   del título, fluyen junto al retrato y siguen a todo ancho debajo, sin
+   saltos ni huecos (el único blanco queda abajo, cuando el texto termina). */
+.sc-santo-wrap { overflow: hidden; margin-bottom: calc(14px * var(--sc)); position: relative; flex: 0 0 auto; }
 .sc-santo-top { display: flex; align-items: flex-start; margin-bottom: calc(14px * var(--sc)); }
 .sc-santo-txt { flex: 1 1 auto; min-width: 0; margin-right: calc(40px * var(--sc)); }
-.sc-arch {
-    flex: 0 0 calc(330px * var(--sc)); width: calc(330px * var(--sc)); height: calc(455px * var(--sc));
+.sc-th-santo .sc-arch {
+    float: right; width: calc(330px * var(--sc)); height: calc(455px * var(--sc));
+    margin: 0 0 calc(22px * var(--sc)) calc(36px * var(--sc));
     border-radius: calc(999px * var(--sc)) calc(999px * var(--sc)) calc(26px * var(--sc)) calc(26px * var(--sc));
     overflow: hidden; border: calc(8px * var(--sc)) solid var(--sc-mark);
     box-shadow: 0 calc(16px * var(--sc)) calc(40px * var(--sc)) var(--sc-glow);
 }
 .sc-arch img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.share-card.sc-fmt-post .sc-arch { flex-basis: calc(280px * var(--sc)); width: calc(280px * var(--sc)); height: calc(390px * var(--sc)); }
-.share-card.sc-fmt-cuadrado .sc-arch { flex-basis: calc(230px * var(--sc)); width: calc(230px * var(--sc)); height: calc(300px * var(--sc)); }
-.share-card.sc-fmt-cuadrado .sc-santo-txt { margin-right: calc(28px * var(--sc)); }
+.share-card.sc-fmt-post .sc-arch { width: calc(280px * var(--sc)); height: calc(390px * var(--sc)); }
+.share-card.sc-fmt-cuadrado .sc-arch { width: calc(230px * var(--sc)); height: calc(300px * var(--sc)); margin-left: calc(28px * var(--sc)); }
+/* Nombre adaptativo según su largo (aprovecha la columna junto al retrato) */
+.sc-th-santo .sc-title-xl { font-size: calc(88px * var(--sc)); line-height: 1.08; margin-bottom: calc(22px * var(--sc)); }
+.sc-th-santo .sc-title-lg { font-size: calc(72px * var(--sc)); line-height: 1.1; margin-bottom: calc(24px * var(--sc)); }
+.sc-th-santo .sc-title-md { font-size: calc(60px * var(--sc)); line-height: 1.12; margin-bottom: calc(26px * var(--sc)); }
+.sc-th-santo .sc-title-s1 { font-size: calc(66px * var(--sc)); line-height: 1.12; }
+.sc-th-santo .sc-title-s2 { font-size: calc(56px * var(--sc)); line-height: 1.14; }
+/* Biografía justificada y compacta: cabe siempre en una sola imagen.
+   Sin guionado: html2canvas no guiona, así el DOM mide lo mismo que captura. */
+.sc-th-santo .sc-body { text-align: justify; font-size: calc(29px * var(--sc)); line-height: 1.58; }
+.share-card.sc-fmt-post.sc-th-santo .sc-body { font-size: calc(27px * var(--sc)); line-height: 1.52; }
+.share-card.sc-fmt-cuadrado.sc-th-santo .sc-body { font-size: calc(26px * var(--sc)); line-height: 1.48; }
+.sc-th-santo .sc-body p { margin: 0 0 calc(18px * var(--sc)); }
+.sc-th-santo .sc-body p:last-child { margin-bottom: 0; }
 /* Franja ilustrada (Aguinaldos: pesebre · Alimento: Biblia) */
 .sc-banner {
     width: 100%; height: calc(330px * var(--sc)); object-fit: cover; object-position: center 32%;

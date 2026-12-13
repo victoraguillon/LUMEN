@@ -52,7 +52,8 @@
 // v88: moldes nuevos de imágenes compartibles por apartado (medallón, arco, pesebre, velo papel, sangre oscura) + retratos de santos/autores
 // v91: solemnidades/fiestas del Día con protagonismo (Inicio, Devocional, calendario, imagen compartida) + imágenes en assets/fiestas/
 // v90: retratos corregidos de santos y autores (también en v90)
-const CACHE = "lumen-cache-v91";
+// v92: Santo del Día en imagen compartida — texto continuo justificado junto al arco, nombre adaptativo y siempre una sola página
+const CACHE = "lumen-cache-v92";
 
 // Endpoint de eco: la API confirma el recibo (diagnóstico de entrega).
 const PUSH_ENDPOINT = "https://lumenve.vercel.app/api/send-push";

@@ -181,20 +181,48 @@ const LumenShare = {
         // · santo: arco lateral con el retrato/ilustración del santo.
         // · aguinaldo/devocional: franja ilustrada (pesebre / Biblia).
         let heroBlock = img + banner + kind + title + quote + cite;
+        const isSantoHero = hero && o.portrait && o.theme === 'santo';
         if (hero && o.portrait && o.theme === 'reminder') {
             heroBlock = '<div class="sc-medallion">' + portrait + '</div>' + kind + quote + cite;
-        } else if (hero && o.portrait && o.theme === 'santo') {
-            heroBlock = '<div class="sc-santo-top"><div class="sc-santo-txt">' + kind + title + cite + '</div>'
-                + '<div class="sc-arch">' + portrait + '</div></div>';
+        } else if (isSantoHero) {
+            // Santo del Día (v92, bocetos v5): el arco flota a la derecha y el
+            // texto —justo debajo del título— fluye continuo junto al retrato
+            // y sigue a todo ancho debajo, sin saltos ni huecos. El nombre se
+            // adapta según su largo para aprovechar la columna del retrato.
+            const tWords = String(o.title || '').split(/\s+/).filter(Boolean);
+            const tMax = tWords.reduce(function(m, w) { return Math.max(m, w.length); }, 0);
+            const tLen = String(o.title || '').trim().length;
+            const fmt = this._fmtKey || 'historia';
+            let tCls = 'sc-title', tStack = false;
+            if (fmt === 'historia') {
+                if (tWords.length && tWords.length <= 3 && tMax <= 5) { tCls += ' sc-title-xl'; tStack = true; }
+                else if (tWords.length <= 3 && tMax <= 7) { tCls += ' sc-title-lg'; tStack = true; }
+                else if (tWords.length <= 3 && tMax <= 9) { tCls += ' sc-title-md'; tStack = true; }
+            } else if (tLen && tLen <= 14) { tCls += ' sc-title-s1'; }
+            else if (tLen <= 24) { tCls += ' sc-title-s2'; }
+            const titleHtml = o.title
+                ? '<h1 class="' + tCls + '">' + (tStack ? tWords.map(esc).join('<br>') : esc(o.title)) + '</h1>'
+                : '';
+            heroBlock = '<div class="sc-santo-wrap"><div class="sc-arch">' + portrait + '</div>'
+                + kind + titleHtml + cite + '</div>';
         }
         // Devocional: el título «Reflexión» acompaña a los textos de la reflexión
         // (imagen con la reflexión, nunca suelto sobre el alimento). El resto de
         // temas conserva el subhead solo en la página héroe, como siempre.
         const showSub = (o.theme === 'devocional') ? (texts.length > 0) : hero;
         const subhead = showSub && o.subhead ? '<div class="sc-subhead">' + esc(o.subhead) + '</div>' : '';
-        const paras = texts.length
+        let paras = texts.length
             ? '<div class="sc-body">' + texts.map(function(p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div>'
             : '';
+        let subheadFinal = subhead;
+        if (isSantoHero && (paras || subheadFinal)) {
+            // El cuerpo va DENTRO del contenedor del arco flotante: así las
+            // primeras líneas quedan junto al retrato y el resto sigue a todo
+            // ancho, sin el salto en blanco bajo el título del molde anterior.
+            heroBlock = heroBlock.slice(0, -6) + subheadFinal + paras + '</div>';
+            paras = '';
+            subheadFinal = '';
+        }
         const pageLabel = total > 1 ? '<div class="sc-page">' + (page.num || 1) + ' / ' + total + '</div>' : '';
         const contChip = (total > 1 && (page.num || 1) < total) ? '<div class="sc-contchip">Continúa en la siguiente imagen \u2192</div>' : '';
         const foot = o.footnote ? '<span class="sc-footnote">' + esc(o.footnote) + '</span>' : '';
@@ -202,7 +230,7 @@ const LumenShare = {
             + '<div class="sc-topbar"></div>'
             + '<div class="sc-inner">'
             + '<header class="sc-head"><div class="sc-brand"><span class="sc-mark">' + (typeof LumenIcons !== 'undefined' && LumenIcons.cross ? LumenIcons.cross : '') + '</span>LUMEN</div>' + date + '</header>'
-            + pageLabel + heroBlock + subhead + paras + contChip
+            + pageLabel + heroBlock + subheadFinal + paras + contChip
             + '<div class="sc-spacer"></div>'
             + '<footer class="sc-foot"><span class="sc-rule"></span>'
             + '<div class="sc-foot-row"><strong>LUMEN</strong>' + foot + '<span>lumenve.vercel.app</span></div>'
@@ -337,6 +365,14 @@ const LumenShare = {
                 current = { hero: false, texts: [para] };
                 return;
             }
+            // Santo del Día / Solemnidad / Fiesta (v92): la biografía va SIEMPRE
+            // en la primera imagen, junto al retrato y en flujo continuo; si
+            // no cabe a tamaño completo, _applyFit la escala en vez de partirla
+            // y dejar una portada sin texto.
+            if (current.hero && !current.texts.length && o.theme === 'santo') {
+                addToCurrent([para]);
+                return;
+            }
             // El héroe no cabe junto al primer párrafo: se conserva como
             // primera página propia (título/retrato/franja) en vez de perderlo.
             if (current.hero && !current.texts.length) closeCurrent();
@@ -385,6 +421,16 @@ const LumenShare = {
                 s = Math.max(0.5, s * 0.94);
                 spill = PAGE_H - measure(s);
                 guard++;
+            }
+        }
+        // Santo (v92): html2canvas justificado puede romper alguna línea más
+        // que el DOM; se deja un colchón mínimo para que el texto nunca se
+        // corte ni pise el pie en la captura final.
+        if (card.classList.contains('sc-th-santo')) {
+            let guardSanto = 0;
+            while (PAGE_H - measure(s) < 56 && guardSanto < 5) {
+                s = Math.max(0.5, s * 0.96);
+                guardSanto++;
             }
         }
         card.style.setProperty('--sc', s.toFixed(3));
