@@ -117,7 +117,7 @@ const NovenasView = {
 
     _seasonalBannerHTML: function(nov, s) {
         if (!s) return '';
-        let eyebrow = 'Misas de Aguinaldo · Del 16 al 24 de diciembre';
+        let eyebrow = 'Misas de Aguinaldo';
         let title = '', body = '', actions = '';
         const goBtn = `<button type="button" class="btn" onclick="NovenasView.goToDay(${s.focusDay}, true)">${s.phase === 'active' ? 'Ir al día de hoy' : 'Empezar por el Día 1'}</button>`;
         if (s.phase === 'active') {
@@ -128,16 +128,16 @@ const NovenasView = {
                 ? LumenShare.buttonHTML('LumenShare.aguinaldoDia(' + s.todayDayNum + ')', 'Compartir imagen de hoy')
                 : '');
         } else if (s.phase === 'prep') {
-            title = 'Faltan ' + s.daysUntil + (s.daysUntil === 1 ? ' día' : ' días') + ' para la primera Misa de Aguinaldo';
-            body = 'El 16 de diciembre comienza la novena. Desde hoy puedes preparar el pesebre en familia, leer el Día 1 y disponer todo para recibir al Niño Jesús al amanecer.';
+            title = 'Falta poco para las Misas de Aguinaldo';
+            body = 'Desde hoy puedes preparar el pesebre en familia, leer el Día 1 y disponer todo para recibir al Niño Jesús al amanecer.';
             actions = goBtn;
         } else if (s.phase === 'done') {
-            title = 'La Novena de Aguinaldos concluyó el 24 de diciembre';
+            title = 'La Novena de Aguinaldos ya concluyó';
             body = 'Puedes seguir rezándola en familia durante la Navidad para contemplar, día a día, el camino de María y José a Belén.';
             actions = goBtn;
         } else {
             title = 'Camino a las Misas de Aguinaldo';
-            body = 'Esta novena se reza del 16 al 24 de diciembre' + (s.daysUntil ? ', dentro de ' + s.daysUntil + (s.daysUntil === 1 ? ' día' : ' días') : '') + '. Puedes leerla desde ya para prepararte junto al pesebre.';
+            body = 'Puedes leerla desde ya para prepararte, junto al pesebre, camino a las Misas de Aguinaldo.';
             actions = goBtn;
         }
         return `<section class="aguinaldo-banner reveal" aria-label="Novena de Aguinaldos">
@@ -538,7 +538,8 @@ const NovenasView = {
         // navegación va la barra fija de acciones del día (imagen y lecturas),
         // fuera del paso para que persista al cambiar de reflexión. Arriba
         // va el selector de días: solo se abre un día si completaste el
-        // anterior. La preparación (oraciones comunes) queda debajo.
+        // anterior. Debajo del recorrido solo quedan el comentario breve
+        // de las Misas y las fuentes.
         const stepSection = seasonal ? `<section class="novena-block reveal" aria-label="Recorrido paso a paso de la Novena de Aguinaldos">
                 <div class="rosario-stage">
                     <div id="aguinaldo-day-nav" class="aguinaldo-day-nav" role="group" aria-label="Selecciona el día de la novena">${this._aguinaldoDayNavHTML(nov)}</div>
@@ -564,12 +565,12 @@ const NovenasView = {
             ${seasonal ? this._seasonalBannerHTML(nov, seasonal) : introHTML}
             ${stepSection}
             ${seasonal ? introHTML : ''}
-            ${common ? `<section class="novena-block reveal"><h3>${seasonal ? 'Preparación y oración para todos los días' : 'Oraciones iniciales'}</h3>${common}</section>` : ''}
+            ${seasonal || !common ? '' : `<section class="novena-block reveal"><h3>Oraciones iniciales</h3>${common}</section>`}
             ${seasonal ? '' : `<section class="novena-block reveal">
                 <h3>Los ${nov.days.length} días</h3>
                 <div class="novena-days">${days}</div>
             </section>`}
-            ${finals ? `<section class="novena-block reveal"><h3>Oraciones finales</h3>${finals}</section>` : ''}
+            ${seasonal || !finals ? '' : `<section class="novena-block reveal"><h3>Oraciones finales</h3>${finals}</section>`}
             ${(nov.sources && nov.sources.length) ? `<p class="novena-sources">Fuentes: ${nov.sources.join(' · ')}</p>` : ''}
         </div>`;
     },

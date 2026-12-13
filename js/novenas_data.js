@@ -1220,8 +1220,8 @@ const NOVENAS_DATA = [
  "id": "novena-aguinaldos",
  "title": "Novena de Aguinaldos",
  "category": "navidad",
- "description": "Las nueve Misas de Aguinaldo, del 16 al 24 de diciembre: oración, gozos y reflexión para preparar el nacimiento de Jesús.",
- "introduction": "En Venezuela, del 16 al 24 de diciembre, las parroquias celebran las Misas de Aguinaldo, preparación del pueblo para recibir al Niño Jesús. Esta novena, inspirada en el subsidio de la Conferencia Episcopal Venezolana, recorre nueve días junto a María y José camino de Belén: el primero contempla una oración de la antigua liturgia hispánica y, del 17 al 23, las antífonas de la «O» que la Iglesia canta en las Ferias Privilegiadas de Adviento; el día 24 pone la mirada en la Virgen, Madre del Redentor. En familia, junto al pesebre, lee la consideración de cada día y reza luego las oraciones de salida.",
+ "description": "Las nueve Misas de Aguinaldo: oración, gozos y reflexión para preparar el nacimiento de Jesús.",
+ "introduction": "En Venezuela, las parroquias celebran las Misas de Aguinaldo, preparación del pueblo para recibir al Niño Jesús. Esta novena, inspirada en el subsidio de la Conferencia Episcopal Venezolana, recorre nueve días junto a María y José camino de Belén: el primero contempla una oración de la antigua liturgia hispánica y, del 17 al 23, las antífonas de la «O» que la Iglesia canta en las Ferias Privilegiadas de Adviento; el día 24 pone la mirada en la Virgen, Madre del Redentor. En familia, junto al pesebre, lee la consideración de cada día y reza luego las oraciones de salida.",
  "commonPrayers": [
   {
    "title": "Cómo celebramos en familia",

@@ -211,7 +211,7 @@ const DevocionalView = {
         let title, body, extra = '';
         if (day < 16) {
             title = 'Se acercan las Misas de Aguinaldo';
-            body = 'Del 16 al 24 de diciembre celebramos la Novena de Aguinaldos junto al pesebre. Prepárate para rezar cada amanecer con María y José, camino de Belén.';
+            body = 'Celebramos la Novena de Aguinaldos junto al pesebre. Prepárate para rezar cada amanecer con María y José, camino de Belén.';
         } else {
             const n = day - 15;
             title = 'Día ' + n + ' de 9 · Misa de Aguinaldo';
@@ -225,7 +225,7 @@ const DevocionalView = {
             ? `onclick="NovenasView.open('novena-aguinaldos')"`
             : `onclick="LumenRouter.navigateTo('novenas')"`;
         return `<section class="aguinaldo-banner reveal" aria-label="Novena de Aguinaldos">
-            <span class="aguinaldo-eyebrow">Misas de Aguinaldo · 16–24 de diciembre</span>
+            <span class="aguinaldo-eyebrow">Misas de Aguinaldo</span>
             <h3>${title}</h3>
             <p>${body}</p>
             <div class="aguinaldo-banner-actions">

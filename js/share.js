@@ -631,7 +631,7 @@ const LumenShare = {
             cite: verse.cite || '',
             subhead: 'Meditación del día',
             paragraphs: extract ? [extract] : [],
-            footnote: 'Misas de Aguinaldo · 16–24 de diciembre',
+            footnote: 'Misas de Aguinaldo',
             date: dateLong,
             shareTitle: 'Novena de Aguinaldos · Día ' + d.day + ': ' + d.title + ' (LUMEN)'
         }, 'aguinaldo-dia-' + d.day + '-' + this._slug(d.title) + '.png',
