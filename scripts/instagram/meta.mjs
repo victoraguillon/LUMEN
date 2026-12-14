@@ -1,0 +1,121 @@
+// scripts/instagram/meta.mjs
+// Cliente mínimo de la Instagram Graph API (vía oficial de Meta, sin
+// contraseñas): verificación de la cuenta/token y publicación de historias.
+// REELS y carruseles quedan en la Fase 2/3 reutilizando createContainer(),
+// waitContainerReady() y publishContainer() de este mismo módulo.
+
+export class MetaError extends Error {
+  constructor(message, payload) {
+    super(message);
+    this.payload = payload;
+  }
+}
+
+export class InstagramMeta {
+  constructor({ userId, token, version, fetchImpl } = {}) {
+    this.userId = userId;
+    this.token = token;
+    this.version = version || process.env.GRAPH_API_VERSION || "v21.0";
+    this.fetch = fetchImpl || fetch;
+    if (!this.userId || !this.token) {
+      throw new MetaError("Faltan credenciales: IG_USER_ID e INSTAGRAM_ACCESS_TOKEN (GitHub Secrets).");
+    }
+  }
+
+  async graph(path, { method = "GET", params = {} } = {}) {
+    const url = new URL(`https://graph.facebook.com/${this.version}/${path}`);
+    for (const [k, v] of Object.entries(params)) {
+      if (v !== undefined && v !== null) url.searchParams.set(k, String(v));
+    }
+    url.searchParams.set("access_token", this.token);
+    let res;
+    try {
+      res = method === "GET"
+        ? await this.fetch(url)
+        : await this.fetch(url, { method, headers: { "Content-Type": "application/x-www-form-urlencoded" } });
+    } catch (err) {
+      throw new MetaError(`Sin conexión con graph.facebook.com (${path}): ${err.message}`);
+    }
+    const text = await res.text();
+    let data = {};
+    try { data = JSON.parse(text); } catch { data = { raw: text.slice(0, 300) }; }
+    if (!res.ok || data.error) {
+      const e = data.error || {};
+      throw new MetaError(
+        `Graph API ${method} ${path} → HTTP ${res.status}` +
+          (e.message ? `: ${e.message} (código ${e.code || "?"})` : ` → ${text.slice(0, 300)}`),
+        data
+      );
+    }
+    return data;
+  }
+
+  // Fase 0: confirma que el ID es la cuenta de Instagram vinculada y que el
+  // token sirve. Devuelve usuario/tipo sin exponer jamás el token.
+  async verify() {
+    const [ig, me] = await Promise.all([
+      this.graph(`${this.userId}`, {
+        params: { fields: "id,username,name,account_type,media_count" },
+      }),
+      this.graph("me", { params: { fields: "id,name" } }).catch((e) => ({ error: e.message })),
+    ]);
+    return { ig, me };
+  }
+
+  async createContainer(params) {
+    const data = await this.graph(`${this.userId}/media`, { method: "POST", params });
+    if (!data.id) throw new MetaError("La API no devolvió el ID del contenedor", data);
+    return data.id;
+  }
+
+  // REELS/carrueles: hay que esperar el procesamiento antes de publicar.
+  async waitContainerReady(containerId, { timeoutMs = 10 * 60 * 1000, pollMs = 15000 } = {}) {
+    const deadline = Date.now() + timeoutMs;
+    for (;;) {
+      const data = await this.graph(`${containerId}`, {
+        params: { fields: "id,status_code,status" },
+      });
+      if (data.status_code === "FINISHED") return data;
+      if (data.status_code === "ERROR") {
+        throw new MetaError(`Meta no pudo procesar el contenedor ${containerId}: ${data.status || "ERROR"}`, data);
+      }
+      if (Date.now() > deadline) {
+        throw new MetaError(`Tiempo agotado esperando el contenedor ${containerId} (estado: ${data.status_code || "?"})`);
+      }
+      await new Promise((r) => setTimeout(r, pollMs));
+    }
+  }
+
+  async publishContainer(containerId) {
+    const data = await this.graph(`${this.userId}/media_publish`, {
+      method: "POST",
+      params: { creation_id: containerId },
+    });
+    if (!data.id) throw new MetaError("La API no devolvió el ID de la publicación", data);
+    return data.id;
+  }
+
+  // Historia (Fase 1). Las historias no llevan caption en la API.
+  async publishStory(imageUrl, { preview = false } = {}) {
+    const containerId = await this.createContainer({
+      image_url: imageUrl,
+      media_type: "STORIES",
+    });
+    if (preview) return { containerId, mediaId: null, preview: true };
+    const mediaId = await this.publishContainer(containerId);
+    return { containerId, mediaId, preview: false };
+  }
+}
+
+export function credentialsFromEnv(env = process.env) {
+  return {
+    userId:
+      env.IG_USER_ID || env.INSTAGRAM_USER_ID || env.IG_ID || env.META_IG_USER_ID || "",
+    token:
+      env.INSTAGRAM_ACCESS_TOKEN ||
+      env.IG_ACCESS_TOKEN ||
+      env.META_ACCESS_TOKEN ||
+      env.LUMEN_IG_TOKEN ||
+      "",
+  };
+}

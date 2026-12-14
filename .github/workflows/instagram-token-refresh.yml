@@ -1,0 +1,33 @@
+name: LUMEN Instagram Token Check
+
+# Semanal (domingo 07:00 America/Caracas = 11:00 UTC): verifica que el token de
+# larga duración sigue vivo. Si caduca, el job falla y GitHub avisa por correo:
+# toca regenerar/extender el token y actualizar INSTAGRAM_ACCESS_TOKEN.
+# (Guardar el token renovado como secreto desde Actions exigiría un PAT extra;
+# queda fuera de la Fase 1 a propósito. Ver docs/instagram.md.)
+
+on:
+  schedule:
+    - cron: '0 11 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      IG_USER_ID: ${{ secrets.IG_USER_ID || secrets.INSTAGRAM_USER_ID || secrets.IG_ID || secrets.META_IG_USER_ID }}
+      INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN || secrets.IG_ACCESS_TOKEN || secrets.META_ACCESS_TOKEN || secrets.LUMEN_IG_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - name: Instalar dependencias
+        run: npm ci
+      - name: Verificar token e identidad de la cuenta
+        run: node scripts/instagram-publish.mjs --verify

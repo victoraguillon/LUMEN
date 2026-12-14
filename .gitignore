@@ -66,5 +66,10 @@ playwright/.cache/
 # dataconnect generated files
 .dataconnect
 
+# Instagram automation (generación local y worktree temporal de la rama ig-media)
+dist/instagram/
+.ig-media-work/
+.ig-media-work-*/
+
 .vercel
 .env*

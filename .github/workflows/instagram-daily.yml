@@ -1,0 +1,88 @@
+name: LUMEN Instagram Stories
+
+# Fase 1: historias diarias (Santo/Solemnidad + Alimento [+ Aguinaldo 15–24 dic]).
+# 06:00 America/Caracas = 10:00 UTC. Las imágenes se alojan en la rama pública
+# `ig-media` del repo (raw.githubusercontent.com) para que Meta las descargue.
+# Secretos: IG_USER_ID + INSTAGRAM_ACCESS_TOKEN (nunca la contraseña).
+# Opcional: SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY + bucket (si existen, se usan).
+
+on:
+  schedule:
+    - cron: '0 10 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Solo generar imágenes, sin subir ni publicar'
+        type: boolean
+        default: true
+        required: false
+      preview:
+        description: 'Subir imágenes y crear contenedor, sin publicar'
+        type: boolean
+        default: false
+        required: false
+      date_override:
+        description: 'Fecha YYYY-MM-DD (Caracas); vacío = hoy'
+        type: string
+        default: ''
+        required: false
+      type:
+        description: 'Tipo de historia'
+        type: choice
+        options: [all, santo, alimento, aguinaldo]
+        default: all
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram-daily
+  cancel-in-progress: false
+
+jobs:
+  stories:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      IG_USER_ID: ${{ secrets.IG_USER_ID || secrets.INSTAGRAM_USER_ID || secrets.IG_ID || secrets.META_IG_USER_ID }}
+      INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN || secrets.IG_ACCESS_TOKEN || secrets.META_ACCESS_TOKEN || secrets.LUMEN_IG_TOKEN }}
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      SUPABASE_STORAGE_BUCKET: ${{ vars.SUPABASE_STORAGE_BUCKET || 'ig-publish' }}
+      IG_MEDIA_MODE: ${{ vars.IG_MEDIA_MODE || '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - name: Instalar dependencias
+        run: npm ci
+      - name: Instalar Chromium (Playwright)
+        run: npx playwright install --with-deps chromium
+      - name: Generar y publicar historias del día
+        run: |
+          set -euo pipefail
+          args=(node scripts/instagram-publish.mjs)
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then
+            args+=(--dry-run)
+          elif [ "${{ inputs.preview }}" = "true" ]; then
+            args+=(--preview)
+          fi
+          if [ -n "${{ inputs.date_override }}" ]; then
+            args+=("--date=${{ inputs.date_override }}")
+          fi
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            args+=("--type=${{ inputs.type }}")
+          fi
+          echo "Comando: ${args[*]}"
+          "${args[@]}"
+      - name: Subir imágenes generadas (artefacto)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: instagram-media
+          path: dist/instagram/
+          if-no-files-found: ignore
+          retention-days: 14
