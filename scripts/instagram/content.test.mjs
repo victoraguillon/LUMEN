@@ -1,6 +1,14 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { aguinaldoDayFor, planForDate, storageRelPath, veParts } from "./content.mjs";
+import {
+  aguinaldoDayFor,
+  isSunday,
+  planForDate,
+  reelRelPath,
+  storageRelPath,
+  veParts,
+  VENERADOS_MMDD,
+} from "./content.mjs";
 
 test("veParts con override respeta la fecha natural y el mediodía Caracas", () => {
   const p = veParts("2026-12-25");
@@ -41,6 +49,19 @@ test("plan forzado por tipo y error fuera de temporada", () => {
   ]);
   assert.throws(() => planForDate(veParts("2026-06-16"), "aguinaldo"), /15 al 24 de diciembre/);
   assert.throws(() => planForDate(veParts("2026-06-16"), "otro"), /Tipo inválido/);
+});
+
+test("weekday/dayOfYear y domingo en hora de Caracas", () => {
+  assert.equal(veParts("2026-12-20").weekday, 0); // domingo
+  assert.equal(isSunday(veParts("2026-12-20")), true);
+  assert.equal(veParts("2026-12-21").weekday, 1);
+  assert.equal(veParts("2026-12-25").dayOfYear, 359);
+  assert.equal(veParts("2024-12-31").dayOfYear, 366); // bisiesto
+});
+
+test("venerados y ruta de reel", () => {
+  assert.equal(VENERADOS_MMDD["09-11"], "Nuestra Señora de Coromoto");
+  assert.equal(reelRelPath(veParts("2026-09-11"), "santo"), "ig/2026/09/11/santo-reel.mp4");
 });
 
 test("storageRelPath por subtipo y página", () => {

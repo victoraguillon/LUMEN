@@ -1,0 +1,120 @@
+name: LUMEN Instagram Reels
+
+# Fase 2: reels diarios con voz en español + subtítulos + outro LUMEN.
+# Horarios America/Caracas (= UTC-4):
+#   - Formación:            12:30 VE = 16:30 UTC (todos los días, menos domingo)
+#   - Tarde (solemnidad > santo muy venerado): 19:00 VE = 23:00 UTC
+#   - Evangelio dominical:  07:00 VE = 11:00 UTC (solo domingos)
+# El MP4 se aloja en la rama pública `ig-media` (raw.githubusercontent.com)
+# para que Meta lo descargue. Secretos: IG_USER_ID + INSTAGRAM_ACCESS_TOKEN.
+#
+# MODO PREVIEW INICIAL: las corridas programadas crean el contenedor y lo
+# dejan listo SIN publicar (semana de aprobación de muestras). Para pasar a
+# publicación automática real: Settings → Secrets and variables → Actions →
+# Variables → IG_REEL_SCHEDULE_PREVIEW = false. El disparo manual sin
+# preview también publica (con dry_run=false y preview=false).
+
+on:
+  schedule:
+    - cron: '30 16 * * *' # Formación 12:30 VE
+    - cron: '0 23 * * *'  # Tarde 19:00 VE
+    - cron: '0 11 * * 0'  # Evangelio domingo 07:00 VE
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Solo generar el reel localmente, sin subir ni publicar'
+        type: boolean
+        default: true
+        required: false
+      preview:
+        description: 'Subir el MP4 y crear el contenedor, sin publicar'
+        type: boolean
+        default: false
+        required: false
+      date_override:
+        description: 'Fecha YYYY-MM-DD (Caracas); vacío = hoy'
+        type: string
+        default: ''
+        required: false
+      type:
+        description: 'Tipo de reel'
+        type: choice
+        options: [reel-formacion, reel-evening, reel-solemnidad, reel-santo, reel-domingo]
+        default: reel-formacion
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram-reels
+  cancel-in-progress: false
+
+jobs:
+  reels:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      IG_USER_ID: ${{ secrets.IG_USER_ID || secrets.INSTAGRAM_USER_ID || secrets.IG_ID || secrets.META_IG_USER_ID }}
+      INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN || secrets.IG_ACCESS_TOKEN || secrets.META_ACCESS_TOKEN || secrets.LUMEN_IG_TOKEN }}
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      SUPABASE_STORAGE_BUCKET: ${{ vars.SUPABASE_STORAGE_BUCKET || 'ig-publish' }}
+      IG_MEDIA_MODE: ${{ vars.IG_MEDIA_MODE || '' }}
+      PYTHON: python3
+      REEL_SCHEDULE_PREVIEW: ${{ vars.IG_REEL_SCHEDULE_PREVIEW || 'true' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - name: Instalar dependencias
+        run: npm ci
+      - name: Instalar Chromium (Playwright), ffmpeg y fuente
+        run: |
+          npx playwright install --with-deps chromium
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - name: Instalar voz neuronal (edge-tts)
+        run: python3 -m pip install --user edge-tts
+      - name: Generar y publicar el reel
+        run: |
+          set -euo pipefail
+          kind=""
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            kind="${{ inputs.type }}"
+          elif [ "${{ github.event.schedule }}" = "30 16 * * *" ]; then
+            kind="reel-formacion"
+          elif [ "${{ github.event.schedule }}" = "0 23 * * *" ]; then
+            kind="reel-evening"
+          elif [ "${{ github.event.schedule }}" = "0 11 * * 0" ]; then
+            kind="reel-domingo"
+          fi
+          if [ -z "$kind" ]; then
+            echo "Horario no reconocido: ${{ github.event.schedule }}" >&2
+            exit 1
+          fi
+          args=(node scripts/instagram-publish.mjs "--type=$kind")
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            if [ "${{ inputs.dry_run }}" = "true" ]; then
+              args+=(--dry-run)
+            elif [ "${{ inputs.preview }}" = "true" ]; then
+              args+=(--preview)
+            fi
+          elif [ "$REEL_SCHEDULE_PREVIEW" = "true" ]; then
+            args+=(--preview)
+          fi
+          if [ -n "${{ inputs.date_override }}" ]; then
+            args+=("--date=${{ inputs.date_override }}")
+          fi
+          echo "Comando: ${args[*]}"
+          "${args[@]}"
+      - name: Subir reel generado (artefacto)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: instagram-reels
+          path: dist/instagram/
+          if-no-files-found: ignore
+          retention-days: 14

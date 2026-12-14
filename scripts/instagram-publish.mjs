@@ -7,6 +7,11 @@
  *   node scripts/instagram-publish.mjs                          Publica las historias del día (santo + alimento [+ aguinaldo 15–24 dic])
  *   node scripts/instagram-publish.mjs --date=2026-12-25        Otro día (mediodía Caracas)
  *   node scripts/instagram-publish.mjs --type=aguinaldo         Un solo tipo: santo | alimento | aguinaldo | all
+ *   node scripts/instagram-publish.mjs --type=reel-formacion     Reel diario de Formación (~12:30 VE)
+ *   node scripts/instagram-publish.mjs --type=reel-evening       Reel de tarde: solemnidad > santo muy venerado
+ *   node scripts/instagram-publish.mjs --type=reel-solemnidad    Reel de la solemnidad/fiesta del día
+ *   node scripts/instagram-publish.mjs --type=reel-santo         Reel biográfico del santo del día
+ *   node scripts/instagram-publish.mjs --type=reel-domingo       Reel dominical del Evangelio (solo domingos)
  *   node scripts/instagram-publish.mjs --preview                Sube y crea el contenedor, pero NO publica
  *
  * Secretos (GitHub Actions → Settings → Secrets and variables → Actions).
@@ -23,8 +28,9 @@ import "dotenv/config";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { planForDate, storageRelPath, veParts } from "./instagram/content.mjs";
+import { planForDate, reelRelPath, storageRelPath, veParts } from "./instagram/content.mjs";
 import { generateStories } from "./instagram/generate.mjs";
+import { buildReel } from "./instagram/reels.mjs";
 import { createStorage, resolveStorageMode } from "./instagram/storage.mjs";
 import { credentialsFromEnv, InstagramMeta, MetaError } from "./instagram/meta.mjs";
 
@@ -73,6 +79,109 @@ async function runVerify() {
   return ig;
 }
 
+const REEL_KINDS = ["reel-formacion", "reel-evening", "reel-solemnidad", "reel-santo", "reel-domingo"];
+
+async function runReel({ args, parts, dryRun, preview, hasSecrets, isCI }) {
+  const kind = args.kv.type;
+  const outDir = path.resolve(REPO_ROOT, args.kv.out || path.join("dist", "instagram", `${parts.iso}-${kind}`));
+  await mkdir(outDir, { recursive: true });
+  const port = Number(args.kv.port || process.env.IG_LOCAL_PORT || 3217 + (process.pid % 40));
+  log(`📅 Fecha objetivo (Caracas): ${parts.iso} — ${parts.dateLong}`);
+  log(`🎬 Reel: ${kind}`);
+  let built;
+  try {
+    built = await buildReel({ repoRoot: REPO_ROOT, parts, kind, outDir, port, logger: log });
+  } catch (err) {
+    await summary(`## Instagram · ERROR reel ${kind} ${parts.iso}\n\n\`${String(err && err.message ? err.message : err).replace(/`/g, "'")}\``);
+    throw err;
+  }
+
+  if (built.noop) {
+    await writeFile(path.join(outDir, "manifest.json"), JSON.stringify({ date: parts.iso, kind, noop: true, reason: built.reason }, null, 2));
+    log(`ℹ️  Sin reel: ${built.reason}`);
+    await summary(`## Instagram · reel omitido ${parts.iso}\n\n${built.reason}`);
+    return;
+  }
+
+  const { content, file } = built;
+  const manifest = {
+    date: parts.iso,
+    dateLong: parts.dateLong,
+    kind,
+    mode: dryRun ? "dry-run" : preview ? "preview" : hasSecrets ? "publish" : "dry-run (sin secretos)",
+    resolvedKind: content.resolvedKind,
+    subtype: content.subtype,
+    title: content.title,
+    kindLabel: content.kindLabel,
+    detail: content.detail || "",
+    wordCount: content.wordCount,
+    voiceSec: built.voiceSec,
+    totalSec: built.totalSec,
+    background: built.background ? built.background.relName : null,
+    file: file.relName,
+    bytes: file.bytes,
+    caption: content.caption,
+    script: content.script,
+  };
+  await writeFile(path.join(outDir, "manifest.json"), JSON.stringify(manifest, null, 2));
+
+  if (dryRun || !hasSecrets) {
+    log(`\n🧪 Dry-run: reel en ${outDir} (${file.relName}, ${(file.bytes / 1024).toFixed(0)} KB). No se subió ni publicó nada.`);
+    await summary(
+      `## Instagram · reel dry-run ${parts.iso}\n\n` +
+        `- **${content.kindLabel}: ${content.title}**\n- Archivo: \`${file.relName}\` (${(file.bytes / 1024).toFixed(0)} KB, voz ${built.voiceSec.toFixed(1)}s, total ${built.totalSec ? built.totalSec.toFixed(1) : "?"}s)\n\n` +
+        (preview && !hasSecrets ? "Preview solicitado pero sin secretos: quedó como dry-run local.\n" : "Sin secretos o con `--dry-run`: no se publicó nada.")
+    );
+    return;
+  }
+
+  const storageMode = resolveStorageMode(true);
+  log(`🚀 Modo almacenamiento: ${storageMode}`);
+  const storage = await createStorage({ repoRoot: REPO_ROOT, parts, mode: storageMode, logger: log });
+  try {
+    const client = metaClient();
+    const verified = await client.verify();
+    log(`✅ Cuenta verificada: @${verified.ig.username || "?"} (${verified.ig.account_type || "?"})`);
+    const relPath = reelRelPath(parts, content.subtype);
+    const ledger = await storage.readLedger();
+    if (ledger[relPath] && ledger[relPath].status === "published") {
+      log("✅ Este reel ya está publicado hoy según el ledger; se omite (anti-duplicados).");
+      await summary(`## Instagram · reel ${parts.iso}\n\nYa publicado hoy (ledger). Sin duplicados.`);
+      return;
+    }
+    const urls = await storage.upload([{ entry: { absPath: file.absPath }, relPath }]);
+    const url = urls.get(relPath);
+    if (!url) throw new Error(`El almacenamiento no devolvió URL pública para ${relPath}`);
+    const res = await client.publishReel(url, { caption: content.caption, preview });
+    const rec = {
+      relPath,
+      url,
+      kind,
+      type: content.resolvedKind,
+      subtype: content.subtype,
+      title: content.title,
+      status: preview ? "preview" : "published",
+      containerId: res.containerId,
+      mediaId: res.mediaId,
+      preview: res.preview,
+    };
+    await writeFile(path.join(outDir, "publish-results.json"), JSON.stringify({ date: parts.iso, results: [rec] }, null, 2));
+    await storage.finalize([{ relPath, status: rec.status, containerId: rec.containerId, mediaId: rec.mediaId }]);
+    await summary(
+      `## Instagram · reel ${preview ? "preview" : "publicado"} ${parts.iso}\n\n` +
+        `- ${preview ? "🧪" : "✅"} **${content.kindLabel}: ${content.title}** — ${url}${rec.mediaId ? `\n  media \`${rec.mediaId}\`` : `\n  contenedor \`${rec.containerId}\` (sin publicar)`}`
+    );
+    log(`\n🎉 Reel ${preview ? "en preview (sin publicar)" : "publicado"}: ${content.kindLabel} — ${content.title}`);
+  } catch (err) {
+    if (err instanceof MetaError) console.error(`❌ ${err.message}`);
+    else console.error(`❌ Error: ${err && err.message ? err.message : err}`);
+    await summary(`## Instagram · ERROR reel ${parts.iso}\n\n\`${String(err && err.message ? err.message : err).replace(/`/g, "'")}\``);
+    throw err;
+  } finally {
+    await storage.cleanup().catch(() => {});
+  }
+}
+
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   const isCI = Boolean(process.env.GITHUB_ACTIONS || process.env.CI);
@@ -105,6 +214,10 @@ async function main() {
   }
 
   const parts = veParts(args.kv.date || process.env.IG_DATE || undefined);
+  if (REEL_KINDS.includes(args.kv.type)) {
+    await runReel({ args, parts, dryRun, preview, hasSecrets, isCI });
+    return;
+  }
   const items = planForDate(parts, args.kv.type || "all");
   const outDir = path.resolve(REPO_ROOT, args.kv.out || path.join("dist", "instagram", parts.iso));
   await mkdir(outDir, { recursive: true });

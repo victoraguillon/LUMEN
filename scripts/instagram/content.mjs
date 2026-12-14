@@ -39,12 +39,16 @@ export function veParts(overrideISO) {
     month: "long",
     year: "numeric",
   }).format(new Date(noonUtcISO));
+  const ref = new Date(noonUtcISO);
   return {
     iso,
     year,
     month,
     day,
     dayOfMonth: day,
+    // 16:00Z = mediodía en Caracas: el día UTC coincide con el natural VE.
+    weekday: ref.getUTCDay(), // 0 = domingo
+    dayOfYear: Math.floor((Date.UTC(year, month - 1, day) - Date.UTC(year, 0, 0)) / 86400000),
     key: `${pad2(month)}-${pad2(day)}`,
     noonUtcISO,
     dateLong: dateLong.charAt(0).toUpperCase() + dateLong.slice(1),
@@ -96,4 +100,27 @@ export function storageRelPath(parts, subtype, pageIdx, pageTotal) {
 
 export function ledgerRelPath(parts) {
   return `ig-log/${parts.iso}.json`;
+}
+
+// Santos «muy venerados» con reel propio en la tarde (Fase 2). Las
+// solemnidades tienen su propio reel y mandan sobre esta lista. Editar aquí.
+export const VENERADOS_MMDD = {
+  "01-14": "Divina Pastora",
+  "03-19": "San José",
+  "07-11": "San Benito",
+  "09-08": "Virgen del Valle",
+  "09-11": "Nuestra Señora de Coromoto",
+  "10-04": "San Francisco de Asís",
+  "11-18": "Virgen de Chiquinquirá",
+  "12-12": "Nuestra Señora de Guadalupe",
+  "12-13": "Santa Lucía",
+};
+
+export function isSunday(parts) {
+  return parts.weekday === 0;
+}
+
+// Ruta del MP4 dentro del almacenamiento público (ledger comparte fecha).
+export function reelRelPath(parts, subtype) {
+  return `ig/${parts.year}/${pad2(parts.month)}/${pad2(parts.day)}/${subtype}-reel.mp4`;
 }

@@ -22,7 +22,7 @@ async function ping(url, timeoutMs = 2500) {
   }
 }
 
-async function startServer(repoRoot, port, logger) {
+export async function startServer(repoRoot, port, logger) {
   const base = `http://127.0.0.1:${port}`;
   if (await ping(`${base}/`)) {
     logger(`Servidor local ya responde en ${base}; se reutiliza`);
@@ -48,7 +48,7 @@ async function startServer(repoRoot, port, logger) {
 // globales de la app (LumenShare, SANTORAL, DEVOCIONAL_DATA, NOVENAS_DATA,
 // resolverCelebracionDia). Espeja las opts de js/share.js a propósito para
 // poder generar cualquier fecha (no solo «hoy» del navegador).
-async function buildAndRender(payload) {
+export async function buildAndRender(payload) {
   const LS = typeof LumenShare !== "undefined" ? LumenShare : window.LumenShare;
   LS.setFormat("historia");
   try { localStorage.setItem("lumen_share_fmt", "historia"); } catch (e) {}
@@ -125,6 +125,39 @@ async function buildAndRender(payload) {
       paragraphs: [p.reflection],
       date: dateLong,
       shareTitle: "Alimento de Hoy (LUMEN)",
+    };
+  } else if (payload.kind === "formacion") {
+    // Fondo de reel de Formación: misma tarjeta que formacionSection (Fase 2).
+    if (typeof LumenAssets !== "undefined") await LumenAssets.ensure("formacion");
+    const f = payload.formacion || {};
+    const data = typeof FORMACION_DATA !== "undefined" ? FORMACION_DATA : null;
+    const mod = data && (data.modules || []).find((m) => m.id === f.moduleId);
+    if (!mod) throw new Error("Módulo de Formación no encontrado: " + f.moduleId);
+    let item = null;
+    (mod.units || []).forEach((u) => {
+      (u.subsections || u.topics || []).forEach((s) => {
+        if (s.id === f.subId) item = s;
+      });
+    });
+    if (!item) throw new Error("Subsección de Formación no encontrada: " + f.subId);
+    const unit = (mod.units || []).find((u) =>
+      (u.subsections || u.topics || []).some((s) => s.id === f.subId)
+    );
+    meta = {
+      subtype: "formacion",
+      title: item.title,
+      kindLabel: mod.title + (unit ? " · " + unit.title : ""),
+      image: LS._formImg(mod.id),
+      snippet: snippet(item.content),
+    };
+    opts = {
+      kind: meta.kindLabel,
+      theme: "formacion",
+      image: meta.image,
+      title: item.title,
+      paragraphs: LS._paras(item.content),
+      date: dateLong,
+      shareTitle: item.title + " (LUMEN)",
     };
   } else if (payload.kind === "aguinaldo") {
     const nov = (typeof NOVENAS_DATA !== "undefined" ? NOVENAS_DATA : []).find((n) => n.id === "novena-aguinaldos");
@@ -225,6 +258,7 @@ export async function generateStories({ repoRoot, parts, items, outDir, port, lo
           await LumenAssets.ensure("inicio");
           await LumenAssets.ensure("devocional");
           await LumenAssets.ensure("novenas");
+          await LumenAssets.ensure("formacion");
         }
       })
       .catch(() => {});
@@ -248,6 +282,7 @@ export async function generateStories({ repoRoot, parts, items, outDir, port, lo
         dateLong: parts.dateLong,
         year: parts.year,
         aguinaldoDay: item.aguinaldoDay || null,
+        formacion: item.formacion || null,
       };
       const { meta, pages } = await page.evaluate(buildAndRender, payload);
       if (!pages.length) throw new Error(`Sin páginas generadas para ${item.type} (${cardsTitle(meta)})`);

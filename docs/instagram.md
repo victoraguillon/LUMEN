@@ -1,6 +1,6 @@
-# Instagram de LUMEN — automatización (Fase 1)
+# Instagram de LUMEN — automatización (Fases 1 y 2)
 
-Publicación automática de **historias diarias** por la vía oficial:
+Publicación automática de **historias diarias** y **reels** por la vía oficial:
 Instagram Graph API de Meta, **sin contraseñas**. El token y el ID viven solo
 como secretos de GitHub; nunca en el código, nunca por chat.
 
@@ -84,22 +84,61 @@ Salida local: `dist/instagram/AAAA-MM-DD/` (imágenes + `manifest.json` +
 | `scripts/instagram/content.mjs` | Fecha Caracas, plan diario y rutas del ledger |
 | `scripts/instagram/generate.mjs` | Generación headless con el generador real de la app |
 | `scripts/instagram/storage.mjs` | Subida pública (rama `ig-media` o Supabase) + ledger |
-| `scripts/instagram/meta.mjs` | Cliente Graph API (verificar, contenedor, publicar; listo para reels) |
+| `scripts/instagram/meta.mjs` | Cliente Graph API (verificar, contenedor, historias y reels) |
+| `scripts/instagram/reels.mjs` | Guiones y ensamblado de reels (Formación/solemnidad/santo/domingo) |
+| `scripts/instagram/video.mjs` | Voz es-VE (edge-tts), subtítulos ASS y render ffmpeg 1080×1920 |
+| `.github/workflows/instagram-reels.yml` | Crons de reels + disparo manual controlado |
 | `.github/workflows/instagram-daily.yml` | Cron diario + disparo manual controlado |
 | `.github/workflows/instagram-token-refresh.yml` | Chequeo semanal del token |
 
-## Fases siguientes (aún no implementadas)
+## Fase 2 — Reels (implementada; publicación automática tras aprobación)
 
-- **Fase 2 — Reels:** motor de video (voz en español + ffmpeg: tarjeta de fondo,
-  subtítulos, zoom suave) y cierre fijo con logo + promoción de la app.
-  Contenido: Formación diaria, santo muy venerado en su fiesta, Evangelio del
-  domingo, reel formativo de solemnidades. Antes de automatizar: muestras
-  aprobadas por el dueño y una semana en modo preview.
-- **Fase 3 — Carruseles de la app:** tutoriales de uso/descarga; las novedades
+Formato fijo: vertical 1080×1920, tarjeta real de la app de fondo con zoom
+suave, subtítulos quemados en banda inferior, voz neuronal en español
+(`es-VE-PaolaNeural`, ritmo −8%; ajustable con `IG_TTS_VOICE` / `IG_TTS_RATE`)
+y cierre de 3 s con logo de LUMEN + «Descarga gratis en lumenve.vercel.app».
+Sin música comercial (la API oficial no incluye biblioteca de Instagram).
+
+| Reel | Cuándo | Contenido |
+|---|---|---|
+| `reel-formacion` | 12:30 VE diario (no domingos) | Tema de Formación rotativo por día del año (módulos `tipo: curso`): ~140 palabras del tema + idea clave |
+| `reel-evening` | 19:00 VE diario, solo si aplica | Solemnidad/Fiesta del Día si la hay; si no, santo de la lista de muy venerados; si no hay ninguno, no publica nada ese día |
+| `reel-solemnidad` | Manual o vía `reel-evening` | Biografía de la celebración protagonista |
+| `reel-santo` | Manual | Biografía del santo fijo del día |
+| `reel-domingo` | 07:00 VE domingos | Evangelio proclamado + idea central de la Meditación (~350 palabras máx., ≈2,8 min); el texto completo queda en la app enlazada en la bio |
+
+Lista inicial de santos muy venerados (`VENERADOS_MMDD` en
+`scripts/instagram/content.mjs`): Divina Pastora (14 ene), San José (19 mar),
+San Benito (11 jul), Virgen del Valle (8 sep), Coromoto (11 sep), San Francisco
+de Asís (4 oct), Chiquinquirá (18 nov), Guadalupe (12 dic) y Santa Lucía
+(13 dic). Las solemnidades mandan sobre esta lista. Edítala ahí.
+
+El MP4 se sube a la misma rama pública `ig-media`
+(`ig/AAAA/MM/DD/<subtipo>-reel.mp4`) y el ledger anti-duplicados es el mismo de
+las historias. La publicación sigue el flujo oficial de Meta: crear contenedor
+`REELS` con `video_url` pública, esperar `status_code = FINISHED` y publicar
+con `media_publish`.
+
+**Modo preview de la primera semana:** las corridas programadas no publican;
+crean el contenedor y dejan el MP4 en el artefacto `instagram-reels` para
+revisarlo. Al aprobar las muestras, define la variable de repositorio
+`IG_REEL_SCHEDULE_PREVIEW = false` (Settings → Secrets and variables →
+Actions → Variables) y las corridas programadas publicarán solas. El disparo
+manual con `dry_run=false, preview=false` publica desde ya.
+
+Local (requiere `ffmpeg` y `python -m pip install edge-tts`):
+
+```bash
+npm run ig:reel                      # Formación de hoy, dry-run
+npm run ig:reel-domingo -- --date=2026-12-20
+node scripts/instagram-publish.mjs --dry-run --type=reel-evening --date=2026-12-25
+```
+
+Salida: `dist/instagram/AAAA-MM-DD-<tipo>/` (MP4, guion `.txt`, subtítulos
+`.ass`, voz `.mp3`, fondo en `fondos/` y `manifest.json`).
+
+## Fase siguiente (aún no implementada)
+
+- **Fase 3 — Carruseles de la app:** posts tipo carrusel de funciones,
+  tutoriales de uso/descarga (martes 19:00 VE si se activa); las novedades
   solo con autorización expresa (disparo manual).
-
-Requiere además definir: piscina curada de guiones de Formación, lista de
-«santos muy venerados», voz elegida tras escuchar una muestra, y el formato
-exacto del Evangelio dominical (el pasaje completo + la meditación no caben en
-un reel de ≤3 min: se proclama el Evangelio y se resume la meditación,
-remitiendo a la app).

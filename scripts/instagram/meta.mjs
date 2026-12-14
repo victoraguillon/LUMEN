@@ -105,6 +105,23 @@ export class InstagramMeta {
     const mediaId = await this.publishContainer(containerId);
     return { containerId, mediaId, preview: false };
   }
+
+  // Reel (Fase 2). El vídeo debe estar en una URL pública accesible por Meta;
+  // se crea el contenedor, se espera su procesamiento (status_code) y se
+  // publica. En preview se crea y valida el contenedor sin publicar.
+  async publishReel(videoUrl, { caption = "", thumbOffsetMs = 1000, preview = false, shareToFeed = true, timeoutMs, pollMs } = {}) {
+    const containerId = await this.createContainer({
+      media_type: "REELS",
+      video_url: videoUrl,
+      caption: String(caption || "").slice(0, 2200),
+      thumb_offset: String(Math.max(0, Math.round(thumbOffsetMs))),
+      share_to_feed: shareToFeed ? "true" : "false",
+    });
+    await this.waitContainerReady(containerId, { timeoutMs, pollMs });
+    if (preview) return { containerId, mediaId: null, preview: true };
+    const mediaId = await this.publishContainer(containerId);
+    return { containerId, mediaId, preview: false };
+  }
 }
 
 export function credentialsFromEnv(env = process.env) {
