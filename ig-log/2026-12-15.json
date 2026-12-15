@@ -5,22 +5,28 @@
       "type": "aguinaldo",
       "subtype": "aguinaldo",
       "title": "La reconciliación",
-      "status": "uploaded",
-      "updatedAt": "2026-12-15T16:20:59.548Z"
+      "status": "preview",
+      "updatedAt": "2026-12-15T16:21:13.304Z",
+      "relPath": "ig/2026/12/15/aguinaldo.jpg",
+      "containerId": "18139105387801837"
     },
     "ig/2026/12/15/alimento.jpg": {
       "type": "alimento",
       "subtype": "alimento",
       "title": "Alimento de Hoy",
-      "status": "uploaded",
-      "updatedAt": "2026-12-15T16:20:59.549Z"
+      "status": "preview",
+      "updatedAt": "2026-12-15T16:21:13.304Z",
+      "relPath": "ig/2026/12/15/alimento.jpg",
+      "containerId": "18139105411801837"
     },
     "ig/2026/12/15/santo.jpg": {
       "type": "santo",
       "subtype": "santo",
       "title": "Santa María de la Rosa",
-      "status": "uploaded",
-      "updatedAt": "2026-12-15T16:20:59.550Z"
+      "status": "preview",
+      "updatedAt": "2026-12-15T16:21:13.304Z",
+      "relPath": "ig/2026/12/15/santo.jpg",
+      "containerId": "18139105525801837"
     }
   }
 }
