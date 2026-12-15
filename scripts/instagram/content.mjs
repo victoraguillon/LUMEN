@@ -124,3 +124,13 @@ export function isSunday(parts) {
 export function reelRelPath(parts, subtype) {
   return `ig/${parts.year}/${pad2(parts.month)}/${pad2(parts.day)}/${subtype}-reel.mp4`;
 }
+
+// Rutas de las láminas JPG de un carrusel (Fase 3) y clave del post padre en
+// el ledger (no es un archivo: solo marca que el carrusel ya se publicó).
+export function carouselRelPath(parts, subtype, pageIdx) {
+  return `ig/${parts.year}/${pad2(parts.month)}/${pad2(parts.day)}/${subtype}-${pageIdx + 1}.jpg`;
+}
+
+export function carouselParentRelPath(parts, subtype) {
+  return `ig/${parts.year}/${pad2(parts.month)}/${pad2(parts.day)}/${subtype}-post.json`;
+}

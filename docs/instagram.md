@@ -1,6 +1,6 @@
-# Instagram de LUMEN — automatización (Fases 1 y 2)
+# Instagram de LUMEN — automatización (Fases 1, 2 y 3)
 
-Publicación automática de **historias diarias** y **reels** por la vía oficial:
+Publicación automática de **historias diarias**, **reels** y **carruseles** por la vía oficial:
 Instagram Graph API de Meta, **sin contraseñas**. El token y el ID viven solo
 como secretos de GitHub; nunca en el código, nunca por chat.
 
@@ -84,9 +84,11 @@ Salida local: `dist/instagram/AAAA-MM-DD/` (imágenes + `manifest.json` +
 | `scripts/instagram/content.mjs` | Fecha Caracas, plan diario y rutas del ledger |
 | `scripts/instagram/generate.mjs` | Generación headless con el generador real de la app |
 | `scripts/instagram/storage.mjs` | Subida pública (rama `ig-media` o Supabase) + ledger |
-| `scripts/instagram/meta.mjs` | Cliente Graph API (verificar, contenedor, historias y reels) |
+| `scripts/instagram/meta.mjs` | Cliente Graph API (verificar, contenedor, historias, reels y carruseles) |
 | `scripts/instagram/reels.mjs` | Guiones y ensamblado de reels (Formación/solemnidad/santo/domingo) |
 | `scripts/instagram/video.mjs` | Voz es-VE (edge-tts), subtítulos ASS y render ffmpeg 1080×1920 |
+| `scripts/instagram/carousel.mjs` | Contenido y láminas 1080×1350 de carruseles (app/tutorial/novedades) |
+| `.github/workflows/instagram-carousels.yml` | Cron semanal de carruseles + disparo manual controlado |
 | `.github/workflows/instagram-reels.yml` | Crons de reels + disparo manual controlado |
 | `.github/workflows/instagram-daily.yml` | Cron diario + disparo manual controlado |
 | `.github/workflows/instagram-token-refresh.yml` | Chequeo semanal del token |
@@ -137,8 +139,43 @@ node scripts/instagram-publish.mjs --dry-run --type=reel-evening --date=2026-12-
 Salida: `dist/instagram/AAAA-MM-DD-<tipo>/` (MP4, guion `.txt`, subtítulos
 `.ass`, voz `.mp3`, fondo en `fondos/` y `manifest.json`).
 
-## Fase siguiente (aún no implementada)
+## Fase 3 — Carruseles (implementada; publicación automática tras aprobación)
 
-- **Fase 3 — Carruseles de la app:** posts tipo carrusel de funciones,
-  tutoriales de uso/descarga (martes 19:00 VE si se activa); las novedades
-  solo con autorización expresa (disparo manual).
+Formato fijo: láminas 1080×1350 (4:5) con la identidad de LUMEN (azul
+profundo + oro sobre papel), generadas en Chromium con los activos reales
+de la app; portada, contenido con «Desliza →» y cierre con logo + botón
+`lumenve.vercel.app`. Cada lámina lleva el dominio y su numeración.
+
+| Tipo | Cuándo | Contenido |
+|---|---|---|
+| `carousel-auto` | Martes 19:00 VE (23:00 UTC) | Alterna por semana: funciones de la app ↔ tutorial rotativo |
+| `carousel-app` | Manual o vía `carousel-auto` | Evangelio, Santo/Alimento, Rosario/Novenas, Formación/Oraciones |
+| `carousel-tutorial` | Manual o vía `carousel-auto` | Tutorial rotativo: Evangelio, Rosario, sin conexión, Aguinaldos, Formación |
+| `carousel-news` | **Solo disparo manual** con texto explícito | Novedades una por lámina; sin texto, el comando falla a propósito |
+
+Las novedades **nunca** salen en la corrida programada ni en
+`carousel-auto`: exigen el input `news_text` del disparo manual (o
+`--news="..."` / `IG_NEWS_TEXT` en local), con tu autorización expresa.
+
+Flujo oficial de Meta: un contenedor hijo por lámina
+(`is_carousel_item=true`), espera de procesamiento, contenedor padre
+`media_type=CAROUSEL` con los IDs de los hijos separados por comas, y
+publicación con `media_publish`. Las JPG van a la rama pública `ig-media`
+(`ig/AAAA/MM/DD/carousel-<tipo>-N.jpg`) y el padre se anota en el ledger
+(`…-post.json`) como anti-duplicados.
+
+**Modo preview inicial:** igual que los reels, la corrida programada crea
+los contenedores **sin publicar** hasta definir la variable de repositorio
+`IG_CAROUSEL_SCHEDULE_PREVIEW = false`. El disparo manual con
+`dry_run=false, preview=false` publica desde ya.
+
+Local:
+
+```bash
+npm run ig:carousel                                   # auto de hoy, dry-run
+npm run ig:carousel-app                               # funciones, dry-run
+node scripts/instagram-publish.mjs --dry-run --type=carousel-news --news="Texto de la novedad"
+```
+
+Salida: `dist/instagram/AAAA-MM-DD-<tipo>/` (láminas JPG, `manifest.json`,
+`slides.json` y `publish-results.json` cuando hay secretos).

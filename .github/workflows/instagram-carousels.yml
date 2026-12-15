@@ -1,0 +1,109 @@
+name: LUMEN Instagram Carousels
+
+# Fase 3: carruseles de la app (funciones y tutoriales rotativos).
+# Horario America/Caracas (= UTC-4): martes 19:00 VE = 23:00 UTC.
+# Alterna por semana: una semana «carousel-app», la siguiente un tutorial.
+# Las NOVEDADES no salen solas: solo por disparo manual con texto explícito
+# (input news_text) y autorización.
+# Las láminas JPG (1080×1350) se alojan en la rama pública `ig-media` del
+# repo (raw.githubusercontent.com) para que Meta las descargue.
+# Secretos: IG_USER_ID + INSTAGRAM_ACCESS_TOKEN (nunca la contraseña).
+#
+# MODO PREVIEW INICIAL: las corridas programadas crean los contenedores y
+# los dejan listos SIN publicar (semana de aprobación de muestras). Para
+# pasar a publicación automática real: Settings → Secrets and variables →
+# Actions → Variables → IG_CAROUSEL_SCHEDULE_PREVIEW = false. El disparo
+# manual con dry_run=false y preview=false publica desde ya.
+
+on:
+  schedule:
+    - cron: '0 23 * * 2' # Martes 19:00 VE
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Solo generar las láminas localmente, sin subir ni publicar'
+        type: boolean
+        default: true
+        required: false
+      preview:
+        description: 'Subir las láminas y crear los contenedores, sin publicar'
+        type: boolean
+        default: false
+        required: false
+      date_override:
+        description: 'Fecha YYYY-MM-DD (Caracas); vacío = hoy'
+        type: string
+        default: ''
+        required: false
+      type:
+        description: 'Tipo de carrusel'
+        type: choice
+        options: [carousel-auto, carousel-app, carousel-tutorial, carousel-news]
+        default: carousel-auto
+        required: false
+      news_text:
+        description: 'Solo carousel-news: texto explícito de novedades (una por línea, | o ;)'
+        type: string
+        default: ''
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram-carousels
+  cancel-in-progress: false
+
+jobs:
+  carousels:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      IG_USER_ID: ${{ secrets.IG_USER_ID || secrets.INSTAGRAM_USER_ID || secrets.IG_ID || secrets.META_IG_USER_ID }}
+      INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN || secrets.IG_ACCESS_TOKEN || secrets.META_ACCESS_TOKEN || secrets.LUMEN_IG_TOKEN }}
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      SUPABASE_STORAGE_BUCKET: ${{ vars.SUPABASE_STORAGE_BUCKET || 'ig-publish' }}
+      IG_MEDIA_MODE: ${{ vars.IG_MEDIA_MODE || '' }}
+      CAROUSEL_SCHEDULE_PREVIEW: ${{ vars.IG_CAROUSEL_SCHEDULE_PREVIEW || 'true' }}
+      IG_NEWS_TEXT: ${{ inputs.news_text }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - name: Instalar dependencias
+        run: npm ci
+      - name: Instalar Chromium (Playwright)
+        run: npx playwright install --with-deps chromium
+      - name: Generar y publicar el carrusel
+        run: |
+          set -euo pipefail
+          kind="carousel-auto"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            kind="${{ inputs.type }}"
+          fi
+          args=(node scripts/instagram-publish.mjs "--type=$kind")
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            if [ "${{ inputs.dry_run }}" = "true" ]; then
+              args+=(--dry-run)
+            elif [ "${{ inputs.preview }}" = "true" ]; then
+              args+=(--preview)
+            fi
+          elif [ "$CAROUSEL_SCHEDULE_PREVIEW" = "true" ]; then
+            args+=(--preview)
+          fi
+          if [ -n "${{ inputs.date_override }}" ]; then
+            args+=("--date=${{ inputs.date_override }}")
+          fi
+          echo "Comando: ${args[*]}"
+          "${args[@]}"
+      - name: Subir láminas generadas (artefacto)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: instagram-carousels
+          path: dist/instagram/
+          if-no-files-found: ignore
+          retention-days: 14

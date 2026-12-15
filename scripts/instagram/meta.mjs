@@ -1,7 +1,7 @@
 // scripts/instagram/meta.mjs
 // Cliente mínimo de la Instagram Graph API (vía oficial de Meta, sin
-// contraseñas): verificación de la cuenta/token y publicación de historias.
-// REELS y carruseles quedan en la Fase 2/3 reutilizando createContainer(),
+// contraseñas): verificación de la cuenta/token y publicación de historias,
+// reels (Fase 2) y carruseles (Fase 3), reutilizando createContainer(),
 // waitContainerReady() y publishContainer() de este mismo módulo.
 
 export class MetaError extends Error {
@@ -121,6 +121,34 @@ export class InstagramMeta {
     if (preview) return { containerId, mediaId: null, preview: true };
     const mediaId = await this.publishContainer(containerId);
     return { containerId, mediaId, preview: false };
+  }
+
+  // Carrusel (Fase 3): un contenedor hijo por lámina (is_carousel_item=true),
+  // se espera que Meta los procese, se crea el padre CAROUSEL con los IDs de
+  // los hijos y las URLs deben ser públicas. En preview se crea y valida el
+  // padre sin publicar.
+  async publishCarousel(imageUrls, { caption = "", preview = false, timeoutMs, pollMs } = {}) {
+    if (!Array.isArray(imageUrls) || imageUrls.length < 2 || imageUrls.length > 20) {
+      throw new MetaError("Un carrusel necesita entre 2 y 20 imágenes");
+    }
+    const childIds = [];
+    for (const imageUrl of imageUrls) {
+      const childId = await this.createContainer({
+        image_url: imageUrl,
+        is_carousel_item: "true",
+      });
+      await this.waitContainerReady(childId, { timeoutMs, pollMs });
+      childIds.push(childId);
+    }
+    const containerId = await this.createContainer({
+      media_type: "CAROUSEL",
+      children: childIds.join(","),
+      caption: String(caption || "").slice(0, 2200),
+    });
+    await this.waitContainerReady(containerId, { timeoutMs, pollMs });
+    if (preview) return { containerId, childIds, mediaId: null, preview: true };
+    const mediaId = await this.publishContainer(containerId);
+    return { containerId, childIds, mediaId, preview: false };
   }
 }
 

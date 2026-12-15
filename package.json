@@ -9,12 +9,14 @@
   },
   "scripts": {
     "dev": "node scripts/static.mjs",
-    "test:unit": "node --test api/_lib/evangelio-parser.test.mjs api/_lib/push.test.mjs api/_lib/excepciones.test.mjs scripts/instagram/content.test.mjs",
+    "test:unit": "node --test api/_lib/evangelio-parser.test.mjs api/_lib/push.test.mjs api/_lib/excepciones.test.mjs scripts/instagram/content.test.mjs scripts/instagram/carousel.test.mjs",
     "ig:publish": "node scripts/instagram-publish.mjs",
     "ig:verify": "node scripts/instagram-publish.mjs --verify",
     "ig:dry": "node scripts/instagram-publish.mjs --dry-run",
     "ig:reel": "node scripts/instagram-publish.mjs --dry-run --type=reel-formacion",
     "ig:reel-domingo": "node scripts/instagram-publish.mjs --dry-run --type=reel-domingo",
+    "ig:carousel": "node scripts/instagram-publish.mjs --dry-run --type=carousel-auto",
+    "ig:carousel-app": "node scripts/instagram-publish.mjs --dry-run --type=carousel-app",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
     "test:e2e:report": "playwright show-report"

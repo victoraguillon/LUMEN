@@ -12,6 +12,10 @@
  *   node scripts/instagram-publish.mjs --type=reel-solemnidad    Reel de la solemnidad/fiesta del día
  *   node scripts/instagram-publish.mjs --type=reel-santo         Reel biográfico del santo del día
  *   node scripts/instagram-publish.mjs --type=reel-domingo       Reel dominical del Evangelio (solo domingos)
+ *   node scripts/instagram-publish.mjs --type=carousel-auto     Carrusel semanal (martes 19:00 VE): app ↔ tutorial
+ *   node scripts/instagram-publish.mjs --type=carousel-app      Carrusel de funciones de la app
+ *   node scripts/instagram-publish.mjs --type=carousel-tutorial Carrusel tutorial rotativo
+ *   node scripts/instagram-publish.mjs --type=carousel-news --news="..."  Novedades (manual, con texto explícito)
  *   node scripts/instagram-publish.mjs --preview                Sube y crea el contenedor, pero NO publica
  *
  * Secretos (GitHub Actions → Settings → Secrets and variables → Actions).
@@ -28,7 +32,8 @@ import "dotenv/config";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { planForDate, reelRelPath, storageRelPath, veParts } from "./instagram/content.mjs";
+import { carouselParentRelPath, carouselRelPath, planForDate, reelRelPath, storageRelPath, veParts } from "./instagram/content.mjs";
+import { buildCarousel, CAROUSEL_KINDS } from "./instagram/carousel.mjs";
 import { generateStories } from "./instagram/generate.mjs";
 import { buildReel } from "./instagram/reels.mjs";
 import { createStorage, resolveStorageMode } from "./instagram/storage.mjs";
@@ -182,6 +187,108 @@ async function runReel({ args, parts, dryRun, preview, hasSecrets, isCI }) {
   }
 }
 
+async function runCarousel({ args, parts, dryRun, preview, hasSecrets }) {
+  const kind = args.kv.type;
+  const newsText = args.kv.news || args.kv["news-text"] || process.env.IG_NEWS_TEXT || "";
+  const outDir = path.resolve(REPO_ROOT, args.kv.out || path.join("dist", "instagram", `${parts.iso}-${kind}`));
+  await mkdir(outDir, { recursive: true });
+  const port = Number(args.kv.port || process.env.IG_LOCAL_PORT || 3217 + (process.pid % 40));
+  let built;
+  try {
+    built = await buildCarousel({ repoRoot: REPO_ROOT, parts, kind, newsText, outDir, port, logger: log });
+  } catch (err) {
+    await summary(`## Instagram · ERROR carrusel ${kind} ${parts.iso}\n\n\`${String(err && err.message ? err.message : err).replace(/`/g, "'")}\``);
+    throw err;
+  }
+  const { content, files } = built;
+  const manifest = {
+    date: parts.iso,
+    dateLong: parts.dateLong,
+    kind,
+    mode: dryRun ? "dry-run" : preview ? "preview" : hasSecrets ? "publish" : "dry-run (sin secretos)",
+    resolvedKind: content.resolvedKind,
+    subtype: content.subtype,
+    title: content.title,
+    kindLabel: content.kindLabel,
+    tutorialId: content.tutorialId || null,
+    slideCount: files.length,
+    files: files.map(({ absPath, ...rest }) => rest),
+    caption: content.caption,
+  };
+  await writeFile(path.join(outDir, "manifest.json"), JSON.stringify(manifest, null, 2));
+
+  if (dryRun || !hasSecrets) {
+    log(`\n🧪 Dry-run: carrusel en ${outDir} (${files.length} láminas). No se subió ni publicó nada.`);
+    await summary(
+      `## Instagram · carrusel dry-run ${parts.iso}\n\n` +
+        `- **${content.kindLabel}: ${content.title}** (${files.length} láminas 1080×1350)\n` +
+        files.map((f) => `- \`${f.relName}\` (${(f.bytes / 1024).toFixed(0)} KB)`).join("\n") +
+        (preview && !hasSecrets ? "\n\nPreview solicitado pero sin secretos: quedó como dry-run local." : "\n\nSin secretos o con `--dry-run`: no se publicó nada.")
+    );
+    return;
+  }
+
+  const storageMode = resolveStorageMode(true);
+  log(`🚀 Modo almacenamiento: ${storageMode}`);
+  const storage = await createStorage({ repoRoot: REPO_ROOT, parts, mode: storageMode, logger: log });
+  try {
+    const client = metaClient();
+    const verified = await client.verify();
+    log(`✅ Cuenta verificada: @${verified.ig.username || "?"} (${verified.ig.account_type || "?"})`);
+    const parentRel = carouselParentRelPath(parts, content.subtype);
+    const ledger = await storage.readLedger();
+    if (ledger[parentRel] && ledger[parentRel].status === "published") {
+      log("✅ Este carrusel ya está publicado hoy según el ledger; se omite (anti-duplicados).");
+      await summary(`## Instagram · carrusel ${parts.iso}\n\nYa publicado hoy (ledger). Sin duplicados.`);
+      return;
+    }
+    const uploadFiles = files.map((f, i) => ({
+      entry: { absPath: f.absPath, type: "carousel", subtype: content.subtype, title: content.title },
+      relPath: carouselRelPath(parts, content.subtype, i),
+    }));
+    const urls = await storage.upload(uploadFiles);
+    const imageUrls = uploadFiles.map((f) => {
+      const url = urls.get(f.relPath);
+      if (!url) throw new Error(`El almacenamiento no devolvió URL pública para ${f.relPath}`);
+      return url;
+    });
+    const res = await client.publishCarousel(imageUrls, { caption: content.caption, preview });
+    const status = preview ? "preview" : "published";
+    const results = {
+      date: parts.iso,
+      kind,
+      resolvedKind: content.resolvedKind,
+      subtype: content.subtype,
+      title: content.title,
+      status,
+      containerId: res.containerId,
+      mediaId: res.mediaId,
+      childIds: res.childIds,
+      caption: content.caption,
+      images: uploadFiles.map((f, i) => ({ relPath: f.relPath, url: imageUrls[i], containerId: res.childIds[i] })),
+    };
+    await writeFile(path.join(outDir, "publish-results.json"), JSON.stringify(results, null, 2));
+    await storage.finalize([
+      ...uploadFiles.map((f, i) => ({ relPath: f.relPath, status, containerId: res.childIds[i], mediaId: null })),
+      { relPath: parentRel, status, containerId: res.containerId, mediaId: res.mediaId },
+    ]);
+    await summary(
+      `## Instagram · carrusel ${preview ? "preview" : "publicado"} ${parts.iso}\n\n` +
+        `- ${preview ? "🧪" : "✅"} **${content.kindLabel}: ${content.title}** (${files.length} láminas)` +
+        `${res.mediaId ? `\n  media \`${res.mediaId}\`` : `\n  contenedor \`${res.containerId}\` (sin publicar)`}\n` +
+        imageUrls.map((u, i) => `  ${i + 1}. ${u}`).join("\n")
+    );
+    log(`\n🎉 Carrusel ${preview ? "en preview (sin publicar)" : "publicado"}: ${content.kindLabel} — ${content.title}`);
+  } catch (err) {
+    if (err instanceof MetaError) console.error(`❌ ${err.message}`);
+    else console.error(`❌ Error: ${err && err.message ? err.message : err}`);
+    await summary(`## Instagram · ERROR carrusel ${parts.iso}\n\n\`${String(err && err.message ? err.message : err).replace(/`/g, "'")}\``);
+    throw err;
+  } finally {
+    await storage.cleanup().catch(() => {});
+  }
+}
+
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   const isCI = Boolean(process.env.GITHUB_ACTIONS || process.env.CI);
@@ -216,6 +323,10 @@ async function main() {
   const parts = veParts(args.kv.date || process.env.IG_DATE || undefined);
   if (REEL_KINDS.includes(args.kv.type)) {
     await runReel({ args, parts, dryRun, preview, hasSecrets, isCI });
+    return;
+  }
+  if (CAROUSEL_KINDS.includes(args.kv.type)) {
+    await runCarousel({ args, parts, dryRun, preview, hasSecrets });
     return;
   }
   const items = planForDate(parts, args.kv.type || "all");
