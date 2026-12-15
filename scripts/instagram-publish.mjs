@@ -72,7 +72,16 @@ function metaClient() {
 
 async function runVerify() {
   const client = metaClient();
-  const { ig, me } = await client.verify();
+  let verified;
+  try {
+    verified = await client.verify();
+  } catch (err) {
+    await summary(
+      `## Instagram · verificación FALLÓ\n\n\`${String(err && err.message ? err.message : err).replace(/`/g, "'")}\`\n\nRevisa en la app de Meta «LUMEN»: permisos \`instagram_basic\` + \`instagram_content_publish\`, usuario con rol en la app y token de larga duración. Prueba el mismo token en el Graph API Explorer.`
+    );
+    throw err;
+  }
+  const { ig, me } = verified;
   log("✅ Token válido. Cuenta vinculada a la app:");
   log(JSON.stringify({ ig, me }, null, 2));
   if (ig.account_type && !/BUSINESS|CREATOR/i.test(String(ig.account_type))) {

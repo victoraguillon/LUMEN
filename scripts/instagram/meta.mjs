@@ -41,9 +41,20 @@ export class InstagramMeta {
     try { data = JSON.parse(text); } catch { data = { raw: text.slice(0, 300) }; }
     if (!res.ok || data.error) {
       const e = data.error || {};
+      // Diagnóstico accionable en el log de Actions (sin exponer el token).
+      let hint = "";
+      if (e.code === 200 || /api access blocked/i.test(e.message || "") || /ads_management|permission/i.test(e.message || "")) {
+        hint =
+          " · La app de Meta no tiene permiso sobre esta cuenta: regenera el token con la app LUMEN y los permisos instagram_basic + instagram_content_publish, " +
+          "con un usuario que sea rol de la app (y con tarea MANAGE/CREATE_CONTENT en la Página vinculada); prueba el mismo token en el Graph API Explorer para confirmar.";
+      } else if (e.code === 190) {
+        hint = " · Token caducado o inválido: genera uno nuevo de larga duración (~60 días) y actualiza INSTAGRAM_ACCESS_TOKEN.";
+      } else if (e.code === 10 || /not approved|advanced access/i.test(e.message || "")) {
+        hint = " · Falta aprobación (App Review / Advanced Access) o la app está en modo desarrollo para este usuario.";
+      }
       throw new MetaError(
         `Graph API ${method} ${path} → HTTP ${res.status}` +
-          (e.message ? `: ${e.message} (código ${e.code || "?"})` : ` → ${text.slice(0, 300)}`),
+          (e.message ? `: ${e.message} (código ${e.code || "?"})${hint}` : ` → ${text.slice(0, 300)}`),
         data
       );
     }
