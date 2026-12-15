@@ -88,7 +88,7 @@ async function runVerify() {
     log(`⚠️  ATENCIÓN: account_type = ${ig.account_type}. La API de publicación exige cuenta Profesional (BUSINESS/CREATOR) vinculada a una Página de Facebook.`);
   }
   await summary(
-    `## Instagram · verificación\n\n- Usuario: **@${ig.username || "?"}**\n- Tipo: \`${ig.account_type || "?"}\`\n- ID: \`${ig.id || client.userId}\`\n- Token: válido (sin caducar a la fecha de la comprobación)`
+    `## Instagram · verificación\n\n- Usuario: **@${ig.username || "?"}**\n- Tipo: \`${ig.account_type || "profesional (la API no lo expone en este flujo)"}\`\n- ID: \`${ig.id || client.userId}\`\n- Token: válido (sin caducar a la fecha de la comprobación)`
   );
   return ig;
 }

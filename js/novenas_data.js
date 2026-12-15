@@ -1243,7 +1243,7 @@ const NOVENAS_DATA = [
   },
   {
    "title": "Gozos · Versión corta",
-   "text": "Coro:\n¡Ven a nuestras almas! ¡Ven, no tardes tanto!\n\n1. Rey de las naciones\n\n¡Rey de las naciones, Emmanuel preclaro,\nde Israel anhelo, Pastor del rebaño!\n¡Niño que apacientas con suave cayado,\nya la oveja arisca, ya el cordero manso!\n\nCoro:\n¡Ven a nuestras almas! ¡Ven, no tardes tanto!\n\n2. Ábranse los cielos (del rocío santo)\n\n¡Ábranse los cielos y llueva de lo alto\nbienhechor rocío como riego santo!\n¡Ven, hermoso Niño, ven, Dios humanado!\n¡Luce, hermosa estrella! ¡Brota, flor del campo!\n\nCoro:\n¡Ven a nuestras almas! ¡Ven, no tardes tanto!\n\n3. Tú te hiciste Niño\n\nTú te hiciste Niño en una familia\nllena de ternura y calor humano.\nVivan los hogares aquí congregados\nel gran compromiso del amor cristiano.\n\nCoro:\n¡Ven a nuestras almas! ¡Ven, no tardes tanto!"
+   "text": "Coro: Dulce Jesús mío, mi niño adorado, ¡ven a nuestras almas! ¡Ven, no tardes tanto!\n\n¡Rey de las naciones, Emmanuel preclaro, de Israel anhelo, Pastor del rebaño! Niño que apacientas con suave cayado, ya la oveja arisca, ya el cordero manso.\n\nCoro: Dulce Jesús mío, mi niño adorado, ¡ven a nuestras almas! ¡Ven, no tardes tanto!\n\n¡Ábranse los cielos y llueva de lo alto bienhechor rocío como riego santo! ¡Ven, hermoso Niño, ven, Dios humanado! ¡Luce, hermosa estrella! ¡Brota, flor del campo!\n\nCoro: Dulce Jesús mío, mi niño adorado, ¡ven a nuestras almas! ¡Ven, no tardes tanto!\n\nTú te hiciste Niño en una familia llena de ternura y calor humano. Vivan los hogares aqui congregados el gran compromiso del amor cristiano.\n\nCoro: Dulce Jesús mío, mi niño adorado, ¡ven a nuestras almas! ¡Ven, no tardes tanto!"
   },
   {
    "title": "Oración al Niño Jesús",

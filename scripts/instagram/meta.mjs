@@ -62,11 +62,13 @@ export class InstagramMeta {
   }
 
   // Fase 0: confirma que el ID es la cuenta de Instagram vinculada y que el
-  // token sirve. Devuelve usuario/tipo sin exponer jamás el token.
+  // token sirve. Devuelve usuario sin exponer jamás el token. OJO: en el
+  // nodo IG vía Facebook Login no existe el campo `account_type` (solo está
+  // en Instagram Login); pedirlo devuelve error #100 y tumba la verificación.
   async verify() {
     const [ig, me] = await Promise.all([
       this.graph(`${this.userId}`, {
-        params: { fields: "id,username,name,account_type,media_count" },
+        params: { fields: "id,username,name,media_count" },
       }),
       this.graph("me", { params: { fields: "id,name" } }).catch((e) => ({ error: e.message })),
     ]);

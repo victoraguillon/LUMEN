@@ -84,6 +84,25 @@ test("publishCarousel (fetch simulado): hijos → padre CAROUSEL → publicar", 
   await assert.rejects(() => meta.publishCarousel(["solo-una.jpg"]), /entre 2 y 20/);
 });
 
+test("verify (fetch simulado): no pide account_type (error #100 en Facebook Login)", async () => {
+  const calls = [];
+  const fakeFetch = async (url) => {
+    const u = new URL(String(url));
+    calls.push({ path: u.pathname, params: Object.fromEntries(u.searchParams) });
+    const json = (obj) => ({ ok: true, status: 200, text: async () => JSON.stringify(obj) });
+    if (u.pathname.endsWith("/me")) return json({ id: "fb-1", name: "LUMEN" });
+    return json({ id: "123", username: "lumenve_", name: "LUMEN", media_count: 42 });
+  };
+  const meta = new InstagramMeta({ userId: "123", token: "tok", fetchImpl: fakeFetch });
+  const { ig, me } = await meta.verify();
+  assert.equal(ig.username, "lumenve_");
+  assert.equal(me.name, "LUMEN");
+  const igCall = calls.find((c) => c.path.endsWith("/123"));
+  assert.ok(igCall, "debe consultar el nodo de la cuenta de Instagram");
+  assert.doesNotMatch(igCall.params.fields, /account_type/);
+  assert.match(igCall.params.fields, /username/);
+});
+
 test("rutas de carrusel en ig-media y clave del padre", () => {
   const p = veParts("2026-12-15");
   assert.equal(carouselRelPath(p, "carousel-app", 0), "ig/2026/12/15/carousel-app-1.jpg");

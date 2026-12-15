@@ -211,8 +211,15 @@ const LumenUI = {
     // Para cada release: sube APP_VERSION (en sintonía con el CACHE de sw.js)
     // y agrega su entrada en _novedadesPorVersion con los cambios vistos
     // desde el punto de vista del usuario.
-    APP_VERSION: 'v96',
+    APP_VERSION: 'v97',
     _novedadesPorVersion: {
+        'v97': {
+            title: '¡LUMEN se actualiza!',
+            subtitle: 'Esto es lo nuevo que encontrarás hoy:',
+            items: [
+                '<strong>Gozos de la Novena de Aguinaldos, tal como se rezan:</strong> ahora el coro completo —«Dulce Jesús mío, mi niño adorado, ¡ven a nuestras almas! ¡Ven, no tardes tanto!»— se repite antes de cada estrofa, con el texto corrido en párrafos: «Rey de las naciones», «Ábranse los cielos» y «Tú te hiciste Niño».'
+            ]
+        },
         'v96': {
             title: '¡LUMEN se actualiza!',
             subtitle: 'Esto es lo nuevo que encontrarás hoy:',
