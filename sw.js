@@ -56,7 +56,7 @@
 // v93: se revierte el justificado estirado de v92; biografía natural y continua junto al arco, tal como el boceto v5 (sin balanceo de líneas)
 // v94: fix imagen Santo del Día — .sc-body display:block en tema santo (el flex estrechaba el texto junto al float en Safari/iOS y nunca se abría a todo ancho)
 // v95: Aguinaldos — cuenta regresiva hasta el 15 de diciembre y habilitación 15–24 (sin «Comenzar la Novena» antes); lecturas y meditación del Evangelio en una sola imagen por lectura (singlePage + _applyFit)
-const CACHE = "lumen-cache-v95";
+const CACHE = "lumen-cache-v96";
 
 // Endpoint de eco: la API confirma el recibo (diagnóstico de entrega).
 const PUSH_ENDPOINT = "https://lumenve.vercel.app/api/send-push";

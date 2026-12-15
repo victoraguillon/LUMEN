@@ -170,7 +170,7 @@ const NovenasView = {
 
     // ---- Aguinaldos en modo plan: un día por pantalla, recorrido por pasos
     // dentro de cada día (como el Rosario): oración para todos los días →
-    // meditación → Virgen → San José → Gozos → Niño Jesús. Al terminar los
+    // Virgen → San José → meditación → Gozos → Niño Jesús. Al terminar los
     // Gozos el día queda marcado como rezado. ----
     _aguinaldoSteps: function(nov) {
         const findPrayer = function(arr, frag) {
@@ -183,9 +183,9 @@ const NovenasView = {
         const nino = findPrayer(nov.dailyPrayers, 'niño jesús');
         const steps = [];
         if (diaria) steps.push({ key: 'diaria', label: 'Oración para todos los días', title: diaria.title, text: diaria.text });
-        steps.push({ key: 'meditacion', label: 'Meditación del día' });
         if (virgen) steps.push({ key: 'virgen', label: 'A la Santísima Virgen', title: virgen.title, text: virgen.text });
         if (jose) steps.push({ key: 'jose', label: 'A San José', title: jose.title, text: jose.text });
+        steps.push({ key: 'meditacion', label: 'Meditación del día' });
         if (gozos) steps.push({ key: 'gozos', label: 'Gozos', title: gozos.title, text: gozos.text });
         if (nino) steps.push({ key: 'nino', label: 'Al Niño Jesús', title: nino.title, text: nino.text });
         return steps;
@@ -198,7 +198,8 @@ const NovenasView = {
                 const s = JSON.parse(localStorage.getItem(this._aguinaldoKey));
                 if (s && s.year === seasonal.year && isFinite(s.pos)) {
                     pos = Math.max(0, Math.min(total, Math.floor(s.pos)));
-                    if (isFinite(s.step)) step = Math.max(0, Math.floor(s.step));
+                    // v2: nuevo orden (Virgen y San José antes de la meditación).
+                    if (s.v === 2 && isFinite(s.step)) step = Math.max(0, Math.floor(s.step));
                 }
             } catch (e) { /* sin posición guardada: Día 1 */ }
             this._aguinaldoPos = pos;
@@ -207,7 +208,7 @@ const NovenasView = {
         }
     },
     _aguinaldoSave: function() {
-        try { localStorage.setItem(this._aguinaldoKey, JSON.stringify({ year: this._aguinaldoYear, pos: this._aguinaldoPos, step: this._aguinaldoStep })); } catch (e) {}
+        try { localStorage.setItem(this._aguinaldoKey, JSON.stringify({ v: 2, year: this._aguinaldoYear, pos: this._aguinaldoPos, step: this._aguinaldoStep })); } catch (e) {}
     },
     _aguinaldoSetDone: function(nov, dayNum, on) {
         const p = this._read();

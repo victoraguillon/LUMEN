@@ -211,8 +211,17 @@ const LumenUI = {
     // Para cada release: sube APP_VERSION (en sintonía con el CACHE de sw.js)
     // y agrega su entrada en _novedadesPorVersion con los cambios vistos
     // desde el punto de vista del usuario.
-    APP_VERSION: 'v95',
+    APP_VERSION: 'v96',
     _novedadesPorVersion: {
+        'v96': {
+            title: '¡LUMEN se actualiza!',
+            subtitle: 'Esto es lo nuevo que encontrarás hoy:',
+            items: [
+                '<strong>Nueva meditación de la Novena de Aguinaldos:</strong> cada día reflexiona un valor para esperar al Niño Dios —la reconciliación, la comprensión, el respeto, la sinceridad, el diálogo, la sencillez, la generosidad, la fe y la esperanza, y el amor—, con una propuesta concreta para vivirlo en familia.',
+                '<strong>Nuevo orden al rezar:</strong> después de la «Oración para todos los días» van ahora la oración a la Santísima Virgen y la oración a San José, y luego la meditación del día.',
+                '<strong>Gozos en versión corta:</strong> el rezo de los Gozos ahora trae el coro «¡Ven a nuestras almas! ¡Ven, no tardes tanto!» con tres estrofas: «Rey de las naciones», «Ábranse los cielos» y «Tú te hiciste Niño».'
+            ]
+        },
         'v95': {
             title: '¡LUMEN se actualiza!',
             subtitle: 'Esto es lo nuevo que encontrarás hoy:',
