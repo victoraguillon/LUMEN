@@ -37,6 +37,27 @@
       "relPath": "ig/2026/12/16/formacion-reel.mp4",
       "containerId": "18139213105801837",
       "mediaId": null
+    },
+    "ig/2026/12/16/carousel-tutorial-1.jpg": {
+      "type": "carousel",
+      "subtype": "carousel-tutorial",
+      "title": "Cómo avanzar en Formación",
+      "status": "uploaded",
+      "updatedAt": "2026-12-16T10:10:30.843Z"
+    },
+    "ig/2026/12/16/carousel-tutorial-2.jpg": {
+      "type": "carousel",
+      "subtype": "carousel-tutorial",
+      "title": "Cómo avanzar en Formación",
+      "status": "uploaded",
+      "updatedAt": "2026-12-16T10:10:30.843Z"
+    },
+    "ig/2026/12/16/carousel-tutorial-3.jpg": {
+      "type": "carousel",
+      "subtype": "carousel-tutorial",
+      "title": "Cómo avanzar en Formación",
+      "status": "uploaded",
+      "updatedAt": "2026-12-16T10:10:30.844Z"
     }
   }
 }
