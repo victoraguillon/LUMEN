@@ -5,22 +5,31 @@
       "type": "aguinaldo",
       "subtype": "aguinaldo",
       "title": "La reconciliación",
-      "status": "uploaded",
-      "updatedAt": "2026-12-16T04:40:33.884Z"
+      "status": "published",
+      "updatedAt": "2026-12-16T04:41:01.066Z",
+      "relPath": "ig/2026/12/16/aguinaldo.jpg",
+      "containerId": "18139190242801837",
+      "mediaId": "17921629041559525"
     },
     "ig/2026/12/16/alimento.jpg": {
       "type": "alimento",
       "subtype": "alimento",
       "title": "Alimento de Hoy",
-      "status": "uploaded",
-      "updatedAt": "2026-12-16T04:40:33.884Z"
+      "status": "published",
+      "updatedAt": "2026-12-16T04:41:01.066Z",
+      "relPath": "ig/2026/12/16/alimento.jpg",
+      "containerId": "18139190293801837",
+      "mediaId": "18114237980622548"
     },
     "ig/2026/12/16/santo.jpg": {
       "type": "santo",
       "subtype": "santo",
       "title": "Santa Adelaida de Borgoña",
-      "status": "uploaded",
-      "updatedAt": "2026-12-16T04:40:33.885Z"
+      "status": "published",
+      "updatedAt": "2026-12-16T04:41:01.066Z",
+      "relPath": "ig/2026/12/16/santo.jpg",
+      "containerId": "18139190353801837",
+      "mediaId": "17937629775423139"
     }
   }
 }
