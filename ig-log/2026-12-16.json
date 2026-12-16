@@ -42,22 +42,38 @@
       "type": "carousel",
       "subtype": "carousel-tutorial",
       "title": "Cómo avanzar en Formación",
-      "status": "uploaded",
-      "updatedAt": "2026-12-16T10:10:30.843Z"
+      "status": "preview",
+      "updatedAt": "2026-12-16T10:10:50.771Z",
+      "relPath": "ig/2026/12/16/carousel-tutorial-1.jpg",
+      "containerId": "18139228621801837",
+      "mediaId": null
     },
     "ig/2026/12/16/carousel-tutorial-2.jpg": {
       "type": "carousel",
       "subtype": "carousel-tutorial",
       "title": "Cómo avanzar en Formación",
-      "status": "uploaded",
-      "updatedAt": "2026-12-16T10:10:30.843Z"
+      "status": "preview",
+      "updatedAt": "2026-12-16T10:10:50.771Z",
+      "relPath": "ig/2026/12/16/carousel-tutorial-2.jpg",
+      "containerId": "18139228639801837",
+      "mediaId": null
     },
     "ig/2026/12/16/carousel-tutorial-3.jpg": {
       "type": "carousel",
       "subtype": "carousel-tutorial",
       "title": "Cómo avanzar en Formación",
-      "status": "uploaded",
-      "updatedAt": "2026-12-16T10:10:30.844Z"
+      "status": "preview",
+      "updatedAt": "2026-12-16T10:10:50.771Z",
+      "relPath": "ig/2026/12/16/carousel-tutorial-3.jpg",
+      "containerId": "18139228681801837",
+      "mediaId": null
+    },
+    "ig/2026/12/16/carousel-tutorial-post.json": {
+      "relPath": "ig/2026/12/16/carousel-tutorial-post.json",
+      "status": "preview",
+      "containerId": "18139228720801837",
+      "mediaId": null,
+      "updatedAt": "2026-12-16T10:10:50.771Z"
     }
   }
 }
