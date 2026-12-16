@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-16",
+  "entries": {
+    "ig/2026/12/16/aguinaldo.jpg": {
+      "type": "aguinaldo",
+      "subtype": "aguinaldo",
+      "title": "La reconciliación",
+      "status": "uploaded",
+      "updatedAt": "2026-12-16T04:40:33.884Z"
+    },
+    "ig/2026/12/16/alimento.jpg": {
+      "type": "alimento",
+      "subtype": "alimento",
+      "title": "Alimento de Hoy",
+      "status": "uploaded",
+      "updatedAt": "2026-12-16T04:40:33.884Z"
+    },
+    "ig/2026/12/16/santo.jpg": {
+      "type": "santo",
+      "subtype": "santo",
+      "title": "Santa Adelaida de Borgoña",
+      "status": "uploaded",
+      "updatedAt": "2026-12-16T04:40:33.885Z"
+    }
+  }
+}
