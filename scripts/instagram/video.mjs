@@ -1,7 +1,10 @@
 // scripts/instagram/video.mjs
-// Motor de reels (Fase 2): voz en español (edge-tts, voces neuronales es-VE),
-// subtítulos quemados (ASS) y render ffmpeg vertical 1080×1920 con zoom suave
-// sobre la tarjeta de fondo y outro fijo con logo + promoción de la app.
+// Motor de reels «historia» (Fase 2 rediseñada): voz masculina venezolana
+// (edge-tts es-VE-SebastianNeural, tono documental), múltiples escenas a
+// pantalla completa con zoom/paneo por beat, subtítulos karaoke ARRIBA con
+// la palabra actual destacada, chips de datos (fechas/cifras) y outro fijo
+// con logo + @lumenve_ + promoción de la app. Referencia: reels narrados
+// de Un Cristiano Inquieto (ver EJEMPLOS/).
 
 import { execFile } from "node:child_process";
 import { access, mkdir, readdir, stat, writeFile } from "node:fs/promises";
@@ -10,7 +13,7 @@ import path from "node:path";
 import { promisify } from "node:util";
 
 const execFileP = promisify(execFile);
-const OUTRO_SEC = 3;
+const OUTRO_SEC = 4;
 
 async function exists(p) {
   try { await access(p); return true; } catch { return false; }
@@ -65,16 +68,19 @@ export async function resolveFfmpeg() {
 }
 
 export async function synthesizeVoice(text, outMp3, logger = console.log) {
-  const voice = process.env.IG_TTS_VOICE || "es-VE-PaolaNeural";
-  const rate = process.env.IG_TTS_RATE || "-8%";
+  // Voz masculina venezolana, tono documental grave (como los reels de
+  // referencia a los que LUMEN se adapta desde el rediseño «historia»).
+  const voice = process.env.IG_TTS_VOICE || "es-VE-SebastianNeural";
+  const rate = process.env.IG_TTS_RATE || "+0%";
+  const pitch = process.env.IG_TTS_PITCH || "-2Hz";
   const scriptPath = `${outMp3}.script.txt`;
   await mkdir(path.dirname(outMp3), { recursive: true });
   await writeFile(scriptPath, text, "utf8");
-  logger(`🔊 Voz ${voice} (ritmo ${rate}) → ${path.basename(outMp3)}`);
+  logger(`🔊 Voz ${voice} (ritmo ${rate}, pitch ${pitch}) → ${path.basename(outMp3)}`);
   let lastErr = null;
   for (const py of [process.env.PYTHON, "python", "python3"].filter(Boolean)) {
     try {
-      await execFileP(py, ["-m", "edge_tts", "--file", scriptPath, "--voice", voice, "--rate", rate, "--write-media", outMp3], {
+      await execFileP(py, ["-m", "edge_tts", "--file", scriptPath, "--voice", voice, "--rate", rate, "--pitch", pitch, "--write-media", outMp3], {
         timeout: 300000,
         maxBuffer: 10 * 1024 * 1024,
       });
@@ -127,20 +133,75 @@ function chunkText(text, maxChars = 64) {
   return chunks;
 }
 
-// Subtítulos: reparte la duración entre frases en proporción a su longitud.
+// Subtítulos estilo «historia» (referencia): arriba, frase a frase, con la
+// palabra actual en blanco/negrita y el resto en gris (karaoke por palabra).
+// La duración de cada frase/palabra se reparte en proporción a su longitud.
+const ASS_GRAY = "{\\c&H00B8BDC4&}";
+const ASS_WHITE_BOLD = "{\\c&H00FFFFFF&\\b1}";
+
+function assEscapeWord(word) {
+  return String(word || "").replace(/[{}\\]/g, "").replace(/\s+/g, " ").trim();
+}
+
+function chunkWords(sentence, maxWords = 6) {
+  const words = String(sentence || "").split(/\s+/).filter(Boolean);
+  const chunks = [];
+  for (let i = 0; i < words.length; i += maxWords) chunks.push(words.slice(i, i + maxWords));
+  return chunks.length ? chunks : [[]];
+}
+
+function wrapChunkLines(words) {
+  const text = words.join(" ");
+  if (words.length < 4 || text.length <= 26) return [words];
+  const half = Math.ceil(words.length / 2);
+  return [words.slice(0, half), words.slice(half)];
+}
+
 export function buildAss(sentences, totalSec) {
-  const clean = sentences.map((s) => String(s || "").replace(/\s+/g, " ").trim()).filter(Boolean);
+  const clean = sentences
+    .map((s) => String(s || "").replace(/\s+/g, " ").trim())
+    .filter(Boolean);
   const weights = clean.map((s) => Math.max(8, s.length));
   const totalW = weights.reduce((a, b) => a + b, 0) || 1;
   const events = [];
   let t = 0;
   clean.forEach((sentence, i) => {
     const dur = (weights[i] / totalW) * totalSec;
-    const chunks = chunkText(sentence.replace(/[{}]/g, ""));
-    chunks.forEach((chunk, j) => {
-      const start = t + (dur * j) / Math.max(1, chunks.length);
-      const end = t + (dur * (j + 1)) / Math.max(1, chunks.length);
-      events.push(`Dialogue: 0,${assTime(start)},${assTime(end)},Default,,0,0,0,,${chunk}`);
+    const sentStart = t;
+    const chunks = chunkWords(sentence.replace(/[{}]/g, ""));
+    const sentChars = Math.max(1, sentence.length);
+    let charsBefore = 0;
+    chunks.forEach((chunk) => {
+      const chunkText = chunk.join(" ");
+      const chunkDur = Math.max(0.3, (dur * chunkText.length) / sentChars);
+      const chunkStart = sentStart + (dur * charsBefore) / sentChars;
+      const lines = wrapChunkLines(chunk);
+      // Índices globales de palabra dentro del chunk, por línea.
+      const lineStartIdx = [];
+      let acc = 0;
+      for (const line of lines) { lineStartIdx.push(acc); acc += line.length; }
+      const totalChunkChars = Math.max(1, chunkText.length + chunk.length - 1);
+      let chunkCharsBefore = 0;
+      chunk.forEach((rawWord, wi) => {
+        const word = assEscapeWord(rawWord);
+        const wStart = chunkStart + (chunkDur * chunkCharsBefore) / totalChunkChars;
+        const wEnd = Math.max(wStart + 0.22, chunkStart + (chunkDur * (chunkCharsBefore + rawWord.length)) / totalChunkChars);
+        const renderedLines = lines.map((line, li) => {
+          const base = lineStartIdx[li];
+          return line
+            .map((w, j) => {
+              const gi = base + j;
+              const ew = assEscapeWord(w);
+              return gi === wi ? `${ASS_WHITE_BOLD}${ew}${ASS_GRAY}` : ew;
+            })
+            .join(" ");
+        });
+        events.push(
+          `Dialogue: 0,${assTime(wStart)},${assTime(wEnd)},Default,,0,0,0,,${ASS_GRAY}${renderedLines.join("\\N")}`
+        );
+        chunkCharsBefore += rawWord.length + 1;
+      });
+      charsBefore += chunkText.length + 1;
     });
     t += dur;
   });
@@ -153,7 +214,7 @@ export function buildAss(sentences, totalSec) {
     "",
     "[V4+ Styles]",
     "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
-    "Style: Default,Arial,54,&H00FFFFFF,&H000000FF,&H9A000000,&HAA000000,-1,0,0,0,100,100,0,0,3,2,0,2,64,64,250,1",
+    "Style: Default,Arial,48,&H00FFFFFF,&H00C4BDB8,&H9A000000,&HAA000000,0,0,0,0,100,100,0,0,1,3,1,0,8,40,40,250,1",
     "",
     "[Events]",
     "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
@@ -178,48 +239,102 @@ async function findFont() {
 const escFilterPath = (p) => p.replace(/\\/g, "/").replace(/:/g, "\\:").replace(/'/g, "\\'");
 const escDrawtext = (s) => String(s).replace(/\\/g, "\\\\").replace(/:/g, "\\:").replace(/'/g, "\\'").replace(/%/g, "\\%");
 
-export async function renderReel({ ffmpeg, backgroundImage, logoImage, voiceMp3, assPath, outMp4, voiceSec, logger = console.log }) {
+function zoomVariant(i, frames) {
+  const F = Math.max(1, frames);
+  const centerX = "iw/2-(iw/zoom/2)";
+  switch (i % 4) {
+    case 0: return { z: `1+0.16*on/${F}`, x: centerX, y: "ih/2-(ih/zoom/2)" };
+    case 1: return { z: `1+0.16*on/${F}`, x: centerX, y: "(ih/zoom)*0.10" };
+    case 2: return { z: `1+0.16*on/${F}`, x: centerX, y: "ih-(ih/zoom)" };
+    default: return { z: `1.20-0.16*on/${F}`, x: centerX, y: "ih/2-(ih/zoom/2)" };
+  }
+}
+
+export async function renderReel({ ffmpeg, backgroundImage, scenes, logoImage, voiceMp3, assPath, outMp4, voiceSec, logger = console.log }) {
   await mkdir(path.dirname(outMp4), { recursive: true });
   const font = await findFont();
-  if (!font) logger("⚠️  Sin fuente para el outro (define IG_FONT_PATH); el cierre irá solo con logo/fondo");
+  if (!font) logger("⚠️  Sin fuente para chips/outro (define IG_FONT_PATH); el cierre irá solo con logo/fondo");
   const mainSec = Math.max(5, voiceSec);
-  const draw = font
-    ? `,drawtext=fontfile='${escFilterPath(font)}':text='${escDrawtext("LUMEN")}':fontsize=96:fontcolor=white:x=(w-text_w)/2:y=1020,` +
-      `drawtext=fontfile='${escFilterPath(font)}':text='${escDrawtext("Evangelio, santos y formación católica")}':fontsize=42:fontcolor=0xE8DCC0:x=(w-text_w)/2:y=1160,` +
-      `drawtext=fontfile='${escFilterPath(font)}':text='${escDrawtext("Descarga gratis en lumenve.vercel.app")}':fontsize=46:fontcolor=white:x=(w-text_w)/2:y=1245`
-    : "";
-  // Entradas: 0 = fondo (loop), 1 = logo (loop), 2 = voz.
-  const filter = [
-    `[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,` +
-      `eq=brightness=-0.06:saturation=0.95,` +
-      `zoompan=z='min(1+on*0.0006,1.15)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30,` +
-      `drawbox=x=0:y=1490:w=iw:h=430:color=black@0.48:t=fill,` +
-      `subtitles='${escFilterPath(path.basename(assPath))}',format=yuv420p,settb=AVTB[main]`,
-    `color=c=0x1B0F16:s=1080x1920:d=${OUTRO_SEC}:r=30[outrobg]`,
-    `[1:v]scale=430:-1,format=rgba[logo]`,
-    `[outrobg][logo]overlay=(W-w)/2:520${draw},format=yuv420p,settb=AVTB[outro]`,
-    `[main][outro]concat=n=2:v=1:a=0[vout]`,
-    `[2:a]aresample=44100,aformat=sample_fmts=fltp:channel_layouts=stereo[voice]`,
-    `anullsrc=channel_layout=stereo:sample_rate=44100,atrim=0:${OUTRO_SEC}[sil]`,
-    `[voice][sil]concat=n=2:v=0:a=1[aout]`,
-  ].join(";");
+  const sceneList = (Array.isArray(scenes) && scenes.length ? scenes : [{ image: backgroundImage }])
+    .filter((s) => s && s.image);
+  if (!sceneList.length) throw new Error("renderReel: sin imágenes de escena");
 
-  const args = [
-    "-y",
-    "-loop", "1", "-framerate", "30", "-t", String(mainSec + 0.5), "-i", backgroundImage,
+  // Duraciones: se normalizan para que la suma sea exactamente la voz.
+  const rawDurs = sceneList.map((s) => Math.max(0.8, Number(s.durationSec) || 1));
+  const totalRaw = rawDurs.reduce((a, b) => a + b, 0) || 1;
+  const durs = rawDurs.map((d) => (d / totalRaw) * mainSec);
+  const starts = [];
+  durs.reduce((acc, d, i) => { starts[i] = acc; return acc + d; }, 0);
+  const chips = font
+    ? sceneList
+        .map((s, i) => ({ text: String(s.chip || "").trim(), start: starts[i], end: starts[i] + durs[i] }))
+        .filter((c) => c.text)
+    : [];
+
+  const parts = [];
+  sceneList.forEach((scene, i) => {
+    const frames = Math.max(1, Math.round(durs[i] * 30));
+    const zv = zoomVariant(i, frames);
+    parts.push(
+      `[${i}:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,` +
+        `eq=brightness=-0.04:saturation=1.03,` +
+        `zoompan=z='${zv.z}':x='${zv.x}':y='${zv.y}':d=1:s=1080x1920:fps=30,` +
+        `format=yuv420p,settb=AVTB[sc${i}]`
+    );
+  });
+  const concatIn = sceneList.map((_, i) => `[sc${i}]`).join("");
+  parts.push(`${concatIn}concat=n=${sceneList.length}:v=1:a=0[scenes]`);
+
+  // Sombra superior escalonada para legibilidad de los subtítulos de arriba.
+  const shade = [0.42, 0.32, 0.22, 0.12]
+    .map((a, k) => `,drawbox=x=0:y=${k * 95}:w=iw:h=95:color=black@${a}:t=fill`)
+    .join("");
+  const chipDraw = chips
+    .map(
+      (c) =>
+        `,drawtext=fontfile='${escFilterPath(font)}':text='${escDrawtext(c.text)}':fontsize=78:fontcolor=0xFFD97A:` +
+        `box=1:boxcolor=black@0.62:boxborderw=20:x=(w-text_w)/2:y=1330:enable='between(t,${c.start.toFixed(2)},${c.end.toFixed(2)})'`
+    )
+    .join("");
+  parts.push(
+    `[scenes]${shade}${chipDraw},subtitles='${escFilterPath(path.basename(assPath))}',format=yuv420p,settb=AVTB[main]`
+  );
+
+  const n = sceneList.length;
+  const draw = font
+    ? `,drawtext=fontfile='${escFilterPath(font)}':text='${escDrawtext("LUMEN")}':fontsize=104:fontcolor=white:x=(w-text_w)/2:y=1040,` +
+      `drawtext=fontfile='${escFilterPath(font)}':text='${escDrawtext("@lumenve_")}':fontsize=58:fontcolor=0xC9A84C:x=(w-text_w)/2:y=1185,` +
+      `drawtext=fontfile='${escFilterPath(font)}':text='${escDrawtext("Seguir a LUMEN")}':fontsize=44:fontcolor=white:box=1:boxcolor=black@0.45:boxborderw=16:x=(w-text_w)/2:y=1310,` +
+      `drawtext=fontfile='${escFilterPath(font)}':text='${escDrawtext("lumenve.vercel.app")}':fontsize=42:fontcolor=0xBFD7EA:x=(w-text_w)/2:y=1430`
+    : "";
+  parts.push(
+    `color=c=0x0B2545:s=1080x1920:d=${OUTRO_SEC}:r=30[outrobg]`,
+    `[${n}:v]scale=440:-1,format=rgba[logo]`,
+    `[outrobg][logo]overlay=(W-w)/2:540${draw},format=yuv420p,settb=AVTB[outro]`,
+    `[main][outro]concat=n=2:v=1:a=0[vout]`,
+    `[${n + 1}:a]aresample=44100,aformat=sample_fmts=fltp:channel_layouts=stereo[voice]`,
+    `anullsrc=channel_layout=stereo:sample_rate=44100,atrim=0:${OUTRO_SEC}[sil]`,
+    `[voice][sil]concat=n=2:v=0:a=1[aout]`
+  );
+
+  const args = ["-y"];
+  sceneList.forEach((scene, i) => {
+    args.push("-loop", "1", "-framerate", "30", "-t", String(durs[i] + 0.1), "-i", scene.image);
+  });
+  args.push(
     "-loop", "1", "-framerate", "30", "-t", String(OUTRO_SEC), "-i", logoImage,
     "-i", voiceMp3,
-    "-filter_complex", filter,
+    "-filter_complex", parts.join(";"),
     "-map", "[vout]", "-map", "[aout]",
     "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-profile:v", "high", "-level", "4.2",
     "-c:a", "aac", "-b:a", "128k", "-ar", "44100",
     "-movflags", "+faststart", "-shortest",
-    outMp4,
-  ];
-  logger(`🎬 Renderizando reel (${mainSec.toFixed(1)}s + outro ${OUTRO_SEC}s)…`);
+    outMp4
+  );
+  logger(`🎬 Renderizando reel (${sceneList.length} escenas, ${mainSec.toFixed(1)}s + outro ${OUTRO_SEC}s)…`);
   await execFileP(ffmpeg, args, {
     cwd: path.dirname(assPath),
-    timeout: 600000,
+    timeout: 900000,
     maxBuffer: 20 * 1024 * 1024,
   });
   const info = await stat(outMp4).catch(() => null);

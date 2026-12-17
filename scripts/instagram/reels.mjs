@@ -3,11 +3,12 @@
 // Tipos: reel-formacion (diario), reel-evening (solemnidad > santo muy
 // venerado > nada), reel-solemnidad, reel-santo, reel-domingo (Evangelio).
 
+import { existsSync } from "node:fs";
 import { mkdir, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { chromium } from "@playwright/test";
 import { isSunday, VENERADOS_MMDD } from "./content.mjs";
-import { generateStories, startServer } from "./generate.mjs";
+import { startServer } from "./generate.mjs";
 import { buildAss, probeDurationSec, renderReel, resolveFfmpeg, synthesizeVoice } from "./video.mjs";
 
 const wordsOf = (t) => String(t || "").split(/\s+/).filter(Boolean).length;
@@ -181,29 +182,157 @@ export function buildCaption(content) {
   ].filter((l, i, a) => !(l === "" && a[i - 1] === "")).join("\n").trim();
 }
 
-function buildScript(content, parts, logger) {
+const CTA_HISTORIA = "Sigue a LUMEN para más historias así.";
+const CTA_COMPARTIR = "Envíaselo a alguien que no conozca su historia.";
+
+// Elige la oración de arranque (hook) entre las primeras: la que suena más
+// sorprendente (año, cifra, hecho fundacional/milagroso), como en los reels
+// de referencia. Devuelve el índice dentro de `sentences`.
+export function pickHookIndex(sentences) {
+  let best = 0;
+  let bestScore = -1;
+  (sentences || []).slice(0, 5).forEach((s, i) => {
+    let score = 0;
+    if (/\b(1\d{3}|20\d{2})\b/.test(s)) score += 4;
+    if (/\bsiglos?\b/i.test(s)) score += 2;
+    if (/\d+\s*(años|días|veces)\b/i.test(s)) score += 2;
+    if (/fundó|fundad|mártir|milagro|apareció|encontró|consagró|rechazó|entregó|proclam|canoniz|descubri|convirtió/i.test(s)) score += 3;
+    const w = wordsOf(s);
+    if (w >= 8 && w <= 28) score += 1;
+    if (i === 0) score += 0.5;
+    if (score > bestScore) { bestScore = score; best = i; }
+  });
+  return best;
+}
+
+function cleanSentences(text) {
+  return splitSentences(cleanForSpeech(text));
+}
+
+export function buildScript(content, parts, logger) {
   if (content.resolvedKind === "domingo") {
     const gospelWords = wordsOf(content.body);
-    // ~125 palabras/min medidas: 350 ≈ 2,8 min (límite cómodo de reel corto).
-    const budget = 350;
+    // ~125 palabras/min medidas: ~350 ≈ 2,8 min (límite cómodo de reel corto).
+    const budget = 340;
     const gospel = takeSentences(content.body, budget);
     const used = wordsOf(gospel);
     if (gospelWords > budget) logger(`⚠️  El Evangelio tiene ~${gospelWords} palabras; en el reel se proclama hasta ~${budget} (el resto, completo en la app).`);
-    const remaining = Math.max(45, budget - used);
+    const remaining = Math.max(40, budget - used);
     const meditation = takeSentences(content.reflection, remaining);
     const intro = `Evangelio del día. ${content.detail ? cleanForSpeech(content.detail) + ". " : ""}`;
-    return `${intro}${gospel}${meditation ? ` Meditación. ${meditation}` : ""}`.replace(/\s+/g, " ").trim();
+    return `${intro}${gospel}${meditation ? ` Meditación. ${meditation}` : ""} ${CTA_HISTORIA}`.replace(/\s+/g, " ").trim();
   }
   if (content.resolvedKind === "formacion") {
-    const body = takeSentences(content.body, 140);
-    const kp = content.detail ? ` Recuerda: ${cleanForSpeech(content.detail)}.` : "";
-    return `Formación LUMEN. ${content.title}. ${body}${kp}`.replace(/\s+/g, " ").trim();
+    // Formato «historia»: la primera oración del tema hace de hook, siguen
+    // los beats centrales y un punto clave; cierre con CTA de la cuenta.
+    const sents = cleanSentences(content.body);
+    if (!sents.length) return `Formación LUMEN. ${content.title}. ${CTA_HISTORIA}`;
+    const hook = sents[0];
+    const beats = [hook];
+    let used = wordsOf(hook);
+    for (const s of sents.slice(1)) {
+      if (used >= 118) break;
+      beats.push(s);
+      used += wordsOf(s);
+    }
+    const kpFirst = splitSentences(cleanForSpeech(content.detail || ""))[0] || "";
+    if (kpFirst && used < 140 && !beats.join(" ").toLowerCase().includes(kpFirst.toLowerCase().slice(0, 30))) {
+      beats.push(kpFirst);
+    }
+    return `${beats.join(" ")} En LUMEN seguimos formándonos en la fe cada día. ${CTA_HISTORIA}`.replace(/\s+/g, " ").trim();
   }
-  const body = takeSentences(content.body, 170);
+  // Santo / solemnidad: hook con el dato más sorprendente, luego el nombre y
+  // la biografía en orden, cierre con intercesión + compartir + seguir.
+  const sents = cleanSentences(content.body);
   const closing = content.resolvedKind === "solemnidad"
-    ? " Pidamos su intercesión en este día especial."
-    : " Que su ejemplo nos ayude a seguir a Cristo. Bendecido día para todos.";
-  return `${content.kindLabel}. ${content.title}. ${body}${closing}`.replace(/\s+/g, " ").trim();
+    ? `Pidamos su intercesión en este día especial. ${CTA_COMPARTIR} ${CTA_HISTORIA}`
+    : `Que su ejemplo nos ayude a seguir a Cristo. ${CTA_COMPARTIR} ${CTA_HISTORIA}`;
+  if (!sents.length) return `${content.title}. ${closing}`;
+  const hookIdx = pickHookIndex(sents);
+  const hook = sents[hookIdx];
+  const rest = [];
+  let used = wordsOf(hook) + wordsOf(content.title);
+  sents.forEach((s, i) => {
+    if (i === hookIdx) return;
+    if (used >= 135) return;
+    rest.push(s);
+    used += wordsOf(s);
+  });
+  const nombre = hookIdx > 0 ? `Es ${content.title}. ` : "";
+  return `${hook} ${nombre}${rest.join(" ")} ${closing}`.replace(/\s+/g, " ").trim();
+}
+
+// Chip de dato para una escena: año o cifra destacada en su texto.
+export function extractChip(text) {
+  const s = String(text || "");
+  const year = s.match(/\b(1\d{3}|20\d{2})(\s*a\.?\s?C\.?)?\b/);
+  if (year) return year[0].replace(/\s+/g, " ").trim();
+  const num = s.match(/\b\d+\s*(años|días|siglos|veces)\b/i);
+  if (num) return num[0];
+  return "";
+}
+
+function formationCover(text) {
+  const t = String(text || "").toLowerCase();
+  if (/moral/.test(t)) return "assets/moralcristiana.jpg";
+  if (/sacrament|liturg/.test(t)) return "assets/liturgiaysacramentos.jpg";
+  if (/maría|virgen|mariano/.test(t)) return "assets/lavirgenmaria.jpg";
+  if (/apolog/.test(t)) return "assets/apologetica.jpg";
+  if (/espíritu santo/.test(t)) return "assets/espiritusanto.jpg";
+  if (/mundo actual/.test(t)) return "assets/feymundoactual.jpg";
+  if (/vocaci/.test(t)) return "assets/vocacionyproposito.jpg";
+  if (/glosario/.test(t)) return "assets/glosario.jpg";
+  if (/oraci/.test(t)) return "assets/oracion.jpg";
+  if (/devoci/.test(t)) return "assets/devocion.jpg";
+  if (/catecismo/.test(t)) return "assets/catecismo.jpg";
+  if (/introduc|fundamentos|primeros pasos/.test(t)) return "assets/introduccionalafe.jpg";
+  if (/misi/.test(t)) return "assets/jovenmision_cover.png";
+  return "assets/catecismo.jpg";
+}
+
+// Plan de escenas «historia»: una imagen por beat (oración o grupo de
+// oraciones), alternando la imagen principal con apoyos temáticos.
+export function buildScenes({ content, repoRoot }) {
+  const sentences = (content.sentences || []).filter(Boolean);
+  if (!sentences.length) return [];
+  const MAX_SCENES = 10;
+  const groups = [];
+  if (sentences.length <= MAX_SCENES) {
+    sentences.forEach((s) => groups.push([s]));
+  } else {
+    const per = Math.ceil(sentences.length / MAX_SCENES);
+    for (let i = 0; i < sentences.length; i += per) groups.push(sentences.slice(i, i + per));
+  }
+  const exists = (rel) => rel && existsSync(path.join(repoRoot, rel));
+  const globalFallback = ["assets/biblia-alimento.png", "assets/oracion.jpg", "assets/catecismo.jpg", "assets/santos.jpg"]
+    .find(exists) || "assets/catecismo.jpg";
+  const mainRel = content.resolvedKind === "formacion"
+    ? formationCover(`${content.moduleTitle || ""} ${content.title || ""}`)
+    : (content.image || "");
+  const genericPool = content.resolvedKind === "santo" || content.resolvedKind === "solemnidad"
+    ? (/maría|virgen/i.test(content.title || "")
+      ? ["assets/lavirgenmaria.jpg", "assets/oracionesmariana.jpg", "assets/santos.jpg"]
+      : ["assets/oracion.jpg", "assets/santos.jpg", "assets/espiritusanto.jpg"])
+    : ["assets/biblia-alimento.png", "assets/oracion.jpg", "assets/catecismo.jpg"];
+  return groups.map((group, i) => {
+    const text = group.join(" ");
+    let rel = "";
+    if (content.resolvedKind === "domingo") {
+      rel = ["assets/biblia-alimento.png", "assets/oracion.jpg", "assets/espiritusanto.jpg", "assets/santos.jpg"][i % 4];
+    } else if (i % 3 === 2) {
+      rel = genericPool[Math.floor(i / 3) % genericPool.length];
+    } else {
+      rel = mainRel;
+    }
+    if (!exists(rel)) rel = genericPool.find(exists) || globalFallback;
+    return {
+      image: path.join(repoRoot, rel),
+      rel,
+      text,
+      chip: extractChip(text),
+      weight: Math.max(1, wordsOf(text)),
+    };
+  });
 }
 
 export async function fetchReelContent({ repoRoot, parts, kind, port, logger = console.log }) {

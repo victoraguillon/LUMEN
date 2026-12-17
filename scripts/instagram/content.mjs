@@ -56,11 +56,10 @@ export function veParts(overrideISO) {
 }
 
 // Día de la Novena de Aguinaldos para una fecha de diciembre (null fuera de
-// la temporada 15–24). El 15 comparte el Día 1 con el 16, igual que en la app.
+// la temporada 15–24). El 15 es Día 1, 16 es Día 2, … 23 es Día 9, 24 fuera.
 export function aguinaldoDayFor(parts) {
   if (parts.month !== 12) return null;
-  if (parts.day === 15) return 1;
-  if (parts.day >= 16 && parts.day <= 24) return parts.day - 15;
+  if (parts.day >= 15 && parts.day <= 23) return parts.day - 14;
   return null;
 }
 
