@@ -4,9 +4,9 @@
     "ig/2026/12/17/aguinaldo.jpg": {
       "type": "aguinaldo",
       "subtype": "aguinaldo",
-      "title": "La comprensión",
-      "status": "published",
-      "updatedAt": "2026-12-17T16:18:42.379Z",
+      "title": "El respeto",
+      "status": "uploaded",
+      "updatedAt": "2026-12-17T20:23:16.309Z",
       "relPath": "ig/2026/12/17/aguinaldo.jpg",
       "containerId": "18139458421801837",
       "mediaId": "18658431274049061"
@@ -15,8 +15,8 @@
       "type": "alimento",
       "subtype": "alimento",
       "title": "Alimento de Hoy",
-      "status": "published",
-      "updatedAt": "2026-12-17T16:18:42.379Z",
+      "status": "uploaded",
+      "updatedAt": "2026-12-17T20:23:16.309Z",
       "relPath": "ig/2026/12/17/alimento.jpg",
       "containerId": "18139458460801837",
       "mediaId": "18147338644732184"
@@ -25,8 +25,8 @@
       "type": "santo",
       "subtype": "santo",
       "title": "San Lázaro",
-      "status": "published",
-      "updatedAt": "2026-12-17T16:18:42.379Z",
+      "status": "uploaded",
+      "updatedAt": "2026-12-17T20:23:16.309Z",
       "relPath": "ig/2026/12/17/santo.jpg",
       "containerId": "18139458493801837",
       "mediaId": "17999902283843759"
