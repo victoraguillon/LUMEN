@@ -5,31 +5,31 @@
       "type": "aguinaldo",
       "subtype": "aguinaldo",
       "title": "El respeto",
-      "status": "uploaded",
-      "updatedAt": "2026-12-17T20:23:16.309Z",
+      "status": "published",
+      "updatedAt": "2026-12-17T20:23:40.570Z",
       "relPath": "ig/2026/12/17/aguinaldo.jpg",
-      "containerId": "18139458421801837",
-      "mediaId": "18658431274049061"
+      "containerId": "18139491787801837",
+      "mediaId": "18144830029624986"
     },
     "ig/2026/12/17/alimento.jpg": {
       "type": "alimento",
       "subtype": "alimento",
       "title": "Alimento de Hoy",
-      "status": "uploaded",
-      "updatedAt": "2026-12-17T20:23:16.309Z",
+      "status": "published",
+      "updatedAt": "2026-12-17T20:23:40.570Z",
       "relPath": "ig/2026/12/17/alimento.jpg",
-      "containerId": "18139458460801837",
-      "mediaId": "18147338644732184"
+      "containerId": "18139491826801837",
+      "mediaId": "17965725021266157"
     },
     "ig/2026/12/17/santo.jpg": {
       "type": "santo",
       "subtype": "santo",
       "title": "San Lázaro",
-      "status": "uploaded",
-      "updatedAt": "2026-12-17T20:23:16.309Z",
+      "status": "published",
+      "updatedAt": "2026-12-17T20:23:40.570Z",
       "relPath": "ig/2026/12/17/santo.jpg",
-      "containerId": "18139458493801837",
-      "mediaId": "17999902283843759"
+      "containerId": "18139491868801837",
+      "mediaId": "17948959161383880"
     }
   }
 }
