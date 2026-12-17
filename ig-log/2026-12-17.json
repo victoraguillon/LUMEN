@@ -5,22 +5,31 @@
       "type": "aguinaldo",
       "subtype": "aguinaldo",
       "title": "La comprensión",
-      "status": "uploaded",
-      "updatedAt": "2026-12-17T16:18:17.041Z"
+      "status": "published",
+      "updatedAt": "2026-12-17T16:18:42.379Z",
+      "relPath": "ig/2026/12/17/aguinaldo.jpg",
+      "containerId": "18139458421801837",
+      "mediaId": "18658431274049061"
     },
     "ig/2026/12/17/alimento.jpg": {
       "type": "alimento",
       "subtype": "alimento",
       "title": "Alimento de Hoy",
-      "status": "uploaded",
-      "updatedAt": "2026-12-17T16:18:17.042Z"
+      "status": "published",
+      "updatedAt": "2026-12-17T16:18:42.379Z",
+      "relPath": "ig/2026/12/17/alimento.jpg",
+      "containerId": "18139458460801837",
+      "mediaId": "18147338644732184"
     },
     "ig/2026/12/17/santo.jpg": {
       "type": "santo",
       "subtype": "santo",
       "title": "San Lázaro",
-      "status": "uploaded",
-      "updatedAt": "2026-12-17T16:18:17.042Z"
+      "status": "published",
+      "updatedAt": "2026-12-17T16:18:42.379Z",
+      "relPath": "ig/2026/12/17/santo.jpg",
+      "containerId": "18139458493801837",
+      "mediaId": "17999902283843759"
     }
   }
 }
