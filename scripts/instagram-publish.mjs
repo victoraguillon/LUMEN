@@ -157,11 +157,15 @@ async function runReel({ args, parts, dryRun, preview, hasSecrets, isCI }) {
     const verified = await client.verify();
     log(`✅ Cuenta verificada: @${verified.ig.username || "?"} (${verified.ig.account_type || "?"})`);
     const relPath = reelRelPath(parts, content.subtype);
-    const ledger = await storage.readLedger();
-    if (ledger[relPath] && ledger[relPath].status === "published") {
-      log("✅ Este reel ya está publicado hoy según el ledger; se omite (anti-duplicados).");
-      await summary(`## Instagram · reel ${parts.iso}\n\nYa publicado hoy (ledger). Sin duplicados.`);
-      return;
+    // Anti-duplicados solo en ejecuciones programáticas (CI/GitHub Actions).
+    // Las manuales siempre publican.
+    if (Boolean(process.env.GITHUB_ACTIONS || process.env.CI)) {
+      const ledger = await storage.readLedger();
+      if (ledger[relPath] && ledger[relPath].status === "published") {
+        log("✅ Este reel ya está publicado hoy según el ledger; se omite (anti-duplicados).");
+        await summary(`## Instagram · reel ${parts.iso}\n\nYa publicado hoy (ledger). Sin duplicados.`);
+        return;
+      }
     }
     const urls = await storage.upload([{ entry: { absPath: file.absPath }, relPath }]);
     const url = urls.get(relPath);
@@ -245,11 +249,15 @@ async function runCarousel({ args, parts, dryRun, preview, hasSecrets }) {
     const verified = await client.verify();
     log(`✅ Cuenta verificada: @${verified.ig.username || "?"} (${verified.ig.account_type || "?"})`);
     const parentRel = carouselParentRelPath(parts, content.subtype);
-    const ledger = await storage.readLedger();
-    if (ledger[parentRel] && ledger[parentRel].status === "published") {
-      log("✅ Este carrusel ya está publicado hoy según el ledger; se omite (anti-duplicados).");
-      await summary(`## Instagram · carrusel ${parts.iso}\n\nYa publicado hoy (ledger). Sin duplicados.`);
-      return;
+    // Anti-duplicados solo en ejecuciones programáticas (CI/GitHub Actions).
+    // Las manuales siempre publican.
+    if (Boolean(process.env.GITHUB_ACTIONS || process.env.CI)) {
+      const ledger = await storage.readLedger();
+      if (ledger[parentRel] && ledger[parentRel].status === "published") {
+        log("✅ Este carrusel ya está publicado hoy según el ledger; se omite (anti-duplicados).");
+        await summary(`## Instagram · carrusel ${parts.iso}\n\nYa publicado hoy (ledger). Sin duplicados.`);
+        return;
+      }
     }
     const uploadFiles = files.map((f, i) => ({
       entry: { absPath: f.absPath, type: "carousel", subtype: content.subtype, title: content.title },
@@ -383,15 +391,20 @@ async function main() {
     const verified = await client.verify();
     log(`✅ Cuenta verificada: @${verified.ig.username || "?"} (${verified.ig.account_type || "?"})`);
 
+    // Anti-duplicados: solo aplicar en ejecuciones programáticas (CI/GitHub Actions).
+    // Las ejecuciones manuales siempre generan y publican todas las historias.
+    const isProgrammatic = Boolean(process.env.GITHUB_ACTIONS || process.env.CI);
     const ledger = await storage.readLedger();
-    const pending = generated.filter((g) => {
-      const rel = storageRelPath(parts, g.subtype, g.page - 1, g.totalPages);
-      return !(ledger[rel] && ledger[rel].status === "published");
-    });
-    if (pending.length < generated.length) {
+    const pending = isProgrammatic
+      ? generated.filter((g) => {
+          const rel = storageRelPath(parts, g.subtype, g.page - 1, g.totalPages);
+          return !(ledger[rel] && ledger[rel].status === "published");
+        })
+      : generated;
+    if (isProgrammatic && pending.length < generated.length) {
       log(`ℹ️  ${generated.length - pending.length} imagen(es) ya publicadas hoy según el ledger; se omiten (anti-duplicados).`);
     }
-    if (!pending.length) {
+    if (!pending.length && isProgrammatic) {
       log("✅ Nada pendiente: las historias de hoy ya están publicadas.");
       await summary(`## Instagram · ${parts.iso}\n\nYa publicado hoy (ledger). Sin duplicados.`);
       return;
