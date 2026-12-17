@@ -391,24 +391,9 @@ async function main() {
     const verified = await client.verify();
     log(`✅ Cuenta verificada: @${verified.ig.username || "?"} (${verified.ig.account_type || "?"})`);
 
-    // Anti-duplicados: solo aplicar en ejecuciones programáticas (CI/GitHub Actions).
-    // Las ejecuciones manuales siempre generan y publican todas las historias.
-    const isProgrammatic = Boolean(process.env.GITHUB_ACTIONS || process.env.CI);
-    const ledger = await storage.readLedger();
-    const pending = isProgrammatic
-      ? generated.filter((g) => {
-          const rel = storageRelPath(parts, g.subtype, g.page - 1, g.totalPages);
-          return !(ledger[rel] && ledger[rel].status === "published");
-        })
-      : generated;
-    if (isProgrammatic && pending.length < generated.length) {
-      log(`ℹ️  ${generated.length - pending.length} imagen(es) ya publicadas hoy según el ledger; se omiten (anti-duplicados).`);
-    }
-    if (!pending.length && isProgrammatic) {
-      log("✅ Nada pendiente: las historias de hoy ya están publicadas.");
-      await summary(`## Instagram · ${parts.iso}\n\nYa publicado hoy (ledger). Sin duplicados.`);
-      return;
-    }
+    // Las historias de la mañana (aguinaldo, alimento, santo) siempre se publican sin anti-duplicados.
+    // El ledger solo se usa para reels y carruseles en ejecuciones programáticas.
+    const pending = generated;
 
     const files = pending.map((entry) => ({
       entry,
