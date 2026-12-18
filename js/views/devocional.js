@@ -248,7 +248,7 @@ const DevocionalView = {
             title = 'Se acercan las Misas de Aguinaldo';
             body = 'Celebramos la Novena de Aguinaldos junto al pesebre. Prepárate para rezar cada amanecer con María y José, camino de Belén.';
         } else {
-            const n = day - 15;
+            const n = day - 14;
             title = 'Día ' + n + ' de 9 · Misa de Aguinaldo';
             body = 'Hoy meditamos: <strong>' + (titles[day] || '') + '</strong> (' + day + ' de diciembre). Lee la consideración del día, reza las oraciones de salida y comparte su imagen.';
             if (typeof EvangelioView !== 'undefined' && EvangelioView.openDate) {

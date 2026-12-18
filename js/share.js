@@ -173,7 +173,7 @@ const LumenShare = {
         const texts = (page && page.texts) || [];
         const date = o.date ? '<div class="sc-date">' + esc(o.date) + '</div>' : '';
         const img = hero && o.image ? '<img class="sc-image" alt="" crossorigin="anonymous" src="' + esc(o.image) + '">' : '';
-        const banner = hero && o.banner ? '<img class="sc-banner" alt="" crossorigin="anonymous" src="' + esc(o.banner) + '">' : '';
+        const banner = o.banner ? '<img class="sc-banner" alt="" crossorigin="anonymous" src="' + esc(o.banner) + '">' : '';
         const portrait = hero && o.portrait ? '<img alt="" crossorigin="anonymous" src="' + esc(o.portrait) + '">' : '';
         const kind = hero && o.kind ? '<div class="sc-eyebrow">' + esc(o.kind) + '</div>' : '';
         const title = hero && o.title ? '<h1 class="sc-title">' + esc(o.title) + '</h1>' : '';
@@ -746,7 +746,30 @@ const LumenShare = {
             ? NOVENAS_DATA.find(function(n) { return n.id === 'novena-aguinaldos'; })
             : null;
         if (!nov) { LumenUI.showToast('Abre la Novena de Aguinaldos primero', 'error'); return; }
-        const d = nov.days.find(function(x) { return x.day === (+dayNum); }) || nov.days[(+dayNum) - 1];
+        if (dayNum === undefined || dayNum === null) {
+            // Calcular el día actual de la novena en hora de Caracas:
+            // 15 de diciembre → día 1, 16 → día 2, ..., 24 → día 9.
+            try {
+                const p = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Caracas', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()).split('-');
+                const year = +p[0];
+                const month = +p[1];
+                const day = +p[2];
+                if (month === 12 && day >= 15 && day <= 24) {
+                    dayNum = day - 15 + 1;
+                } else {
+                    dayNum = 1;
+                }
+            } catch (e) {
+                const n = new Date();
+                const pp = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Caracas', year: 'numeric', month: '2-digit', day: '2-digit' }).format(n).split('-');
+                const year = +pp[0];
+                const month = +pp[1];
+                const day = +pp[2];
+                if (month === 12 && day >= 15 && day <= 24) dayNum = day - 15 + 1;
+                else dayNum = 1;
+            }
+        }
+        const d = nov.days.find(function(x) { return x.day === dayNum; }) || nov.days[(dayNum || 0) - 1];
         if (!d) { LumenUI.showToast('No se encontró el día de la novena', 'error'); return; }
         // Extracto para la imagen: primer párrafo de la reflexión (se salta la
         // antífona de apertura cuando el día empieza con ella), recortado por

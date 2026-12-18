@@ -72,9 +72,9 @@ const InicioView = {
             </div>
         </section>`;
         }
-        const n = Math.min(9, Math.max(1, day - 15));
+        const n = Math.min(9, Math.max(1, day - 14));
         const shareBtn = (typeof LumenShare !== 'undefined' && LumenShare.buttonHTML)
-            ? LumenShare.buttonHTML('LumenShare.aguinaldoDia(' + n + ')', 'Compartir imagen del día')
+            ? LumenShare.buttonHTML('LumenShare.aguinaldoDia()', 'Compartir imagen del día')
             : '';
         return `<section class="aguinaldo-home-hero reveal" aria-label="Novena de Aguinaldos">
             ${stars}
@@ -146,7 +146,7 @@ const InicioView = {
         const _aMonth = _veA ? _veA.month : _nowA.getMonth() + 1;
         const _aDay = _veA ? _veA.day : _nowA.getDate();
         const _inAguinaldo = _aMonth === 12 && _aDay >= 1 && _aDay <= 24;
-        const _aNum = (_inAguinaldo && _aDay >= 16) ? (_aDay - 15) : 0;
+        const _aNum = (_inAguinaldo && _aDay >= 16) ? (_aDay - 14) : 0;
         const _aFaltan = 15 - _aDay;
         const aguinaldoCard = !_inAguinaldo ? '' : (_aDay < 15 ? `
                 <div class="today-card" role="img" aria-label="Cuenta regresiva para la Novena de Aguinaldos: faltan ${_aFaltan} días">

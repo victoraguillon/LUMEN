@@ -1,14 +1,14 @@
 name: LUMEN Instagram Stories
 
 # Fase 1: historias diarias (Santo/Solemnidad + Alimento [+ Aguinaldo 15–24 dic]).
-# 06:00 America/Caracas = 10:00 UTC. Las imágenes se alojan en la rama pública
+# 07:00 America/Caracas = 11:00 UTC. Las imágenes se alojan en la rama pública
 # `ig-media` del repo (raw.githubusercontent.com) para que Meta las descargue.
 # Secretos: IG_USER_ID + INSTAGRAM_ACCESS_TOKEN (nunca la contraseña).
 # Opcional: SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY + bucket (si existen, se usan).
 
 on:
   schedule:
-    - cron: '0 10 * * *'
+    - cron: '0 11 * * *'
   workflow_dispatch:
     inputs:
       dry_run:
@@ -86,3 +86,4 @@ jobs:
           path: dist/instagram/
           if-no-files-found: ignore
           retention-days: 14
+

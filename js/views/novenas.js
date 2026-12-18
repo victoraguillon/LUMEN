@@ -96,7 +96,7 @@ const NovenasView = {
         const year = ve.year;
         const month = ve.month;
         const day = ve.day;
-        const startDay = nov.seasonal.novenaStartDay || 16;
+        const startDay = nov.seasonal.novenaStartDay || 15;
         const total = nov.seasonal.novenaDays || nov.days.length;
         const part = function(s, which) { const p = String(s).split('-'); return which === 'm' ? (+p[0]) : (+p[1]); };
         const winMonth = part(nov.seasonal.startMonthDay || '12-12', 'm');
