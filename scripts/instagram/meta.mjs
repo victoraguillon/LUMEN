@@ -115,8 +115,21 @@ export class InstagramMeta {
       media_type: "STORIES",
     });
     if (preview) return { containerId, mediaId: null, preview: true };
-    const mediaId = await this.publishContainer(containerId);
-    return { containerId, mediaId, preview: false };
+    let lastError;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        await this.waitContainerReady(containerId);
+        const mediaId = await this.publishContainer(containerId);
+        return { containerId, mediaId, preview: false };
+      } catch (e) {
+        lastError = e;
+        await new Promise((r) => setTimeout(r, 5000));
+      }
+    }
+    throw new MetaError(
+      `Graph API POST /media_publish → HTTP ${lastError?.payload?.raw?.slice(0, 100) || "unknown"}: the container ${containerId} could not be published after 3 attempts`,
+      lastError?.payload
+    );
   }
 
   // Reel (Fase 2). El vídeo debe estar en una URL pública accesible por Meta;

@@ -404,6 +404,18 @@ async function main() {
     for (const f of files) {
       const url = urls.get(f.relPath);
       if (!url) throw new Error(`El almacenamiento no devolvió URL pública para ${f.relPath}`);
+
+      // Asegurarse de que la URL sea accesible antes de publicar (poll HEAD, máximo 90 s).
+      let urlOk = false;
+      for (let i = 0; i < 18; i++) {
+        try {
+          const h = await fetch(url, { method: "HEAD" });
+          if (h.ok) { urlOk = true; break; }
+        } catch {}
+        await new Promise((r) => setTimeout(r, 5000));
+      }
+      if (!urlOk) throw new Error(`La URL no respondió 200 HEAD después de esperar (~90 s): ${url}`);
+
       const res = await client.publishStory(url, { preview });
       const rec = {
         relPath: f.relPath,

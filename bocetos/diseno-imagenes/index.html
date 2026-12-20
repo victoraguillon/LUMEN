@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUMEN · Bocetos de diseño — Imágenes compartibles</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; background: #e9eef5; color: #16263c; }
+  header.intro { max-width: 1100px; margin: 0 auto; padding: 34px 20px 8px; }
+  header.intro h1 { font-family: Georgia, "Times New Roman", serif; font-size: 30px; margin: 0 0 8px; }
+  header.intro p { margin: 0 0 6px; line-height: 1.55; color: #42536b; max-width: 820px; }
+  .reco { display: inline-block; background: #14632f; color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .06em; padding: 2px 8px; border-radius: 999px; vertical-align: middle; margin-left: 8px; text-transform: uppercase; }
+  main { max-width: 1180px; margin: 0 auto; padding: 10px 20px 60px; }
+  section.apartado { margin-top: 40px; }
+  section.apartado > h2 { font-family: Georgia, serif; font-size: 24px; margin: 0 0 4px; }
+  section.apartado > p.desc { margin: 0 0 18px; color: #42536b; line-height: 1.5; max-width: 860px; }
+  .variante > h3 { font-size: 16px; margin: 26px 0 4px; }
+  .variante > p { margin: 0 0 12px; color: #5a6b82; font-size: 14px; line-height: 1.5; max-width: 860px; }
+  .row { display: grid; grid-template-columns: repeat(3, minmax(220px, 330px)); gap: 22px; justify-content: center; }
+  @media (max-width: 980px) { .row { grid-template-columns: repeat(auto-fit, minmax(220px, 330px)); } }
+  .frame-wrap { margin: 0; }
+  .frame-wrap figcaption { text-align: center; font-size: 12px; font-weight: 600; color: #5a6b82; margin-top: 8px; }
+  .frame { container-type: inline-size; width: 100%; border-radius: 16px; overflow: hidden; box-shadow: 0 12px 32px rgba(10,25,47,.20); background: #fff; }
+  .f-historia { aspect-ratio: 9 / 16; }
+  .f-post { aspect-ratio: 4 / 5; }
+  .f-cuadrado { aspect-ratio: 1 / 1; }
+
+  /* ===== Tarjeta de boceto (escala con el ancho del marco: unidades cqw) ===== */
+  .card { --a:#245888; --b:#005f8a; --brand:#1f4a74; --accent:#2c5f8a; --strong:#14293f; --ink:#334155; --bg1:#eef4f9; --gold:#c9a84c;
+    height: 100%; display: flex; flex-direction: column; padding: 7cqw 7cqw 5cqw; position: relative;
+    background: linear-gradient(160deg, var(--bg1) 0%, #ffffff 45%, #ffffff 100%); color: var(--ink); font-family: Georgia, "Times New Roman", serif; }
+  .card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1.7cqw; background: linear-gradient(135deg, var(--a), var(--b)); }
+  .th-reminder { --a:#c99a3b; --b:#a26f13; --brand:#8a5a00; --accent:#9a6b1f; --strong:#3d2c10; --ink:#5c4a26; --bg1:#fff7e6; }
+  .th-santo { --a:#5b3a7e; --b:#3d2760; --brand:#4a2f6e; --accent:#7a5aa0; --strong:#2a1a44; --ink:#463a5c; --bg1:#f6f1fb; --gold:#d4af37; }
+  .th-aguinaldo { --a:#14532d; --b:#7f1d1d; --brand:#14532d; --accent:#92600a; --strong:#33240d; --ink:#57492e; --bg1:#f7f1de; --gold:#d4af37; }
+  .th-formacion { --a:#245888; --b:#173b5e; --brand:#1f4a74; --accent:#2c5f8a; --strong:#14293f; --ink:#334155; --bg1:#eef4f9; }
+  .th-devocional { --a:#2f7d4f; --b:#1f5a38; --brand:#1f5a38; --accent:#3d6b34; --strong:#163a27; --ink:#3c4a3a; --bg1:#f0f7f1; }
+  .card.bleed { padding: 0; }
+  .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6cqw; position: relative; z-index: 2; }
+  .brand { font-weight: 700; letter-spacing: .32em; font-size: 4.4cqw; color: var(--brand); }
+  .brand .mark { color: var(--gold); margin-right: 2cqw; }
+  .head.light .brand { color: #fff; }
+  .date { font-family: "Segoe UI", system-ui, sans-serif; font-size: 2.7cqw; font-weight: 600; color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 1.4cqw 3cqw; background: rgba(255,255,255,.65); white-space: nowrap; }
+  .head.light .date { color: #ffe9a8; border-color: rgba(255,233,168,.7); background: rgba(0,0,0,.25); }
+  .eyebrow { text-transform: uppercase; letter-spacing: .22em; font-size: 2.6cqw; font-weight: 700; color: var(--accent); margin-bottom: 3.5cqw; font-family: "Segoe UI", system-ui, sans-serif; white-space: nowrap; }
+  .eyebrow::before { content: ""; display: inline-block; width: 7cqw; height: .8cqw; border-radius: 99px; background: var(--gold); margin-right: 2.5cqw; vertical-align: middle; }
+  .band { width: 100%; height: 29%; object-fit: cover; border-radius: 3.5cqw; margin-bottom: 5cqw; display: block; }
+  .band.tall { height: 38%; }
+  .th-aguinaldo .band { border: .8cqw solid #d4af37; }
+  .medallion { width: 33cqw; height: 33cqw; border-radius: 50%; object-fit: cover; border: 1.1cqw solid var(--gold); display: block; margin: 0 auto 5cqw; box-shadow: 0 2cqw 5cqw rgba(0,0,0,.18); }
+  .arch { width: 43cqw; height: 50cqw; object-fit: cover; border-radius: 23cqw 23cqw 3cqw 3cqw; border: 1.1cqw solid var(--gold); display: block; margin: 0 auto 5cqw; box-shadow: 0 2cqw 5cqw rgba(0,0,0,.18); }
+  .medallion-fallback, .arch-fallback { display: flex; align-items: center; justify-content: center; margin: 0 auto 5cqw; color: #fff; font-weight: 700; background: linear-gradient(150deg, var(--a), var(--b)); border: 1.1cqw solid var(--gold); }
+  .medallion-fallback { width: 33cqw; height: 33cqw; border-radius: 50%; font-size: 12cqw; }
+  .arch-fallback { width: 43cqw; height: 50cqw; border-radius: 23cqw 23cqw 3cqw 3cqw; font-size: 18cqw; }
+  .quote { font-style: italic; font-size: 6.2cqw; line-height: 1.38; color: var(--strong); margin: 0 0 4cqw; }
+  .quote.center { text-align: center; }
+  .cite { font-size: 3cqw; font-weight: 700; text-transform: uppercase; letter-spacing: .28em; color: var(--accent); margin: 0 0 4cqw; font-family: "Segoe UI", system-ui, sans-serif; }
+  .cite.center { text-align: center; }
+  .title { font-weight: 700; font-size: 6.9cqw; line-height: 1.18; color: var(--strong); margin: 0 0 3.5cqw; }
+  .title.center { text-align: center; }
+  .subhead { font-family: "Segoe UI", system-ui, sans-serif; font-size: 2.8cqw; font-weight: 700; text-transform: uppercase; letter-spacing: .26em; color: var(--accent); margin: 3cqw 0 2.5cqw; }
+  .body { font-family: "Segoe UI", system-ui, sans-serif; font-size: 3.7cqw; line-height: 1.62; font-weight: 300; margin: 0; }
+  .foot { margin-top: auto; position: relative; z-index: 2; }
+  .rule { display: block; height: .8cqw; border-radius: 99px; background: linear-gradient(90deg, var(--a), var(--gold)); margin-bottom: 3cqw; }
+  .footrow { display: flex; justify-content: space-between; align-items: center; font-family: "Segoe UI", system-ui, sans-serif; font-size: 2.8cqw; color: #8a94a6; }
+  .footrow strong { color: var(--brand); font-family: Georgia, serif; letter-spacing: .25em; }
+  .split { display: flex; gap: 5cqw; flex: 1; min-height: 0; }
+  .split .txt { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  .split img.side { width: 36%; object-fit: cover; border-radius: 3cqw; display: block; }
+  .fullbleed { position: absolute; inset: 0; }
+  .fullbleed > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(24,14,4,.28) 0%, rgba(24,14,4,.55) 55%, rgba(24,14,4,.88) 100%); display: flex; flex-direction: column; justify-content: space-between; padding: 7cqw; color: #fff; }
+  .overlay .quote { color: #fff; }
+  .overlay .cite { color: #ffe9a8; }
+  .chip { display: inline-block; font-family: "Segoe UI", system-ui, sans-serif; font-size: 2.8cqw; font-weight: 700; color: #ffe9a8; border: 1px solid rgba(255,233,168,.75); border-radius: 999px; padding: 1.4cqw 3.2cqw; }
+  /* Ajustes por formato: energía en 9:16 (sin vacío) y respiro en 1:1 */
+  .f-historia .medallion, .f-historia .medallion-fallback { width: 45cqw; height: 45cqw; }
+  .f-historia .arch, .f-historia .arch-fallback { width: 57cqw; height: 67cqw; }
+  .f-historia .band { height: 31%; }
+  .f-historia .band.tall { height: 27.5%; }
+  .f-historia .head { margin-bottom: 5cqw; }
+  .f-historia .band { margin-bottom: 4cqw; }
+  .f-historia .eyebrow { margin-bottom: 3cqw; }
+  .f-post .th-aguinaldo .band.tall { object-position: 50% 72%; }
+  .f-cuadrado .th-aguinaldo .band.tall { object-position: 50% 75%; }
+  .f-historia .title { margin-bottom: 2.8cqw; }
+  .f-historia .quote { margin-bottom: 3cqw; }
+  .f-historia .quote { font-size: 7cqw !important; line-height: 1.45; }
+  .f-historia .title { font-size: 7.9cqw; }
+  .f-historia .body { font-size: 4.05cqw; line-height: 1.62; }
+  .f-historia .cite { font-size: 3.4cqw; }
+  .band.low { height: 20%; }
+  .f-historia .band.low { height: 24%; }
+  .f-post .band.low { height: 18%; }
+  .f-cuadrado .band.low { height: 15% !important; }
+  .th-devocional .fullbleed > img { object-position: 50% 42%; }
+  .f-post .band { height: 24%; }
+  .f-post .band.tall { height: 20%; }
+  .f-post .head { margin-bottom: 4cqw; }
+  .f-post .band { margin-bottom: 3.5cqw; }
+  .f-post .title { margin-bottom: 2.5cqw; }
+  .f-post .quote { line-height: 1.32; margin-bottom: 2.5cqw; }
+  .f-post .cite { margin-bottom: 3cqw; }
+  .f-post .subhead { margin: 2cqw 0 2cqw; }
+  .f-post .band.low { object-position: 50% 78%; }
+  .f-cuadrado .band.low { object-position: 50% 88%; }
+  .f-post .medallion, .f-post .medallion-fallback { width: 30cqw; height: 30cqw; }
+  .f-post .arch, .f-post .arch-fallback { width: 39cqw; height: 46cqw; }
+  .f-post .quote { font-size: 5.1cqw !important; }
+  .f-post .title { font-size: 6.3cqw; }
+  .f-post .body { font-size: 3.3cqw; line-height: 1.5; }
+  .f-cuadrado .card { padding: 5cqw 7cqw 4cqw; }
+  .f-cuadrado .head { margin-bottom: 2.5cqw; }
+  .f-cuadrado .medallion, .f-cuadrado .medallion-fallback { width: 22cqw; height: 22cqw; margin-bottom: 2.5cqw; }
+  .f-cuadrado .arch, .f-cuadrado .arch-fallback { width: 29cqw; height: 34cqw; margin-bottom: 2.5cqw; }
+  .f-cuadrado .band { height: 16% !important; margin-bottom: 2.5cqw; }
+  .f-cuadrado .band.tall { height: 21% !important; }
+  .f-cuadrado .quote { font-size: 4.7cqw !important; line-height: 1.32; margin-bottom: 2cqw; }
+  .f-cuadrado .title { font-size: 5.2cqw; margin-bottom: 2cqw; }
+  .f-cuadrado .body { font-size: 2.9cqw; line-height: 1.45; }
+  .f-cuadrado .eyebrow { font-size: 2.4cqw; margin-bottom: 2cqw; }
+  .f-cuadrado .cite { font-size: 2.7cqw; margin-bottom: 2cqw; }
+  .f-cuadrado .subhead { margin: 1.6cqw 0 1.4cqw; }
+</style>
+</head>
+<body>
+<header class="intro">
+  <h1>Bocetos de diseño · Imágenes compartibles de LUMEN</h1>
+  <p>Dos variantes por apartado, cada una en los tres formatos de salida: <strong>Historia 9:16</strong>, <strong>Post vertical 4:5</strong> y <strong>Cuadrado 1:1</strong>. La variante marcada como <span class="reco">Recomendada</span> es mi propuesta por defecto; la otra es la alternativa para comparar. El contenido es real (frases, santoral y módulos de la app) reducido a muestra.</p>
+  <p>Los retratos usan imágenes ya bundladas del proyecto (San Pío, San José); cuando una persona no tiene retrato curado, el diseño usa el medallón/arco con iniciales. El pesebre y la Biblia son ilustraciones SVG propias creadas para estos bocetos.</p>
+</header>
+<main id="gallery"></main>
+<script>
+(function () {
+  var H = function (light) {
+    return '<div class="head' + (light ? ' light' : '') + '"><span class="brand"><span class="mark">&#10013;</span>LUMEN</span><span class="date">12 de diciembre de 2026</span></div>';
+  };
+  var F = function (note) {
+    return '<div class="foot"><span class="rule"></span><div class="footrow"><strong>LUMEN</strong><span>' + (note || '') + '</span><span>lumenve.vercel.app</span></div></div>';
+  };
+  var PIO = '../../assets/padrepio.jpg';
+  var JOSE = '../../assets/sanjose.webp';
+  var CATE = '../../assets/catecismo.jpg';
+  var PESEBRE = '../../assets/pesebre-aguinaldo.svg';
+  var BIBLIA = '../../assets/biblia-alimento.svg';
+  var citaPio = '&ldquo;Ora, espera y no te preocupes. La inquietud es in&uacute;til. Dios es misericordioso y escuchar&aacute; tu oraci&oacute;n.&rdquo;';
+  var bioJose = 'Esposo de Mar&iacute;a y padre adoptivo de Jes&uacute;s, custodio de la Sagrada Familia. Modelo de fe silenciosa, trabajo y obediencia; la Iglesia lo venera como patrono de la familia y del trabajo.';
+  var extractoDia = 'Caminamos con Mar&iacute;a y Jos&eacute; hacia Bel&eacute;n, esperando al Ni&ntilde;o Jes&uacute;s que viene a iluminar nuestra casa y a renovar nuestra esperanza.';
+
+  var SECCIONES = [
+    {
+      id: 'friendly', titulo: 'Friendly Reminder', tema: 'th-reminder',
+      desc: 'La frase del d&iacute;a con su autor. La imagen propia es el retrato de la persona que la dijo.',
+      variantes: [
+        { clave: 'a', nombre: 'A &middot; Medall&oacute;n con retrato', reco: true,
+          ayuda: 'Retrato circular con anillo dorado sobre fondo crema c&aacute;lido; la cita domina y el autor cierra. Cercana y editorial.',
+          html: H() + '<div class="eyebrow">Friendly Reminder</div><img class="medallion" src="' + PIO + '" alt=""><p class="quote center">' + citaPio + '</p><p class="cite center">San P&iacute;o de Pietrelcina</p>' + F() },
+        { clave: 'b', nombre: 'B &middot; Retrato editorial superior',
+          ayuda: 'El retrato ocupa la franja superior a todo ancho y la cita va debajo, alineada a la izquierda. M&aacute;s moderna, tipo revista.',
+          html: H() + '<img class="band tall" src="' + PIO + '" alt=""><div class="eyebrow">Friendly Reminder</div><p class="quote">' + citaPio + '</p><p class="cite">San P&iacute;o de Pietrelcina</p>' + F() }
+      ]
+    },
+    {
+      id: 'santo', titulo: 'Santo del d&iacute;a', tema: 'th-santo',
+      desc: 'La persona celebrada manda: retrato enmarcado y su vida en breve. El mismo molde servir&iacute;a para los santos de Formaci&oacute;n.',
+      variantes: [
+        { clave: 'a', nombre: 'A &middot; Arco del santo', reco: true,
+          ayuda: 'Retrato en marco de arco con borde dorado (identidad actual de calendarios lit&uacute;rgicos), nombre en grande y biograf&iacute;a debajo. Sin retrato curado, el arco lleva las iniciales.',
+          html: H() + '<div class="eyebrow">Santo del d&iacute;a</div><img class="arch" src="' + JOSE + '" alt=""><h3 class="title center">San Jos&eacute;</h3><p class="body">' + bioJose + '</p>' + F('Fiesta: 19 de marzo') },
+        { clave: 'b', nombre: 'H&eacute;roe superior',
+          ayuda: 'Imagen del santo en franja alta a todo ancho, nombre grande y biograf&iacute;a en tarjeta suave debajo.',
+          html: H() + '<img class="band tall" src="' + JOSE + '" alt=""><div class="eyebrow">Santo del d&iacute;a &middot; 19 de marzo</div><h3 class="title">San Jos&eacute;</h3><p class="body">' + bioJose + '</p>' + F() }
+      ]
+    },
+    {
+      id: 'aguinaldo', titulo: 'Novena de Aguinaldos', tema: 'th-aguinaldo',
+      desc: 'Estilo navide&ntilde;o: verde pino, rojo y dorado, con el pesebre dentro de la imagen.',
+      variantes: [
+        { clave: 'a', nombre: 'A &middot; Pesebre en franja', reco: true,
+          ayuda: 'El pesebre ilustrado corona la tarjeta con marco dorado; t&iacute;tulo del d&iacute;a, vers&iacute;culo y extracto de la meditaci&oacute;n debajo.',
+          html: H() + '<img class="band tall" src="' + PESEBRE + '" alt=""><div class="eyebrow">Novena de Aguinaldos &middot; D&iacute;a 1 de 9</div><h3 class="title">Te esperamos, Se&ntilde;or</h3><p class="quote" style="font-size:5.4cqw">&ldquo;Lev&aacute;ntate, resplandece, porque llega tu luz y la gloria del Se&ntilde;or amanece sobre ti.&rdquo;</p><p class="cite">Isa&iacute;as 60,1</p><div class="subhead">Meditaci&oacute;n del d&iacute;a</div><p class="body">' + extractoDia + '</p>' + F('Misas de Aguinaldo') },
+        { clave: 'b', nombre: 'B &middot; Amanecer (pesebre al pie)',
+          ayuda: 'El texto abre arriba y el pesebre cierra abajo como escena de amanecer, evocando las Misas de Aguinaldo de madrugada.',
+          html: H() + '<div class="eyebrow">Novena de Aguinaldos &middot; D&iacute;a 1 de 9</div><h3 class="title">Te esperamos, Se&ntilde;or</h3><p class="quote" style="font-size:5.4cqw">&ldquo;Lev&aacute;ntate, resplandece, porque llega tu luz.&rdquo;</p><p class="cite">Isa&iacute;as 60,1</p><p class="body">' + extractoDia + '</p><img class="band low" style="margin-top:4cqw" src="' + PESEBRE + '" alt="">' + F('Misas de Aguinaldo') }
+      ]
+    },
+    {
+      id: 'formacion', titulo: 'Formaci&oacute;n', tema: 'th-formacion',
+      desc: 'La imagen propia de cada m&oacute;dulo (la misma de su tarjeta en Formaci&oacute;n) entra en la imagen compartida.',
+      variantes: [
+        { clave: 'a', nombre: 'A &middot; Imagen del m&oacute;dulo en franja', reco: true,
+          ayuda: 'La foto del m&oacute;dulo (aqu&iacute; Catecismo) corona la tarjeta; el m&oacute;dulo da el kicker y el contenido va en limpio debajo.',
+          html: H() + '<img class="band" src="' + CATE + '" alt=""><div class="eyebrow">Catecismo</div><h3 class="title">&iquest;Qu&eacute; es la oraci&oacute;n?</h3><p class="body">La oraci&oacute;n es la elevaci&oacute;n de la mente y del coraz&oacute;n a Dios: un encuentro sencillo y verdadero con Aquel que nos am&oacute; primero. En la catequesis aprendemos sus formas, sus momentos y su fruto en la vida cristiana.</p>' + F() },
+        { clave: 'b', nombre: 'B &middot; Columna lateral',
+          ayuda: 'La imagen del m&oacute;dulo ocupa una columna lateral de alto completo; lectura m&aacute;s editorial y distinta de las dem&aacute;s plantillas.',
+          html: '<div class="split"><div class="txt">' + H() + '<div class="eyebrow">Catecismo</div><h3 class="title">&iquest;Qu&eacute; es la oraci&oacute;n?</h3><p class="body">La oraci&oacute;n es la elevaci&oacute;n de la mente y del coraz&oacute;n a Dios: un encuentro sencillo y verdadero con Aquel que nos am&oacute; primero.</p>' + F() + '</div><img class="side" src="' + CATE + '" alt=""></div>' }
+      ]
+    },
+    {
+      id: 'alimento', titulo: 'Alimento del D&iacute;a', tema: 'th-devocional',
+      desc: 'El pasaje y su reflexi&oacute;n acompa&ntilde;ados de una imagen est&aacute;tica de la Biblia abierta.',
+      variantes: [
+        { clave: 'a', nombre: 'A &middot; Biblia en franja + papel', reco: true,
+          ayuda: 'La Biblia ilustrada encabeza la tarjeta; el vers&iacute;culo en serif y la reflexi&oacute;n en limpio debajo, como hasta ahora pero con imagen propia.',
+          html: H() + '<img class="band" src="' + BIBLIA + '" alt=""><div class="eyebrow">Alimento de Hoy</div><p class="quote" style="font-size:5.6cqw">&ldquo;Conf&iacute;a en el Se&ntilde;or con todo tu coraz&oacute;n y no te apoyes en tu propio entendimiento.&rdquo;</p><p class="cite">Proverbios 3,5-6</p><div class="subhead">Reflexi&oacute;n</div><p class="body">Suelta el control: Dios ve lo que t&uacute; no puedes ver y promete allanar tus sendas cuando reconoces su mano en cada paso.</p>' + F() },
+        { clave: 'b', nombre: 'B &middot; Biblia a sangre completa',
+          ayuda: 'La Biblia llena el fondo con velo oscuro y el vers&iacute;culo en blanco encima, tipo portada; la reflexi&oacute;n seguir&iacute;a en la segunda p&aacute;gina de papel.',
+          html: '<div class="fullbleed"><img src="' + BIBLIA + '" alt=""><div class="overlay">' + H(true) + '<div><span class="chip">Alimento de Hoy</span><p class="quote" style="font-size:6.4cqw">&ldquo;Conf&iacute;a en el Se&ntilde;or con todo tu coraz&oacute;n.&rdquo;</p><p class="cite">Proverbios 3,5-6</p></div></div></div>' }
+      ]
+    }
+  ];
+
+  var FORMATOS = [
+    ['historia', 'Historia &middot; 9:16'],
+    ['post', 'Post vertical &middot; 4:5'],
+    ['cuadrado', 'Cuadrado &middot; 1:1']
+  ];
+
+  var out = '';
+  SECCIONES.forEach(function (sec) {
+    out += '<section class="apartado"><h2>' + sec.titulo + '</h2><p class="desc">' + sec.desc + '</p>';
+    sec.variantes.forEach(function (v) {
+      var bleed = (sec.id === 'alimento' && v.clave === 'b') ? ' bleed' : '';
+      out += '<div class="variante"><h3>' + v.nombre + (v.reco ? '<span class="reco">Recomendada</span>' : '') + '</h3><p>' + v.ayuda + '</p><div class="row">';
+      FORMATOS.forEach(function (f) {
+        out += '<figure class="frame-wrap"><div class="frame f-' + f[0] + '" id="mock-' + sec.id + '-' + v.clave + '-' + f[0] + '"><div class="card ' + sec.tema + bleed + '">' + v.html + '</div></div><figcaption>' + f[1] + '</figcaption></figure>';
+      });
+      out += '</div></div>';
+    });
+    out += '</section>';
+  });
+  document.getElementById('gallery').innerHTML = out;
+})();
+</script>
+</body>
+</html>

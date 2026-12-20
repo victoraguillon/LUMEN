@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUMEN · Bocetos v2 — Imágenes compartibles</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; background: #e9eef5; color: #16263c; }
+  header.intro { max-width: 1100px; margin: 0 auto; padding: 34px 20px 8px; }
+  header.intro h1 { font-family: Georgia, "Times New Roman", serif; font-size: 30px; margin: 0 0 8px; }
+  header.intro p { margin: 0 0 6px; line-height: 1.55; color: #42536b; max-width: 860px; }
+  .tag { display: inline-block; background: #7c2d12; color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .06em; padding: 2px 8px; border-radius: 999px; vertical-align: middle; margin-left: 8px; text-transform: uppercase; }
+  .tag.ok { background: #14632f; }
+  main { max-width: 1180px; margin: 0 auto; padding: 10px 20px 60px; }
+  section.apartado { margin-top: 40px; }
+  section.apartado > h2 { font-family: Georgia, serif; font-size: 24px; margin: 0 0 4px; }
+  section.apartado > p.desc { margin: 0 0 18px; color: #42536b; line-height: 1.5; max-width: 880px; }
+  .variante > h3 { font-size: 16px; margin: 26px 0 4px; }
+  .variante > p { margin: 0 0 12px; color: #5a6b82; font-size: 14px; line-height: 1.5; max-width: 880px; }
+  .row { display: grid; grid-template-columns: repeat(3, minmax(220px, 330px)); gap: 22px; justify-content: center; }
+  @media (max-width: 980px) { .row { grid-template-columns: repeat(auto-fit, minmax(220px, 330px)); } }
+  .frame-wrap { margin: 0; }
+  .frame-wrap figcaption { text-align: center; font-size: 12px; font-weight: 600; color: #5a6b82; margin-top: 8px; }
+  .frame-wrap figcaption .pg { color: #7c2d12; }
+  .frame { container-type: inline-size; width: 100%; border-radius: 16px; overflow: hidden; box-shadow: 0 12px 32px rgba(10,25,47,.20); background: #fff; }
+  .f-historia { aspect-ratio: 9 / 16; }
+  .f-post { aspect-ratio: 4 / 5; }
+  .f-cuadrado { aspect-ratio: 1 / 1; }
+  .refrow { display: flex; gap: 18px; flex-wrap: wrap; }
+  .refrow figure { margin: 0; width: 220px; }
+  .refrow img { width: 100%; border-radius: 12px; box-shadow: 0 10px 24px rgba(10,25,47,.18); display: block; }
+  .refrow figcaption { text-align: center; font-size: 12px; font-weight: 600; color: #5a6b82; margin-top: 6px; }
+
+  /* ===== Tarjeta ===== */
+  .card { --a:#245888; --b:#005f8a; --brand:#1f4a74; --accent:#2c5f8a; --strong:#14293f; --ink:#334155; --bg1:#eef4f9; --gold:#c9a84c;
+    height: 100%; display: flex; flex-direction: column; padding: 7cqw 7cqw 5cqw; position: relative;
+    background: linear-gradient(160deg, var(--bg1) 0%, #ffffff 45%, #ffffff 100%); color: var(--ink); font-family: Georgia, "Times New Roman", serif; }
+  .card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1.7cqw; background: linear-gradient(135deg, var(--a), var(--b)); z-index: 5; }
+  .th-santo { --a:#5b3a7e; --b:#3d2760; --brand:#4a2f6e; --accent:#7a5aa0; --strong:#2a1a44; --ink:#463a5c; --bg1:#f6f1fb; --gold:#d4af37; }
+  .th-formacion { --a:#245888; --b:#173b5e; --brand:#1f4a74; --accent:#2c5f8a; --strong:#14293f; --ink:#334155; --bg1:#eef4f9; }
+  .th-devocional { --a:#2f7d4f; --b:#1f5a38; --brand:#1f5a38; --accent:#3d6b34; --strong:#163a27; --ink:#3c4a3a; --bg1:#f0f7f1; }
+  .card.bleed { padding: 0; }
+  .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5cqw; position: relative; z-index: 2; flex: none; }
+  .brand { font-weight: 700; letter-spacing: .32em; font-size: 4.4cqw; color: var(--brand); white-space: nowrap; }
+  .brand .mark { color: var(--gold); margin-right: 2cqw; }
+  .head.light .brand { color: #fff; }
+  .date { font-family: "Segoe UI", system-ui, sans-serif; font-size: 2.7cqw; font-weight: 600; color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 1.4cqw 3cqw; background: rgba(255,255,255,.65); white-space: nowrap; }
+  .head.light .date { color: #ffe9a8; border-color: rgba(255,233,168,.7); background: rgba(0,0,0,.25); }
+  .panel-papel .head .date, .veil-papel .head .date { background: rgba(255,255,255,.75); }
+  .eyebrow { text-transform: uppercase; letter-spacing: .2em; font-size: 2.6cqw; line-height: 1.45; font-weight: 700; color: var(--accent); margin-bottom: 3cqw; font-family: "Segoe UI", system-ui, sans-serif; }
+  .eyebrow::before { content: ""; display: inline-block; width: 7cqw; height: .8cqw; border-radius: 99px; background: var(--gold); margin-right: 2.5cqw; vertical-align: middle; }
+  .title { font-weight: 700; font-size: 6.9cqw; line-height: 1.18; color: var(--strong); margin: 0 0 3.5cqw; }
+  .subhead { font-family: "Segoe UI", system-ui, sans-serif; font-size: 2.8cqw; font-weight: 700; text-transform: uppercase; letter-spacing: .26em; color: var(--accent); margin: 3cqw 0 2.5cqw; }
+  .body { font-family: "Segoe UI", system-ui, sans-serif; font-size: 3.5cqw; line-height: 1.58; font-weight: 300; margin: 0; }
+  .body-p { font-family: "Segoe UI", system-ui, sans-serif; font-weight: 300; margin: 0 0 3.2cqw; font-size: 3.5cqw; line-height: 1.58; }
+  .body-p:last-child { margin-bottom: 0; }
+  .quote { font-style: italic; font-size: 5.8cqw; line-height: 1.36; color: var(--strong); margin: 0 0 3.5cqw; }
+  .cite { font-size: 3cqw; font-weight: 700; text-transform: uppercase; letter-spacing: .28em; color: var(--accent); margin: 0 0 3.5cqw; font-family: "Segoe UI", system-ui, sans-serif; }
+  .foot { margin-top: auto; position: relative; z-index: 2; flex: none; }
+  .rule { display: block; height: .8cqw; border-radius: 99px; background: linear-gradient(90deg, var(--a), var(--gold)); margin-bottom: 3cqw; }
+  .footrow { display: flex; justify-content: space-between; align-items: center; font-family: "Segoe UI", system-ui, sans-serif; font-size: 2.8cqw; color: #8a94a6; gap: 3cqw; }
+  .footrow strong { color: var(--brand); font-family: Georgia, serif; letter-spacing: .25em; }
+  .cont-chip { align-self: center; margin-top: 4cqw; font-family: "Segoe UI", system-ui, sans-serif; font-size: 2.7cqw; font-weight: 700; letter-spacing: .04em; color: var(--accent); border: 1px dashed var(--accent); border-radius: 999px; padding: 1.5cqw 3.5cqw; background: rgba(255,255,255,.6); white-space: nowrap; }
+  .content-z { position: relative; z-index: 2; display: flex; flex-direction: column; flex: 1; min-height: 0; }
+
+  /* Santo adaptativo: la biografía manda, el arco se reduce */
+  .santo-top { display: flex; gap: 5cqw; align-items: center; margin-bottom: 4cqw; flex: none; }
+  .santo-top .meta { flex: 1; min-width: 0; }
+  .santo-top .meta .eyebrow { margin-bottom: 1.8cqw; }
+  .santo-top .meta .title { margin-bottom: 2cqw; }
+  .arch-sm { width: 31cqw; height: 37cqw; object-fit: cover; flex: none; border-radius: 17cqw 17cqw 3cqw 3cqw; border: 1cqw solid var(--gold); display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; background: linear-gradient(150deg, var(--a), var(--b)); font-size: 12.5cqw; box-shadow: 0 2cqw 5cqw rgba(0,0,0,.18); font-family: Georgia, serif; }
+  .fiesta-chip { display: inline-block; font-family: "Segoe UI", system-ui, sans-serif; font-size: 2.8cqw; font-weight: 700; color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 1.4cqw 3.2cqw; background: rgba(255,255,255,.65); }
+
+  /* Sangre completa: fondo + velos */
+  .bleed-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .unit-line { font-family: Georgia, serif; font-style: italic; font-size: 3.4cqw; color: var(--accent); margin: -1.2cqw 0 3cqw; }
+  .veil-papel { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; padding: 7cqw 7cqw 5cqw; color: var(--ink);
+    background: linear-gradient(180deg, rgba(251,248,240,.80) 0%, rgba(251,248,240,.93) 42%, #fcf9f2 100%); }
+  .veil-editorial { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; padding: 7cqw 7cqw 5cqw; color: #fff;
+    background: linear-gradient(180deg, rgba(23,59,94,.30) 0%, rgba(23,59,94,.68) 38%, rgba(20,51,82,.94) 68%, #14334f 100%); }
+  .veil-editorial .unit-line { color: #ffd97a; }
+  .veil-editorial .title, .veil-editorial .body-p { color: #fff; }
+  .veil-editorial .eyebrow { color: #ffd97a; }
+  .veil-editorial .eyebrow::before { background: #ffd97a; }
+  .veil-editorial .footrow { color: rgba(255,255,255,.75); }
+  .veil-editorial .footrow strong { color: #fff; }
+  .veil-editorial .cont-chip { color: #ffe9a8; border-color: rgba(255,233,168,.8); background: rgba(0,0,0,.25); }
+  .veil-oscura { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; padding: 7cqw 7cqw 5cqw; color: #fff;
+    background: linear-gradient(180deg, rgba(18,30,20,.55) 0%, rgba(18,30,20,.80) 45%, rgba(14,26,17,.95) 100%); }
+  .veil-oscura .quote { color: #fff; }
+  .veil-oscura .cite { color: #ffe9a8; }
+  .veil-oscura .subhead { color: #ffd97a; }
+  .veil-oscura .body, .veil-oscura .body-p { color: #f3f0e3; }
+  .veil-oscura .eyebrow { color: #ffe9a8; }
+  .veil-oscura .footrow { color: rgba(255,255,255,.75); }
+  .veil-oscura .footrow strong { color: #fff; }
+  .veil-oscura .cont-chip { color: #ffe9a8; border-color: rgba(255,233,168,.8); background: rgba(0,0,0,.25); }
+  .panel-papel { position: absolute; inset: 5.5cqw; z-index: 1; background: rgba(253,250,243,.96); border-radius: 4cqw; border: .6cqw solid rgba(201,168,76,.6);
+    padding: 6cqw; display: flex; flex-direction: column; color: var(--ink); box-shadow: 0 3cqw 8cqw rgba(10,20,10,.35); }
+  .panel-papel .cont-chip { background: rgba(255,255,255,.7); }
+  .th-devocional .bleed-img { object-position: 50% 42%; }
+
+  /* Ajustes por formato */
+  .f-historia .head { margin-bottom: 4.5cqw; }
+  .f-historia .santo-long .body { font-size: 3.35cqw; line-height: 1.52; }
+  .f-historia .arch-sm { width: 33cqw; height: 39cqw; font-size: 13cqw; }
+  .f-historia .form-long .title { font-size: 7.2cqw; }
+  .f-historia .form-long .body-p { font-size: 3.3cqw; line-height: 1.5; }
+  .f-historia .alim-long .quote { font-size: 5.5cqw; }
+  .f-historia .alim-long .body { font-size: 3.2cqw; line-height: 1.5; }
+  .f-post .head { margin-bottom: 4cqw; }
+  .f-post .arch-sm { width: 25cqw; height: 29cqw; font-size: 10cqw; }
+  .f-post .santo-long .body { font-size: 2.88cqw; line-height: 1.42; }
+  .f-post .santo-top { margin-bottom: 3.6cqw; }
+  .f-post .form-long .title { font-size: 5.8cqw; margin-bottom: 2.4cqw; }
+  .f-post .form-long .body-p { font-size: 2.62cqw; line-height: 1.38; margin-bottom: 2.2cqw; }
+  .f-post .alim-long .head { margin-bottom: 3cqw; }
+  .f-post .panel-papel { inset: 4.5cqw; padding: 5cqw; }
+  .f-post .cont-chip { margin-top: 2.4cqw; }
+  .f-post .form-long .eyebrow { margin-bottom: 2cqw; }
+  .f-post .form-long .unit-line { font-size: 3cqw; margin-bottom: 2.4cqw; }
+  .f-post .alim-long .quote { font-size: 4.4cqw; line-height: 1.3; margin-bottom: 2.4cqw; }
+  .f-post .alim-long .cite { margin-bottom: 2.4cqw; }
+  .f-post .alim-long .subhead { margin: 2cqw 0 1.8cqw; }
+  .f-post .alim-long .body { font-size: 2.65cqw; line-height: 1.42; }
+  .f-post .veil-papel, .f-post .veil-editorial, .f-post .veil-oscura { padding: 6cqw 7cqw 4.5cqw; }
+  .f-cuadrado .card { padding: 5.5cqw 7cqw 4cqw; }
+  .f-cuadrado .head { margin-bottom: 3cqw; }
+  .f-cuadrado .arch-sm { width: 22cqw; height: 26cqw; font-size: 9cqw; border-radius: 12cqw 12cqw 2.5cqw 2.5cqw; }
+  .f-cuadrado .santo-top { margin-bottom: 2.6cqw; gap: 4cqw; }
+  .f-cuadrado .santo-top .meta .title { font-size: 5.6cqw; }
+  .f-cuadrado .santo-long .body { font-size: 2.9cqw; line-height: 1.44; }
+  .f-cuadrado .form-long .title { font-size: 5cqw; margin-bottom: 2cqw; }
+  .f-cuadrado .form-long .body-p { font-size: 2.3cqw; line-height: 1.32; margin-bottom: 2cqw; }
+  .f-cuadrado .form-long .eyebrow { margin-bottom: 1.8cqw; }
+  .f-cuadrado .form-long .unit-line { font-size: 2.7cqw; margin-bottom: 2cqw; }
+  .f-cuadrado .alim-long .quote { font-size: 4.3cqw; line-height: 1.3; margin-bottom: 2cqw; }
+  .f-cuadrado .alim-long .cite { margin-bottom: 2cqw; font-size: 2.7cqw; }
+  .f-cuadrado .alim-long .subhead { margin: 1.6cqw 0 1.4cqw; }
+  .f-cuadrado .alim-long .body { font-size: 2.6cqw; line-height: 1.4; }
+  .f-cuadrado .panel-papel { inset: 4.5cqw; padding: 5cqw; }
+  .f-cuadrado .veil-papel, .f-cuadrado .veil-editorial, .f-cuadrado .veil-oscura { padding: 5.5cqw 7cqw 4cqw; }
+  .f-cuadrado .cont-chip { margin-top: 2cqw; }
+  .f-historia .alim-long .quote { font-size: 5.3cqw; }
+  .f-historia .alim-long .body { font-size: 3.05cqw; line-height: 1.47; }
+  .f-historia .panel-papel { inset: 4.5cqw; padding: 5.5cqw; }
+  .f-historia .form-p2 .body-p { font-size: 3.45cqw; line-height: 1.55; margin-bottom: 3.5cqw; }
+</style>
+</head>
+<body>
+<header class="intro">
+  <h1>Bocetos v2 · Imágenes compartibles de LUMEN</h1>
+  <p>Regeneración tras tu feedback: <strong>Santo del Día A adaptativo</strong> (la biografía manda; en Cuadrado continúa en página 2), <strong>Formación a sangre completa</strong> en dos vías (F1 velo papel · F2 degradado editorial) con el texto compartible más largo de la app, y <strong>Alimento de Hoy a sangre completa</strong> en dos vías (A1 panel papel · A2 sangre oscura) con el pasaje y la reflexión real completos. Todo texto viene de los datos reales y se muestra entero, repartido en páginas si hace falta: en esta pasada no se tocó código de la app.</p>
+  <p><strong>Friendly Reminder A</strong> y <strong>Novena de Aguinaldos A</strong> quedan aprobadas y bloqueadas en la v1 (referencia al final de esta galería).</p>
+</header>
+<main id="gallery"></main>
+<script>
+(function () {
+  var H = function (date, light) {
+    return '<div class="head' + (light ? ' light' : '') + '"><span class="brand"><span class="mark">&#10013;</span>LUMEN</span><span class="date">' + (date || '17 de marzo de 2026') + '</span></div>';
+  };
+  var F = function (note) {
+    return '<div class="foot"><span class="rule"></span><div class="footrow"><strong>LUMEN</strong><span>' + (note || '') + '</span><span>lumenve.vercel.app</span></div></div>';
+  };
+  var CONT = '<div class="cont-chip">Continúa en la siguiente imagen &rarr;</div>';
+  var cutAt = function (s, n) { var c = s.slice(0, n); var i = c.lastIndexOf(' '); return (i > 0 ? c.slice(0, i) : c); };
+  var BIBLIA = '../../../assets/biblia-alimento.svg';
+  var MUNDO = '../../../assets/feymundoactual.jpg';
+
+  /* San Patricio: biografía más larga del santoral (1.052 caracteres) */
+  var bioPatricio = `Obispo y misionero (c. 385-461), patrono de Irlanda y uno de los misioneros más grandes de la historia cristiana. Nacido en Britania (actual Inglaterra) en una familia romano-cristiana, fue secuestrado a los dieciséis años por piratas irlandeses y vendido como esclavo en Irlanda, donde pasó seis años pastoreando ovejas en el campo. Durante su cautiverio, su fe se fortaleció enormemente y Dios le preparó para su misión futura. Logró escapar y regresó a Britania, pero años después tuvo una visión en la que escuchó la voz de los irlandeses suplicando: 'Ven y camina entre nosotros otra vez'. Estudió sacerdocio y fue ordenado obispo, y en el 432 fue enviado como papa legado a Irlanda. Durante su misión de casi treinta años, bautizó a miles de personas, fundó iglesias, monasterios y escuelas, y erradicó el paganismo de la isla sin derramar sangre. Utilizó el trébol de tres hojas para explicar el misterio de la Santísima Trinidad. Es autor de la 'Confesión', su autobiografía espiritual, y de la 'Carta a Coroticus', una denuncia del esclavismo.`;
+  var bioP1Sq = cutAt(bioPatricio, 430);
+  var bioP2Sq = bioPatricio.slice(bioP1Sq.length).trim();
+
+  /* Alimento de Hoy: Proverbios 3,5-6 con su reflexión real completa (704 caracteres) */
+  var pasaje = `Confía en el Señor con todo tu corazón, y no te apoyes en tu propio entendimiento. Reconócelo en todos tus caminos, y él allanará tus sendas.`;
+  var reflexion = `En un mundo que te bombardea con opiniones, consejos contradictorios y redes que te dicen cómo vivir, la tentación de confiar solo en ti mismo es constante. Salomón, el hombre más sabio de la antigüedad, te dice algo contrario a la lógica del mundo: suelta el control. Confiar en Dios no es ignorar tu inteligencia, sino reconocer que hay una Sabiduría superior que ve lo que tú no puedes ver. Cuando tomas decisiones (una carrera, una amistad, un cambio) Dios no quiere que las resuelvas solo. Él promete allanar tus sendas, pero primero necesitas soltar las riendas. Hoy, ¿qué situación estás intentando controlar por tu cuenta? Ponla en sus manos y mira cómo Él abre caminos donde tú solo veías muros.`;
+  var reflP1Sq = cutAt(reflexion, 230);
+  var reflP2Sq = reflexion.slice(reflP1Sq.length).trim();
+
+  /* Formación: contenido compartible más largo («Halloween…», 2.197 caracteres) */
+  var FP1 = `La noche del 31 de octubre se llamó durante siglos All Hallows' Eve, la víspera de Todos los Santos: una vigilia de oración con la que los cristianos se preparaban para celebrar a los santos y, al día siguiente, a los fieles difuntos. Esa raíz cristiana existe y conviene recordarla. Pero el Halloween que hoy se impone en las calles es otra cosa: una mezcla de folclore comercial, estética de terror y símbolos ocultistas que conserva muy poco de aquella vigilia. No es lo mismo recordar a los santos que celebrar la oscuridad.`;
+  var FP2 = `La fe católica no prohíbe disfrazarse ni divertirse; prohíbe el ocultismo. La adivinación, el espiritismo, la magia y el recurso a brujas, amuletos o tablas ouija son desórdenes espirituales graves (cf. CIC 2115-2117), no juegos inocentes: buscan un poder que no viene de Dios y abren puertas que después no se cierran con facilidad. San Pablo lo dice sin rodeos: «no participéis en las obras infructuosas de las tinieblas» (Ef 5,11). El cristiano no teme a las tinieblas, pero tampoco juega con ellas.`;
+  var FP3 = `El problema no está en la calabaza ni en los dulces: está en banalizar el mal y la muerte. Glamorizar demonios, asesinos y torturas, o convertir el horror en espectáculo, educa la sensibilidad en la dirección equivocada e hiere la conciencia, sobre todo la de los niños (cf. Flp 4,8). La muerte no es un disfraz: es el paso hacia la eternidad, y merece respeto y oración. Conviene evitar dos extremos: condenar a las personas que participan sin conocer lo que hay detrás, y normalizar mensajes que dañan el alma. Ni todo es satanismo ni todo es inocente; la prudencia pastoral discierne cada caso.`;
+  var FP4 = `La Iglesia ofrece la fiesta verdadera: Todos los Santos, el 1 de noviembre, y la conmemoración de los Fieles Difuntos, el 2. Es la respuesta de la luz al miedo: celebrar a quienes ya ven a Dios, rezar por nuestros difuntos, visitar el cementerio y reunir a la familia en torno a la esperanza que no defrauda. Muchas comunidades proponen disfraces de santos, vigilias de oración y dulces compartidos con sentido cristiano. No se trata de encerrarse ni de tener miedo al mundo, sino de elegir la luz: «enjugará toda lágrima de sus ojos, y no habrá ya muerte» (Ap 21,4).`;
+  var paras = function (arr) { return arr.map(function (p) { return '<p class="body-p">' + p + '</p>'; }).join(''); };
+  var formHead = function (light) {
+    return H('17 de marzo de 2026', light) + '<div class="eyebrow">Fe y Mundo Actual</div><div class="unit-line">Creer en el mundo de hoy</div><h3 class="title">Halloween: por qué no es una fiesta católica</h3>';
+  };
+  /* ===== Santo adaptativo (San Patricio sin retrato curado: arco con iniciales) ===== */
+  var santoTop = '<div class="santo-top"><div class="arch-sm">SP</div><div class="meta"><div class="eyebrow">Santo del día</div><h3 class="title">San Patricio</h3><span class="fiesta-chip">Fiesta: 17 de marzo</span></div></div>';
+  var santoP1 = function (bio, cont) {
+    return H() + santoTop + '<p class="body">' + bio + '</p>' + (cont ? CONT : '') + F('Patrono de Irlanda');
+  };
+  var santoP2 = H() + '<div class="eyebrow">Santo del día &middot; Vida (continúa)</div><h3 class="title" style="font-size:5.4cqw">San Patricio</h3><p class="body" style="font-size:3.1cqw;line-height:1.5">' + bioP2Sq + '</p>' + F('Fiesta: 17 de marzo');
+
+  /* ===== Formación a sangre completa con el texto más largo ===== */
+  var formP1Papel = function (arr, cont) {
+    return '<img class="bleed-img" src="' + MUNDO + '" alt=""><div class="veil-papel"><div class="content-z">' + formHead(false) + paras(arr) + (cont ? CONT : '') + '</div>' + F() + '</div>';
+  };
+  var formP1Editorial = function (arr, cont) {
+    return '<img class="bleed-img" src="' + MUNDO + '" alt=""><div class="veil-editorial"><div class="content-z">' + formHead(true) + paras(arr) + (cont ? CONT : '') + '</div>' + F() + '</div>';
+  };
+  var formP2 = H() + '<div class="eyebrow">Fe y Mundo Actual &middot; Continúa</div><div class="unit-line">Creer en el mundo de hoy</div><div class="form-p2">' + paras([FP3, FP4]) + '</div>' + F('Formación');
+
+  /* ===== Alimento de Hoy a sangre completa ===== */
+  var alimBloque = function (refl, cont, light) {
+    return H('17 de marzo de 2026', light) + '<div class="eyebrow">Alimento de Hoy</div><p class="quote">&ldquo;' + pasaje + '&rdquo;</p><p class="cite">Proverbios 3,5-6</p><div class="subhead">Reflexión</div><p class="body">' + refl + '</p>' + (cont ? CONT : '');
+  };
+  var alimA1 = function (refl, cont) {
+    return '<img class="bleed-img" src="' + BIBLIA + '" alt=""><div class="panel-papel"><div class="content-z">' + alimBloque(refl, cont, false) + '</div>' + F() + '</div>';
+  };
+  var alimA1P2 = '<img class="bleed-img" src="' + BIBLIA + '" alt=""><div class="panel-papel"><div class="content-z">' + H() + '<div class="eyebrow">Alimento de Hoy &middot; Continúa</div><p class="body" style="font-size:3.3cqw;line-height:1.55">' + reflP2Sq + '</p></div>' + F() + '</div>';
+  var alimA2 = function (refl, cont) {
+    return '<img class="bleed-img" src="' + BIBLIA + '" alt=""><div class="veil-oscura"><div class="content-z">' + alimBloque(refl, cont, true) + '</div>' + F() + '</div>';
+  };
+  var alimA2P2 = '<img class="bleed-img" src="' + BIBLIA + '" alt=""><div class="veil-oscura"><div class="content-z">' + H('17 de marzo de 2026', true) + '<div class="eyebrow">Alimento de Hoy &middot; Continúa</div><p class="body" style="font-size:3.3cqw;line-height:1.55">' + reflP2Sq + '</p></div>' + F() + '</div>';
+
+  var SECCIONES = [
+    {
+      id: 'santo', titulo: 'Santo del día · A adaptativa', tema: 'th-santo santo-long',
+      desc: 'La biografía manda y el arco se adapta: con la vida más larga del santoral (San Patricio, 1.052 caracteres) el arco se reduce y va lateral junto al nombre; Historia y Post la muestran completa en la página 1, y en Cuadrado continúa en la página 2. San Patricio no tiene retrato bundlado, así que se ve el fallback diseñado con iniciales.',
+      variantes: [
+        { clave: 'a', nombre: 'A · Arco adaptativo (biografía completa)', reco: true, bleed: false,
+          ayuda: 'Mismo molde aprobado en la v1, con el arco encogido cuando la biografía es larga. En Cuadrado, página 1 + página 2 sin recortar una sola línea.',
+          items: [
+            ['santo-a-historia', 'Historia · 9:16 — biografía completa', 'historia', santoP1(bioPatricio, false)],
+            ['santo-a-post', 'Post vertical · 4:5 — biografía completa', 'post', santoP1(bioPatricio, false)],
+            ['santo-a-cuadrado-1', 'Cuadrado · 1:1 — Página 1 <span class="pg">(continúa)</span>', 'cuadrado', santoP1(bioP1Sq, true)],
+            ['santo-a-cuadrado-2', 'Cuadrado · 1:1 — <span class="pg">Página 2</span>: resto de la biografía', 'cuadrado', santoP2]
+          ] }
+      ]
+    },
+    {
+      id: 'formacion', titulo: 'Formación · Sangre completa (2 vías)', tema: 'th-formacion form-long',
+      desc: 'Por defecto Formación va sin imagen (papel limpio, como hoy). Estas dos vías prueban la foto del módulo a sangre completa con el contenido compartible más largo de la app: «Halloween: por qué no es una fiesta católica» (2.197 caracteres). La página 1 lleva imagen; la continuación va en papel limpio.',
+      variantes: [
+        { clave: 'f1', nombre: 'F1 · Velo papel', reco: false, bleed: true,
+          ayuda: 'La imagen del módulo a sangre completa bajo un velo papel casi opaco (más fuerte abajo): se intuye la foto, el texto va oscuro y legible con la estructura actual.',
+          items: [
+            ['formacion-f1-historia', 'Historia · 9:16 — Página 1 <span class="pg">(continúa)</span>', 'historia', formP1Papel([FP1, FP2], true)],
+            ['formacion-f1-post', 'Post vertical · 4:5 — Página 1 <span class="pg">(continúa)</span>', 'post', formP1Papel([FP1, FP2], true)],
+            ['formacion-f1-cuadrado', 'Cuadrado · 1:1 — Página 1 <span class="pg">(continúa)</span>', 'cuadrado', formP1Papel([FP1, FP2], true)],
+            ['formacion-f1-historia-2', 'Historia · 9:16 — <span class="pg">Página 2</span>: resto en papel limpio', 'historia', formP2]
+          ] },
+        { clave: 'f2', nombre: 'F2 · Degradado editorial', reco: false, bleed: true,
+          ayuda: 'La imagen vive arriba y se funde en degradado hacia el azul del módulo; título y texto en blanco sobre la zona oscura. Más impacto, menos margen si el texto crece.',
+          items: [
+            ['formacion-f2-historia', 'Historia · 9:16 — Página 1 <span class="pg">(continúa)</span>', 'historia', formP1Editorial([FP1, FP2], true)],
+            ['formacion-f2-post', 'Post vertical · 4:5 — Página 1 <span class="pg">(continúa)</span>', 'post', formP1Editorial([FP1, FP2], true)],
+            ['formacion-f2-cuadrado', 'Cuadrado · 1:1 — Página 1 <span class="pg">(continúa)</span>', 'cuadrado', formP1Editorial([FP1, FP2], true)],
+            ['formacion-f2-historia-2', 'Historia · 9:16 — <span class="pg">Página 2</span>: resto en papel limpio', 'historia', formP2]
+          ] }
+      ]
+    },
+    {
+      id: 'alimento', titulo: 'Alimento de Hoy · Sangre completa (2 vías)', tema: 'th-devocional alim-long',
+      desc: 'La Biblia ilustrada a sangre completa sin perder la estructura actual: pasaje completo (Proverbios 3,5-6) y reflexión real entera (704 caracteres). En Cuadrado la reflexión continúa en la página 2.',
+      variantes: [
+        { clave: 'a1', nombre: 'A1 · Panel papel sobre la Biblia', reco: true, bleed: true,
+          ayuda: 'Panel papel semitransparente sobre la Biblia a sangre completa con la estructura intacta dentro: la imagen enmarca y el contenido queda legible.',
+          items: [
+            ['alimento-a1-historia', 'Historia · 9:16 — pasaje y reflexión completos', 'historia', alimA1(reflexion, false)],
+            ['alimento-a1-post', 'Post vertical · 4:5 — pasaje y reflexión completos', 'post', alimA1(reflexion, false)],
+            ['alimento-a1-cuadrado-1', 'Cuadrado · 1:1 — Página 1 <span class="pg">(continúa)</span>', 'cuadrado', alimA1(reflP1Sq, true)],
+            ['alimento-a1-cuadrado-2', 'Cuadrado · 1:1 — <span class="pg">Página 2</span>: resto de la reflexión', 'cuadrado', alimA1P2]
+          ] },
+        { clave: 'a2', nombre: 'A2 · Sangre oscura tipo portada', reco: false, bleed: true,
+          ayuda: 'Biblia a sangre completa con velo oscuro degradado: pasaje en serif blanca y reflexión en la zona inferior oscura, tipo portada.',
+          items: [
+            ['alimento-a2-historia', 'Historia · 9:16 — pasaje y reflexión completos', 'historia', alimA2(reflexion, false)],
+            ['alimento-a2-post', 'Post vertical · 4:5 — pasaje y reflexión completos', 'post', alimA2(reflexion, false)],
+            ['alimento-a2-cuadrado-1', 'Cuadrado · 1:1 — Página 1 <span class="pg">(continúa)</span>', 'cuadrado', alimA2(reflP1Sq, true)],
+            ['alimento-a2-cuadrado-2', 'Cuadrado · 1:1 — <span class="pg">Página 2</span>: resto de la reflexión', 'cuadrado', alimA2P2]
+          ] }
+      ]
+    }
+  ];
+
+  var out = '';
+  SECCIONES.forEach(function (sec) {
+    out += '<section class="apartado"><h2>' + sec.titulo + '</h2><p class="desc">' + sec.desc + '</p>';
+    sec.variantes.forEach(function (v) {
+      out += '<div class="variante"><h3>' + v.nombre + (v.reco ? '<span class="tag ok">Recomendada</span>' : '') + '</h3><p>' + v.ayuda + '</p><div class="row">';
+      v.items.forEach(function (it) {
+        var bleedCls = (v.bleed && it[0].indexOf('historia-2') === -1) ? ' bleed' : '';
+        out += '<figure class="frame-wrap"><div class="frame f-' + it[2] + '" id="mock-' + it[0] + '"><div class="card ' + sec.tema + bleedCls + '">' + it[3] + '</div></div><figcaption>' + it[1] + '</figcaption></figure>';
+      });
+      out += '</div></div>';
+    });
+    out += '</section>';
+  });
+
+  out += '<section class="apartado"><h2>Bloqueadas en la v1 (sin cambios)</h2><p class="desc">Friendly Reminder A (medallón con retrato) y Novena de Aguinaldos A (pesebre en franja) quedaron aprobadas; se muestran como referencia en Historia. La galería completa sigue en <a href="../index.html">../index.html</a>.</p>';
+  out += '<div class="refrow">';
+  out += '<figure><img src="../png/friendly-a-historia.png" alt="Friendly Reminder A"><figcaption>Friendly Reminder A · Historia</figcaption></figure>';
+  out += '<figure><img src="../png/aguinaldo-a-historia.png" alt="Aguinaldos A"><figcaption>Novena de Aguinaldos A · Historia</figcaption></figure>';
+  out += '</div></section>';
+  document.getElementById('gallery').innerHTML = out;
+})();
+</script>
+</body>
+</html>
