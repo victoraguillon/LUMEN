@@ -5,22 +5,31 @@
       "type": "aguinaldo",
       "subtype": "aguinaldo",
       "title": "La sencillez",
-      "status": "uploaded",
-      "updatedAt": "2026-12-20T15:55:37.875Z"
+      "status": "published",
+      "updatedAt": "2026-12-20T15:56:36.615Z",
+      "relPath": "ig/2026/12/20/aguinaldo.jpg",
+      "containerId": "18140014891801837",
+      "mediaId": "18219035206363163"
     },
     "ig/2026/12/20/alimento.jpg": {
       "type": "alimento",
       "subtype": "alimento",
       "title": "Alimento de Hoy",
-      "status": "uploaded",
-      "updatedAt": "2026-12-20T15:55:37.875Z"
+      "status": "published",
+      "updatedAt": "2026-12-20T15:56:36.615Z",
+      "relPath": "ig/2026/12/20/alimento.jpg",
+      "containerId": "18140014939801837",
+      "mediaId": "18144060802651120"
     },
     "ig/2026/12/20/santo.jpg": {
       "type": "santo",
       "subtype": "santo",
       "title": "San Domingo de Silos",
-      "status": "uploaded",
-      "updatedAt": "2026-12-20T15:55:37.876Z"
+      "status": "published",
+      "updatedAt": "2026-12-20T15:56:36.615Z",
+      "relPath": "ig/2026/12/20/santo.jpg",
+      "containerId": "18140014993801837",
+      "mediaId": "18130215817980563"
     }
   }
 }
