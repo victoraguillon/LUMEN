@@ -5,31 +5,31 @@
       "type": "aguinaldo",
       "subtype": "aguinaldo",
       "title": "La generosidad",
-      "status": "uploaded",
-      "updatedAt": "2026-12-21T20:00:33.289Z",
+      "status": "published",
+      "updatedAt": "2026-12-21T20:01:42.638Z",
       "relPath": "ig/2026/12/21/aguinaldo.jpg",
-      "containerId": "18140187724801837",
-      "mediaId": "18131683646488565"
+      "containerId": "18140205742801837",
+      "mediaId": "17947881774400725"
     },
     "ig/2026/12/21/alimento.jpg": {
       "type": "alimento",
       "subtype": "alimento",
       "title": "Alimento de Hoy",
-      "status": "uploaded",
-      "updatedAt": "2026-12-21T20:00:33.290Z",
+      "status": "published",
+      "updatedAt": "2026-12-21T20:01:42.638Z",
       "relPath": "ig/2026/12/21/alimento.jpg",
-      "containerId": "18140187754801837",
-      "mediaId": "18131785576897219"
+      "containerId": "18140205763801837",
+      "mediaId": "17918558583567525"
     },
     "ig/2026/12/21/santo.jpg": {
       "type": "santo",
       "subtype": "santo",
       "title": "San Pedro Canisio",
-      "status": "uploaded",
-      "updatedAt": "2026-12-21T20:00:33.291Z",
+      "status": "published",
+      "updatedAt": "2026-12-21T20:01:42.638Z",
       "relPath": "ig/2026/12/21/santo.jpg",
-      "containerId": "18140187874801837",
-      "mediaId": "18257196598310500"
+      "containerId": "18140205859801837",
+      "mediaId": "18088561874527064"
     }
   }
 }
