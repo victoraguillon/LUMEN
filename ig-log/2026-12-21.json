@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-21",
+  "entries": {
+    "ig/2026/12/21/aguinaldo.jpg": {
+      "type": "aguinaldo",
+      "subtype": "aguinaldo",
+      "title": "La generosidad",
+      "status": "uploaded",
+      "updatedAt": "2026-12-21T17:22:10.735Z"
+    },
+    "ig/2026/12/21/alimento.jpg": {
+      "type": "alimento",
+      "subtype": "alimento",
+      "title": "Alimento de Hoy",
+      "status": "uploaded",
+      "updatedAt": "2026-12-21T17:22:10.736Z"
+    },
+    "ig/2026/12/21/santo.jpg": {
+      "type": "santo",
+      "subtype": "santo",
+      "title": "San Pedro Canisio",
+      "status": "uploaded",
+      "updatedAt": "2026-12-21T17:22:10.737Z"
+    }
+  }
+}
