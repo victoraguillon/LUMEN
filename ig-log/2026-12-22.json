@@ -5,22 +5,31 @@
       "type": "aguinaldo",
       "subtype": "aguinaldo",
       "title": "La fe y la esperanza",
-      "status": "uploaded",
-      "updatedAt": "2026-12-22T17:47:59.683Z"
+      "status": "published",
+      "updatedAt": "2026-12-22T17:49:10.263Z",
+      "relPath": "ig/2026/12/22/aguinaldo.jpg",
+      "containerId": "18140361733801837",
+      "mediaId": "18160313017489729"
     },
     "ig/2026/12/22/alimento.jpg": {
       "type": "alimento",
       "subtype": "alimento",
       "title": "Alimento de Hoy",
-      "status": "uploaded",
-      "updatedAt": "2026-12-22T17:47:59.683Z"
+      "status": "published",
+      "updatedAt": "2026-12-22T17:49:10.263Z",
+      "relPath": "ig/2026/12/22/alimento.jpg",
+      "containerId": "18140361757801837",
+      "mediaId": "18131274488304252"
     },
     "ig/2026/12/22/santo.jpg": {
       "type": "santo",
       "subtype": "santo",
       "title": "Santa Francisca Javier Cabrini",
-      "status": "uploaded",
-      "updatedAt": "2026-12-22T17:47:59.684Z"
+      "status": "published",
+      "updatedAt": "2026-12-22T17:49:10.263Z",
+      "relPath": "ig/2026/12/22/santo.jpg",
+      "containerId": "18140361808801837",
+      "mediaId": "18149707162630840"
     }
   }
 }
