@@ -30,6 +30,48 @@
       "relPath": "ig/2026/12/22/santo.jpg",
       "containerId": "18140361808801837",
       "mediaId": "18149707162630840"
+    },
+    "ig/2026/12/22/carousel-app-1.jpg": {
+      "type": "carousel",
+      "subtype": "carousel-app",
+      "title": "Conoce LUMEN",
+      "status": "uploaded",
+      "updatedAt": "2026-12-23T03:14:47.107Z"
+    },
+    "ig/2026/12/22/carousel-app-2.jpg": {
+      "type": "carousel",
+      "subtype": "carousel-app",
+      "title": "Conoce LUMEN",
+      "status": "uploaded",
+      "updatedAt": "2026-12-23T03:14:47.108Z"
+    },
+    "ig/2026/12/22/carousel-app-3.jpg": {
+      "type": "carousel",
+      "subtype": "carousel-app",
+      "title": "Conoce LUMEN",
+      "status": "uploaded",
+      "updatedAt": "2026-12-23T03:14:47.108Z"
+    },
+    "ig/2026/12/22/carousel-app-4.jpg": {
+      "type": "carousel",
+      "subtype": "carousel-app",
+      "title": "Conoce LUMEN",
+      "status": "uploaded",
+      "updatedAt": "2026-12-23T03:14:47.109Z"
+    },
+    "ig/2026/12/22/carousel-app-5.jpg": {
+      "type": "carousel",
+      "subtype": "carousel-app",
+      "title": "Conoce LUMEN",
+      "status": "uploaded",
+      "updatedAt": "2026-12-23T03:14:47.109Z"
+    },
+    "ig/2026/12/22/carousel-app-6.jpg": {
+      "type": "carousel",
+      "subtype": "carousel-app",
+      "title": "Conoce LUMEN",
+      "status": "uploaded",
+      "updatedAt": "2026-12-23T03:14:47.110Z"
     }
   }
 }
