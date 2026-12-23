@@ -5,22 +5,31 @@
       "type": "aguinaldo",
       "subtype": "aguinaldo",
       "title": "El amor",
-      "status": "uploaded",
-      "updatedAt": "2026-12-23T17:41:09.477Z"
+      "status": "published",
+      "updatedAt": "2026-12-23T17:41:49.570Z",
+      "relPath": "ig/2026/12/23/aguinaldo.jpg",
+      "containerId": "18140555977801837",
+      "mediaId": "17968961340021361"
     },
     "ig/2026/12/23/alimento.jpg": {
       "type": "alimento",
       "subtype": "alimento",
       "title": "Alimento de Hoy",
-      "status": "uploaded",
-      "updatedAt": "2026-12-23T17:41:09.478Z"
+      "status": "published",
+      "updatedAt": "2026-12-23T17:41:49.570Z",
+      "relPath": "ig/2026/12/23/alimento.jpg",
+      "containerId": "18140556133801837",
+      "mediaId": "18419699728092336"
     },
     "ig/2026/12/23/santo.jpg": {
       "type": "santo",
       "subtype": "santo",
       "title": "San Juan de Kety",
-      "status": "uploaded",
-      "updatedAt": "2026-12-23T17:41:09.478Z"
+      "status": "published",
+      "updatedAt": "2026-12-23T17:41:49.570Z",
+      "relPath": "ig/2026/12/23/santo.jpg",
+      "containerId": "18140556169801837",
+      "mediaId": "17941975827411164"
     }
   }
 }
