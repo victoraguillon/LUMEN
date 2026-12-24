@@ -5,15 +5,21 @@
       "type": "alimento",
       "subtype": "alimento",
       "title": "Alimento de Hoy",
-      "status": "uploaded",
-      "updatedAt": "2026-12-24T17:30:26.424Z"
+      "status": "published",
+      "updatedAt": "2026-12-24T17:31:14.352Z",
+      "relPath": "ig/2026/12/24/alimento.jpg",
+      "containerId": "18140754868801837",
+      "mediaId": "18120792698122910"
     },
     "ig/2026/12/24/santo.jpg": {
       "type": "santo",
       "subtype": "santo",
       "title": "Nochebuena",
-      "status": "uploaded",
-      "updatedAt": "2026-12-24T17:30:26.424Z"
+      "status": "published",
+      "updatedAt": "2026-12-24T17:31:14.352Z",
+      "relPath": "ig/2026/12/24/santo.jpg",
+      "containerId": "18140754898801837",
+      "mediaId": "17942870610126020"
     }
   }
 }
