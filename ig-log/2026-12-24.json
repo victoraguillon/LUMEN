@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-24",
+  "entries": {
+    "ig/2026/12/24/alimento.jpg": {
+      "type": "alimento",
+      "subtype": "alimento",
+      "title": "Alimento de Hoy",
+      "status": "uploaded",
+      "updatedAt": "2026-12-24T17:30:26.424Z"
+    },
+    "ig/2026/12/24/santo.jpg": {
+      "type": "santo",
+      "subtype": "santo",
+      "title": "Nochebuena",
+      "status": "uploaded",
+      "updatedAt": "2026-12-24T17:30:26.424Z"
+    }
+  }
+}
