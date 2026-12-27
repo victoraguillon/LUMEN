@@ -5,15 +5,21 @@
       "type": "alimento",
       "subtype": "alimento",
       "title": "Alimento de Hoy",
-      "status": "uploaded",
-      "updatedAt": "2026-12-27T17:13:18.851Z"
+      "status": "published",
+      "updatedAt": "2026-12-27T17:14:07.760Z",
+      "relPath": "ig/2026/12/27/alimento.jpg",
+      "containerId": "18141327796801837",
+      "mediaId": "17982829976931728"
     },
     "ig/2026/12/27/santo.jpg": {
       "type": "santo",
       "subtype": "santo",
       "title": "San Juan Apóstol y Evangelista",
-      "status": "uploaded",
-      "updatedAt": "2026-12-27T17:13:18.852Z"
+      "status": "published",
+      "updatedAt": "2026-12-27T17:14:07.760Z",
+      "relPath": "ig/2026/12/27/santo.jpg",
+      "containerId": "18141327964801837",
+      "mediaId": "18448193398183893"
     }
   }
 }
