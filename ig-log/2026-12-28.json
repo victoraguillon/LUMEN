@@ -5,15 +5,21 @@
       "type": "alimento",
       "subtype": "alimento",
       "title": "Alimento de Hoy",
-      "status": "uploaded",
-      "updatedAt": "2026-12-28T21:16:56.176Z"
+      "status": "published",
+      "updatedAt": "2026-12-28T21:17:39.837Z",
+      "relPath": "ig/2026/12/28/alimento.jpg",
+      "containerId": "18141529111801837",
+      "mediaId": "17940096009141774"
     },
     "ig/2026/12/28/santo.jpg": {
       "type": "santo",
       "subtype": "santo",
       "title": "Santos Inocentes",
-      "status": "uploaded",
-      "updatedAt": "2026-12-28T21:16:56.177Z"
+      "status": "published",
+      "updatedAt": "2026-12-28T21:17:39.837Z",
+      "relPath": "ig/2026/12/28/santo.jpg",
+      "containerId": "18141529135801837",
+      "mediaId": "18114417290210959"
     }
   }
 }
