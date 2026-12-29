@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-29",
+  "entries": {
+    "ig/2026/12/29/alimento.jpg": {
+      "type": "alimento",
+      "subtype": "alimento",
+      "title": "Alimento de Hoy",
+      "status": "uploaded",
+      "updatedAt": "2026-12-29T18:26:35.777Z"
+    },
+    "ig/2026/12/29/santo.jpg": {
+      "type": "santo",
+      "subtype": "santo",
+      "title": "Santo Tomás Becket",
+      "status": "uploaded",
+      "updatedAt": "2026-12-29T18:26:35.778Z"
+    }
+  }
+}
