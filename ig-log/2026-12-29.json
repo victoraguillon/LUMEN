@@ -5,15 +5,21 @@
       "type": "alimento",
       "subtype": "alimento",
       "title": "Alimento de Hoy",
-      "status": "uploaded",
-      "updatedAt": "2026-12-29T18:26:35.777Z"
+      "status": "published",
+      "updatedAt": "2026-12-29T18:26:51.229Z",
+      "relPath": "ig/2026/12/29/alimento.jpg",
+      "containerId": "18141674287801837",
+      "mediaId": "17924052009561147"
     },
     "ig/2026/12/29/santo.jpg": {
       "type": "santo",
       "subtype": "santo",
       "title": "Santo Tomás Becket",
-      "status": "uploaded",
-      "updatedAt": "2026-12-29T18:26:35.778Z"
+      "status": "published",
+      "updatedAt": "2026-12-29T18:26:51.229Z",
+      "relPath": "ig/2026/12/29/santo.jpg",
+      "containerId": "18141674308801837",
+      "mediaId": "18084858551602146"
     }
   }
 }
