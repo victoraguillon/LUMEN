@@ -5,15 +5,21 @@
       "type": "alimento",
       "subtype": "alimento",
       "title": "Alimento de Hoy",
-      "status": "uploaded",
-      "updatedAt": "2026-12-30T18:12:48.515Z"
+      "status": "published",
+      "updatedAt": "2026-12-30T18:13:38.286Z",
+      "relPath": "ig/2026/12/30/alimento.jpg",
+      "containerId": "18141839329801837",
+      "mediaId": "18196749427419771"
     },
     "ig/2026/12/30/santo.jpg": {
       "type": "santo",
       "subtype": "santo",
       "title": "Santa Familia de Nazaret",
-      "status": "uploaded",
-      "updatedAt": "2026-12-30T18:12:48.516Z"
+      "status": "published",
+      "updatedAt": "2026-12-30T18:13:38.286Z",
+      "relPath": "ig/2026/12/30/santo.jpg",
+      "containerId": "18141839416801837",
+      "mediaId": "18198036931409170"
     }
   }
 }
