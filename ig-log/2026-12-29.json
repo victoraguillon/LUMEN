@@ -25,22 +25,38 @@
       "type": "carousel",
       "subtype": "carousel-tutorial",
       "title": "Cómo rezar el Rosario en LUMEN",
-      "status": "uploaded",
-      "updatedAt": "2026-12-30T03:28:34.864Z"
+      "status": "preview",
+      "updatedAt": "2026-12-30T03:29:28.151Z",
+      "relPath": "ig/2026/12/29/carousel-tutorial-1.jpg",
+      "containerId": "18141723223801837",
+      "mediaId": null
     },
     "ig/2026/12/29/carousel-tutorial-2.jpg": {
       "type": "carousel",
       "subtype": "carousel-tutorial",
       "title": "Cómo rezar el Rosario en LUMEN",
-      "status": "uploaded",
-      "updatedAt": "2026-12-30T03:28:34.864Z"
+      "status": "preview",
+      "updatedAt": "2026-12-30T03:29:28.151Z",
+      "relPath": "ig/2026/12/29/carousel-tutorial-2.jpg",
+      "containerId": "18141723304801837",
+      "mediaId": null
     },
     "ig/2026/12/29/carousel-tutorial-3.jpg": {
       "type": "carousel",
       "subtype": "carousel-tutorial",
       "title": "Cómo rezar el Rosario en LUMEN",
-      "status": "uploaded",
-      "updatedAt": "2026-12-30T03:28:34.865Z"
+      "status": "preview",
+      "updatedAt": "2026-12-30T03:29:28.151Z",
+      "relPath": "ig/2026/12/29/carousel-tutorial-3.jpg",
+      "containerId": "18141723466801837",
+      "mediaId": null
+    },
+    "ig/2026/12/29/carousel-tutorial-post.json": {
+      "relPath": "ig/2026/12/29/carousel-tutorial-post.json",
+      "status": "preview",
+      "containerId": "18141723484801837",
+      "mediaId": null,
+      "updatedAt": "2026-12-30T03:29:28.151Z"
     }
   }
 }
