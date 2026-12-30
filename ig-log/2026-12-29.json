@@ -20,6 +20,27 @@
       "relPath": "ig/2026/12/29/santo.jpg",
       "containerId": "18141674308801837",
       "mediaId": "18084858551602146"
+    },
+    "ig/2026/12/29/carousel-tutorial-1.jpg": {
+      "type": "carousel",
+      "subtype": "carousel-tutorial",
+      "title": "Cómo rezar el Rosario en LUMEN",
+      "status": "uploaded",
+      "updatedAt": "2026-12-30T03:28:34.864Z"
+    },
+    "ig/2026/12/29/carousel-tutorial-2.jpg": {
+      "type": "carousel",
+      "subtype": "carousel-tutorial",
+      "title": "Cómo rezar el Rosario en LUMEN",
+      "status": "uploaded",
+      "updatedAt": "2026-12-30T03:28:34.864Z"
+    },
+    "ig/2026/12/29/carousel-tutorial-3.jpg": {
+      "type": "carousel",
+      "subtype": "carousel-tutorial",
+      "title": "Cómo rezar el Rosario en LUMEN",
+      "status": "uploaded",
+      "updatedAt": "2026-12-30T03:28:34.865Z"
     }
   }
 }
