@@ -5,15 +5,21 @@
       "type": "alimento",
       "subtype": "alimento",
       "title": "Alimento de Hoy",
-      "status": "uploaded",
-      "updatedAt": "2026-12-31T18:20:47.348Z"
+      "status": "published",
+      "updatedAt": "2026-12-31T18:21:04.622Z",
+      "relPath": "ig/2026/12/31/alimento.jpg",
+      "containerId": "18142050067801837",
+      "mediaId": "17962322115335005"
     },
     "ig/2026/12/31/santo.jpg": {
       "type": "santo",
       "subtype": "santo",
       "title": "San Silvestre I",
-      "status": "uploaded",
-      "updatedAt": "2026-12-31T18:20:47.349Z"
+      "status": "published",
+      "updatedAt": "2026-12-31T18:21:04.623Z",
+      "relPath": "ig/2026/12/31/santo.jpg",
+      "containerId": "18142050103801837",
+      "mediaId": "17958177690051650"
     }
   }
 }
