@@ -5,15 +5,21 @@
       "type": "alimento",
       "subtype": "alimento",
       "title": "Alimento de Hoy",
-      "status": "uploaded",
-      "updatedAt": "2027-01-01T18:39:59.643Z"
+      "status": "published",
+      "updatedAt": "2027-01-01T18:40:49.145Z",
+      "relPath": "ig/2027/01/01/alimento.jpg",
+      "containerId": "18142297132801837",
+      "mediaId": "18491349193119448"
     },
     "ig/2027/01/01/solemnidad.jpg": {
       "type": "santo",
       "subtype": "solemnidad",
       "title": "Santa María, Madre de Dios",
-      "status": "uploaded",
-      "updatedAt": "2027-01-01T18:39:59.644Z"
+      "status": "published",
+      "updatedAt": "2027-01-01T18:40:49.145Z",
+      "relPath": "ig/2027/01/01/solemnidad.jpg",
+      "containerId": "18142297159801837",
+      "mediaId": "18179282806458397"
     }
   }
 }
