@@ -1,0 +1,19 @@
+{
+  "date": "2027-01-01",
+  "entries": {
+    "ig/2027/01/01/alimento.jpg": {
+      "type": "alimento",
+      "subtype": "alimento",
+      "title": "Alimento de Hoy",
+      "status": "uploaded",
+      "updatedAt": "2027-01-01T18:39:59.643Z"
+    },
+    "ig/2027/01/01/solemnidad.jpg": {
+      "type": "santo",
+      "subtype": "solemnidad",
+      "title": "Santa María, Madre de Dios",
+      "status": "uploaded",
+      "updatedAt": "2027-01-01T18:39:59.644Z"
+    }
+  }
+}
